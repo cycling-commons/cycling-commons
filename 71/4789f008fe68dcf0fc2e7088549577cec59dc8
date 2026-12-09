@@ -1,0 +1,30 @@
+web/src/Controller/MediaController.php
+  s_ea5494125b2e55::t_9d317e6812f8a8 20-21,56,106,119-121
+  s_ea5494125b2e55::t_399236c09f8909 46
+web/src/Media/PhotoRefused.php
+  s_ea5494125b2e55::t_20d39c2324a3d1 1-15,17,19-20
+  s_ea5494125b2e55::t_9d317e6812f8a8 16,18
+web/src/Media/PhotoIntake.php
+  s_ea5494125b2e55::t_b0a00ccf35e1f7 1-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "714789f008fe68dcf0fc2e7088549577cec59dc8",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
