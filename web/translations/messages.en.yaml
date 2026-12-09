@@ -5558,6 +5558,8 @@ changelog:
   v0913_curator_review: "<b>Correct before you approve.</b> You can correct or confirm a rider's new place before you approve it, and your confirmation counts when you do."
   v0913_curator_roads: "<b>Roads on the review map.</b> Before and After show a road as the map will draw it, an approved road stays on the map at once, and a road on its OpenStreetMap way adds to that way instead of replacing it."
   v0913_curator_fixes: "<b>Among smaller fixes:</b> a second road on the same stretch adds what it brings to the first when you approve it, and a card no longer lists a value that did not change."
+  v0917_scout_app: "<b>Send from the Scout app.</b> Sign in to the Scout app with your account. The tags and photos you send from it wait in your Scout inbox here until you finish and send them."
+  v0917_privacy_links: "<b>Links in the privacy notice land on the right line.</b> A link from a change now opens the line it is about, clear of the menu bar."
   v0916_share_cards: "<b>Every page has its own preview.</b> A link you share to any page now shows a picture with the page name and what it gives you."
   v0916_icon: "<b>A new icon.</b> The browser tab and the icon on your home screen now show the Cycling Commons logo."
   v0916_whats_new: "<b>This page opens on the newest release.</b> The top of this page now always shows the latest release and its changes."

@@ -5540,6 +5540,8 @@ changelog:
   v0913_curator_review: "<b>Verbeteren voor je goedkeurt.</b> Je kunt de nieuwe plek van een fietser verbeteren of bevestigen voor je haar goedkeurt, en je bevestiging telt zodra je dat doet."
   v0913_curator_roads: "<b>Wegen op de beoordelingskaart.</b> Voor en Na tonen een weg zoals de kaart hem zal tekenen, een goedgekeurde weg blijft meteen op de kaart staan, en een weg op zijn OpenStreetMap-weg vult die weg aan in plaats van hem te vervangen."
   v0913_curator_fixes: "<b>Onder de kleinere verbeteringen:</b> een tweede weg op hetzelfde stuk voegt wat hij meebrengt toe aan de eerste als je hem goedkeurt, en een kaart toont geen waarde meer die niet veranderd is."
+  v0917_scout_app: "<b>Versturen vanuit de Scout-app.</b> Log met je account in op de Scout-app. De markeringen en foto's die je ermee verstuurt, wachten in je Scout-inbox hier tot je ze afmaakt en verstuurt."
+  v0917_privacy_links: "<b>Links in de privacyverklaring komen op de juiste regel uit.</b> Een link bij een wijziging opent nu de regel waar het om gaat, vrij van de menubalk."
   v0916_share_cards: "<b>Elke pagina heeft een eigen voorbeeld.</b> Een link die je naar een pagina deelt, toont nu een afbeelding met de naam van de pagina en wat die je geeft."
   v0916_icon: "<b>Een nieuw icoon.</b> Het tabblad in je browser en het icoon op je beginscherm tonen nu het logo van Cycling Commons."
   v0916_whats_new: "<b>Deze pagina opent bij de nieuwste release.</b> Bovenaan deze pagina staan nu altijd de nieuwste release en haar wijzigingen."

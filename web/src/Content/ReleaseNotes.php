@@ -61,6 +61,20 @@ final class ReleaseNotes
      */
     public const array RELEASES = [
         [
+            'version' => '0.9.17-beta',
+            'date' => '2026-12-09',
+            'sections' => [
+                'public' => [
+                    'changelog.v0917_scout_app',
+                    'changelog.v0917_privacy_links',
+                ],
+            ],
+            'kinds' => [
+                'changelog.v0917_scout_app' => 'new',
+                'changelog.v0917_privacy_links' => 'fixed',
+            ],
+        ],
+        [
             'version' => '0.9.16-beta',
             'date' => '2026-11-20',
             'sections' => [

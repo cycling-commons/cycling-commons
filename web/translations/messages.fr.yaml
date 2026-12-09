@@ -5536,6 +5536,8 @@ changelog:
   v0913_curator_review: "<b>Corriger avant d'approuver.</b> Vous pouvez corriger ou confirmer le nouveau lieu d'un cycliste avant de l'approuver, et votre confirmation compte au moment où vous l'approuvez."
   v0913_curator_roads: "<b>Les routes sur la carte de révision.</b> Avant et Après montrent une route comme la carte la dessinera, une route approuvée reste aussitôt sur la carte, et une route sur sa voie OpenStreetMap complète cette voie au lieu de la remplacer."
   v0913_curator_fixes: "<b>Parmi les petites corrections :</b> une deuxième route sur le même tronçon ajoute ce qu'elle apporte à la première quand vous l'approuvez, et une carte n'affiche plus une valeur qui n'a pas changé."
+  v0917_scout_app: "<b>Envoyer depuis l'application Scout.</b> Connectez-vous à l'application Scout avec votre compte. Les repères et photos que vous en envoyez attendent dans votre boîte Scout ici jusqu'à ce que vous les complétiez et les envoyiez."
+  v0917_privacy_links: "<b>Les liens de la politique de confidentialité mènent à la bonne ligne.</b> Un lien d'un changement ouvre maintenant la ligne concernée, sous la barre de menu."
   v0916_share_cards: "<b>Chaque page a son aperçu.</b> Un lien que vous partagez vers une page affiche maintenant une image avec le nom de la page et ce qu'elle vous apporte."
   v0916_icon: "<b>Une nouvelle icône.</b> L'onglet du navigateur et l'icône sur votre écran d'accueil affichent maintenant le logo de Cycling Commons."
   v0916_whats_new: "<b>Cette page s'ouvre sur la dernière version.</b> Le haut de cette page affiche maintenant toujours la dernière version et ses changements."
