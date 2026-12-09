@@ -1,0 +1,46 @@
+web/src/Legal/PrivacyNoticeVersions.php
+  s_ea5494125b2e55::t_d57cc2ecbc841e 20,26-27
+web/tests/Legal/PrivacyNoticeVersionTest.php
+  s_ea5494125b2e55::t_e0c83fbf28ae65 136-144
+  s_ea5494125b2e55::t_77733345ccaaf6 145
+web/translations/privacy.nl.yaml
+  s_ea5494125b2e55::t_2280c7df1ca5c8 39,131
+  s_ea5494125b2e55::t_34475366c1ff5f 192
+docs/specs/privacy-notice.md
+  s_ea5494125b2e55::t_950b2f6ac8dd24 288-295
+web/translations/privacy.es.yaml
+  s_ea5494125b2e55::t_2280c7df1ca5c8 39,131
+  s_ea5494125b2e55::t_ad2dae5f2da9ee 192
+web/translations/privacy.de.yaml
+  s_ea5494125b2e55::t_2280c7df1ca5c8 39,131
+  s_ea5494125b2e55::t_c00bbb5f1aa85d 192
+web/translations/privacy.fr.yaml
+  s_ea5494125b2e55::t_2280c7df1ca5c8 39,131
+  s_ea5494125b2e55::t_7a4a718d145b46 192
+web/translations/privacy.en.yaml
+  s_ea5494125b2e55::t_2280c7df1ca5c8 39,131
+  s_ea5494125b2e55::t_4378cb89f680da 192
+web/templates/pages/privacy.html.twig
+  s_ea5494125b2e55::t_fe7bc73d3a44bf 66,272
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "269ec5a3f292159e49715a2f9f1026bfe423fcf9",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
