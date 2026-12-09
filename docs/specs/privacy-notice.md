@@ -285,6 +285,14 @@ which version each account has seen is kept.
   `privacy.change.*`, in all five locales). `CURRENT` is the newest number. The
   page shows "Version 2 · 7 October 2026" at the top, in the reader's date
   format, and under "Changes to this policy" every version with its changes.
+  Version 4 (9 December 2026, not significant) has one change,
+  `privacy.change.v9_scout_app`: a rider may sign in to the Scout app, which
+  sends tags (spot, type, note, day without time, and a surface stretch's
+  line) and photos to the rider's Scout inbox; drafts wait 14 days, app
+  sign-ins end on sign-out, password change, account deletion or 30 days
+  unused; the app never sends the ride; `privacy.collect_scout_app`,
+  `privacy.retention_scout_app`, [scout-app-link.md](scout-app-link.md)
+  section 6.
   Version 3 (20 October 2026, not significant) is everything since the
   published version 2, shipped as one version (owner 2026-10-15: "combine
   all changes into version 3, online we are at version 2"). Its change keys,

@@ -133,6 +133,15 @@ final class PrivacyNoticeVersionTest extends WebTestCase
         foreach (['v3_kept_address', 'v4_roadmap', 'v5_rides', 'v6_forecast', 'v7_presets', 'v8_road_safety'] as $change) {
             self::assertContains('privacy.change.'.$change, $v3[0]['changes']);
         }
-        self::assertSame(3, PrivacyNoticeVersions::CURRENT, 'nothing past version 3 until version 3 is online');
+    }
+
+    /** The Scout app sign-in ships as version 4, after version 3 went online (privacy-notice.md section 7a). */
+    public function testTheScoutAppIsAnnouncedAsVersionFour(): void
+    {
+        $v4 = array_values(array_filter(PrivacyNoticeVersions::all(), static fn (array $v): bool => 4 === $v['number']));
+        self::assertCount(1, $v4);
+        self::assertSame(['privacy.change.v9_scout_app'], $v4[0]['changes']);
+        self::assertFalse($v4[0]['significant']);
+        self::assertSame(4, PrivacyNoticeVersions::CURRENT);
     }
 }
