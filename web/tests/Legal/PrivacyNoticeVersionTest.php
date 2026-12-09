@@ -50,7 +50,7 @@ final class PrivacyNoticeVersionTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSame((string) PrivacyNoticeVersions::CURRENT, $page->filter('[data-privacy-version]')->attr('data-privacy-version'));
-        self::assertCount(\count(PrivacyNoticeVersions::all()), $page->filter('#changes [data-version]'));
+        self::assertCount(\count(PrivacyNoticeVersions::all()), $page->filter('.pversions [data-version]'));
     }
 
     public function testARiderWhoHasNotSeenTheLatestVersionIsToldOnEveryPage(): void

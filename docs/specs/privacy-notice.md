@@ -285,6 +285,13 @@ which version each account has seen is kept.
   `privacy.change.*`, in all five locales). `CURRENT` is the newest number. The
   page shows "Version 2 · 7 October 2026" at the top, in the reader's date
   format, and under "Changes to this policy" every version with its changes.
+  A change line that ends "See what we collect and how long we keep it" links
+  both parts to its own lines on the page (`#collect-<topic>` and
+  `#retention-<topic>`, for example `#collect-scout-app`), and the line it
+  lands on is marked. The changed bar links to the "Changes to this policy"
+  heading (`#changes`). `assets/js/legal-anchor.js` measures the sticky top bar
+  (`--nav-h`) so the line lands below it, and jumps again once the fonts have
+  loaded, unless the reader scrolled already.
   Version 4 (9 December 2026, not significant) has one change,
   `privacy.change.v9_scout_app`: a rider may sign in to the Scout app, which
   sends tags (spot, type, note, day without time, and a surface stretch's

@@ -153,12 +153,12 @@
     <h2><span class="n">14</span>{% trans %}terms.h14_governing{% endtrans %}</h2>
     <p>{{ 'terms.governing_body'|trans|rich }}</p>
 
-    <h2><span class="n">15</span>{% trans %}terms.h15_changes{% endtrans %}</h2>
+    <h2 id="changes"><span class="n">15</span>{% trans %}terms.h15_changes{% endtrans %}</h2>
     <p>{% trans %}terms.changes_body{% endtrans %}</p>
     {# The texts pinned in App\Legal\TermsIncludedTexts. #}
     <p>{% trans %}terms.changes_included{% endtrans %}</p>
     {# Every version, newest first, with what changed (App\Legal\TermsVersions). #}
-    <div id="changes">
+    <div>
       <div class="pversions">
         {% for v in terms_versions %}
           <div class="pversion" data-version="{{ v.number }}">
@@ -180,3 +180,4 @@
   </div>
 </div></section>
 {% endblock %}
+{% block body_scripts %}<script src="{{ asset('js/legal-anchor.js') }}" defer></script>{% endblock %}

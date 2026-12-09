@@ -41,7 +41,7 @@
        instead" is the convention and answers the question outright. #}
     <p>{{ 'privacy.dpo_pre'|trans|rich }} <a href="mailto:info@cyclingcommons.org">info@cyclingcommons.org</a> ({{ 'support.legal.or_form'|trans({}, 'messages') }} <a href="{{ path('contact') }}?topic=privacy">{{ 'support.contact.title_short'|trans({}, 'messages') }}</a>){% trans %}privacy.dpo_post{% endtrans %}</p>
 
-    <h2>{% trans %}privacy.h_collect{% endtrans %}</h2>
+    <h2 id="collect">{% trans %}privacy.h_collect{% endtrans %}</h2>
     <p>{% trans %}privacy.collect_intro{% endtrans %}</p>
     <h3>{% trans %}privacy.h3_account{% endtrans %}</h3>
     <ul>
@@ -58,14 +58,14 @@
       <li>{{ 'privacy.collect_contribute_items'|trans|rich }}</li>
       <li>{{ 'privacy.collect_contribute_media'|trans|rich }}</li>
       {# docs/specs/traffic-measurements.md: only what the rider sends from Scout's review. #}
-      <li>{{ 'privacy.collect_contribute_traffic'|trans|rich }}</li>
+      <li id="collect-traffic">{{ 'privacy.collect_contribute_traffic'|trans|rich }}</li>
       <li>{{ 'privacy.collect_contribute_rode'|trans|rich }}</li>
       <li>{{ 'privacy.collect_contribute_roadmap'|trans|rich }}</li>
       <li>{{ 'privacy.collect_rides'|trans|rich }}</li>
       <li>{{ 'privacy.collect_map_presets'|trans|rich }}</li>
-      <li>{{ 'privacy.collect_scout_app'|trans|rich }}</li>
+      <li id="collect-scout-app">{{ 'privacy.collect_scout_app'|trans|rich }}</li>
       {# traffic-measurements.md section 10: a felt-safety mark, sealed in its waiting room, never next to the account. #}
-      <li data-road-safety>{{ 'privacy.collect_road_safety'|trans|rich }}</li>
+      <li id="collect-road-safety" data-road-safety>{{ 'privacy.collect_road_safety'|trans|rich }}</li>
       {# contact-and-support.md 5 and 9: a published bug carries only the
          curator's public title and text, to the known-issues page and GitHub. #}
       <li>{{ 'privacy.collect_contribute_bugs'|trans|rich }}</li>
@@ -238,15 +238,15 @@
     <h2>{% trans %}privacy.h_transfers{% endtrans %}</h2>
     <p>{{ 'privacy.transfers_body'|trans|rich }}</p>
 
-    <h2>{% trans %}privacy.h_retention{% endtrans %}</h2>
+    <h2 id="retention">{% trans %}privacy.h_retention{% endtrans %}</h2>
     <ul>
       <li>{{ 'privacy.retention_account'|trans|rich }}</li>
       <li>{{ 'privacy.retention_unconfirmed'|trans|rich }}</li>
       <li>{{ 'privacy.retention_logs'|trans|rich }}</li>
       <li>{{ 'privacy.retention_ratelimit'|trans|rich }}</li>
       <li>{{ 'privacy.retention_contributions'|trans|rich }}</li>
-      <li>{{ 'privacy.retention_traffic'|trans|rich }}</li>
-      <li data-road-safety>{{ 'privacy.retention_road_safety'|trans|rich }}</li>
+      <li id="retention-traffic">{{ 'privacy.retention_traffic'|trans|rich }}</li>
+      <li id="retention-road-safety" data-road-safety>{{ 'privacy.retention_road_safety'|trans|rich }}</li>
       {# Threads live as long as the account (owner 2026-10-01,
          ContributionDeletionHook); Trash keeps a row 30 days, then the purge
          (TrashBin::TRASH_DAYS, moderation-and-contribution.md §6, §8). #}
@@ -269,7 +269,7 @@
       <li>{{ 'privacy.retention_bugs'|trans|rich }}</li>
       <li>{{ 'privacy.retention_roadmap'|trans|rich }}</li>
       <li>{{ 'privacy.retention_map_presets'|trans|rich }}</li>
-      <li>{{ 'privacy.retention_scout_app'|trans|rich }}</li>
+      <li id="retention-scout-app">{{ 'privacy.retention_scout_app'|trans|rich }}</li>
       {# A content report's or photo request's reply address: 90 days after the
          decision, never under legal hold (content-reports.md §10,
          ReportContactRetention, MediaTakedownService). #}
@@ -326,10 +326,10 @@
     <h2>{% trans %}privacy.h_automated{% endtrans %}</h2>
     <p>{% trans %}privacy.automated_body{% endtrans %}</p>
 
-    <h2>{% trans %}privacy.h_changes{% endtrans %}</h2>
+    <h2 id="changes">{% trans %}privacy.h_changes{% endtrans %}</h2>
     <p>{% trans %}privacy.changes_body{% endtrans %}</p>
     {# Every version, newest first, with what changed (App\Legal\PrivacyNoticeVersions). #}
-    <div id="changes">
+    <div>
       <div class="pversions">
         {% for v in privacy_versions %}
           <div class="pversion" data-version="{{ v.number }}">
@@ -347,3 +347,4 @@
   </div>
 </div></section>
 {% endblock %}
+{% block body_scripts %}<script src="{{ asset('js/legal-anchor.js') }}" defer></script>{% endblock %}

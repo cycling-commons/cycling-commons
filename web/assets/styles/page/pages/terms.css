@@ -28,3 +28,6 @@
 .banner b{color:#FF8A5B}
 .disc{background:var(--paper-deep);border-left:2px solid var(--ochre);padding:1rem 1.2rem;border-radius:0 8px 8px 0;font-size:.86rem;color:#4a4d40;margin:0 0 1.4rem}
 .upd{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#595c4d;margin:0 0 2rem}
+/* A jump from a change line or the changed bar: land with room above, and mark the line it meant. */
+.legal [id]{scroll-margin-top:calc(var(--nav-h, 6.5rem) + 1rem)}
+.legal li:target{background:rgba(200,146,58,.18);border-radius:4px}

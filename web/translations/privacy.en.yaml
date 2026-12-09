@@ -188,9 +188,9 @@ privacy:
     v5_rides: "New: you can <b>plan a ride</b> on the map. It stays in your browser and in the GPX you download; we keep no copy. See what your browser keeps."
     v6_forecast: "New: a planned ride can show the <b>forecast</b> for its day. Our server asks Open-Meteo for it with a point rounded to about 10 km and nothing about you. See the services our server asks."
     v7_presets: "New: you can keep <b>map presets</b>, the switches you want on under a name. Only you see them. See what we keep and for how long."
-    v8_road_safety: "New: on the map you can mark <b>how safe a road felt</b>: the road, a part of the day, the day type, the quarter and safe or unsafe. A mark is not stored with your account. See what we collect and how long we keep it."
-    v9_scout_app: "New: you can sign in to the <b>Scout app</b> and send tags and photos to your Scout inbox here. The app never sends your ride. See what we collect and how long we keep it."
-    v2_traffic: 'New: from Scout''s ride review you can send a <b>traffic summary</b> of a ride with a radar: per road, the distance, the cars and the part of the day. A summary holds no GPS track. See what we collect and how long we keep it.'
+    v8_road_safety: "New: on the map you can mark <b>how safe a road felt</b>: the road, a part of the day, the day type, the quarter and safe or unsafe. A mark is not stored with your account. See <a href=\"#collect-road-safety\">what we collect</a> and <a href=\"#retention-road-safety\">how long we keep it</a>."
+    v9_scout_app: "New: you can sign in to the <b>Scout app</b> and send tags and photos to your Scout inbox here. The app never sends your ride. See <a href=\"#collect-scout-app\">what we collect</a> and <a href=\"#retention-scout-app\">how long we keep it</a>."
+    v2_traffic: 'New: from Scout''s ride review you can send a <b>traffic summary</b> of a ride with a radar: per road, the distance, the cars and the part of the day. A summary holds no GPS track. See <a href="#collect-traffic">what we collect</a> and <a href="#retention-traffic">how long we keep it</a>.'
     v2_time_zone: 'New: we store your <b>time zone</b>, the one you choose in your settings or the one your browser reports, to show times in it.'
     v2_pseudonym: 'Corrected: with your profile off, your contributions show your fixed <b>pseudonym</b>, not no name at all.'
     v2_base_location: 'Changed: your <b>base location</b> is stored as a random point up to about 2.5 km from the point you pick, instead of a point rounded to about 1 km.'
