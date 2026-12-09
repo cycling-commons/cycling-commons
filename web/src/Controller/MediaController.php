@@ -11,28 +11,21 @@ use App\Contribution\CatalogContributionService;
 use App\Entity\User;
 use App\Media\ConsentMissing;
 use App\Media\ConsentService;
-use App\Media\ContinentResolver;
 use App\Media\Entity\MediaUpload;
-use App\Media\MediaAction;
 use App\Media\MediaConsent;
 use App\Media\MediaDecisionService;
-use App\Media\MediaEventLog;
 use App\Media\MediaStatus;
 use App\Media\MediaStorage;
-use App\Media\Message\ScanAndReleaseUpload;
 use App\Media\PhotoGallery;
-use App\Media\PhotoProcessor;
-use App\Media\ShardUnavailable;
+use App\Media\PhotoIntake;
+use App\Media\PhotoRefused;
 use App\Moderation\ModerationScopeProvider;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
-use Symfony\Component\Messenger\MessageBusInterface;
-use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Uid\Uuid;
@@ -50,26 +43,17 @@ final class MediaController extends AbstractController
     public const string CSRF_INTENTION = 'media-upload';
 
     /** Long enough for a useful sentence, short enough to stay out of the way. */
-    private const int ALT_MAX = 300;
-
-    /**
-     * Leading-byte sniff only; the worker's decode is the real gate. The same
-     * formats PhotoProcessor decodes (JPEG, PNG, WebP, HEIC/HEIF), so a file
-     * the worker would refuse for its format is refused here first.
-     */
-    private const array SNIFFED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
+    public const int ALT_MAX = 300;
 
     public function __construct(
         private readonly ConsentService $consent,
         private readonly MediaStorage $storage,
-        private readonly ContinentResolver $continents,
-        private readonly MediaEventLog $events,
         private readonly EntityManagerInterface $em,
-        private readonly MessageBusInterface $bus,
         private readonly MediaDecisionService $decisions,
         private readonly PhotoGallery $gallery,
         private readonly CatalogContributionService $contributions,
         private readonly ModerationScopeProvider $scopes,
+        private readonly PhotoIntake $intake,
     ) {
     }
 
@@ -119,7 +103,7 @@ final class MediaController extends AbstractController
      * @see docs/specs/media-storage-architecture.md §3
      */
     #[Route('/media/photos', name: 'media_photos_upload', methods: ['POST'])]
-    public function upload(Request $request, RateLimiterFactoryInterface $mediaUploadLimiter): JsonResponse
+    public function upload(Request $request): JsonResponse
     {
         $user = $this->requireUser();
         $this->requireCsrf($request);
@@ -131,65 +115,11 @@ final class MediaController extends AbstractController
             return $this->json(['error' => 'consent_required'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        $file = $request->files->get('photo');
-        if (!$file instanceof UploadedFile) {
-            return $this->json(['error' => 'missing_file'], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        if (\in_array($file->getError(), [\UPLOAD_ERR_INI_SIZE, \UPLOAD_ERR_FORM_SIZE], true)
-            || $file->getSize() > PhotoProcessor::MAX_BYTES
-        ) {
-            return $this->json(['error' => 'photo_too_large'], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        if (!$file->isValid()) {
-            return $this->json(['error' => 'missing_file'], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        if (!$mediaUploadLimiter->create('user-'.(string) $user->getId())->consume()->isAccepted()) {
-            return $this->json(['error' => 'rate_limited'], Response::HTTP_TOO_MANY_REQUESTS);
-        }
-
-        if (!\in_array((string) $file->getMimeType(), self::SNIFFED_TYPES, true)) {
-            return $this->json(['error' => 'photo_format'], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        // docs/specs/photo-uploads.md §1 — uuid first so the rights packet can name the photo page.
-        $mediaId = Uuid::v4();
-
-        // docs/specs/photo-uploads.md §3 — pin locates the shard; EXIF is verification only.
-        $pinLat = $this->coordinate($request, 'lat');
-        $pinLng = $this->coordinate($request, 'lng');
-        if (null === $pinLat || null === $pinLng || abs($pinLat) > 90.0 || abs($pinLng) > 180.0) {
-            return $this->json(['error' => 'missing_location'], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        $continent = $this->continents->resolve($pinLat, $pinLng);
-        if (null === $continent) {
-            // docs/specs/photo-uploads.md §1 — no default continent.
-            return $this->json(['error' => 'location_unresolvable'], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
         try {
-            $bucket = $this->storage->bucketFor($continent);
-        } catch (ShardUnavailable) {
-            // docs/specs/photo-uploads.md §1 — never borrow another continent's bucket.
-            return $this->json(['error' => 'storage_unavailable'], Response::HTTP_UNPROCESSABLE_ENTITY);
+            $upload = $this->intake->accept($user, $consent, $request->files->get('photo'), $this->coordinate($request, 'lat'), $this->coordinate($request, 'lng'));
+        } catch (PhotoRefused $refused) {
+            return $this->json(['error' => $refused->reason], 'rate_limited' === $refused->reason ? Response::HTTP_TOO_MANY_REQUESTS : Response::HTTP_UNPROCESSABLE_ENTITY);
         }
-
-        $upload = MediaUpload::quarantined(
-            $mediaId,
-            (int) $user->getId(),
-            $consent->getId(),
-            $continent,
-            $bucket,
-            (int) $file->getSize(),
-        );
-
-        // docs/specs/media-storage-architecture.md §3 — bytes first, row second.
-        $this->storage->writeQuarantine($upload->getQuarantineKey(), (string) file_get_contents($file->getPathname()));
-        $this->em->persist($upload);
-        $this->events->append($upload->getId(), (int) $user->getId(), MediaAction::Uploaded);
-        $this->em->flush();
-
-        // After flush: dispatch before commit races a worker that cannot find the row.
-        $this->bus->dispatch(new ScanAndReleaseUpload($mediaId->toRfc4122(), $pinLat, $pinLng));
 
         return $this->json($this->state($upload), Response::HTTP_ACCEPTED);
     }
