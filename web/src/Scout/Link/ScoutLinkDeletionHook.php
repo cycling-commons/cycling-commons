@@ -15,6 +15,8 @@ use App\Service\UserDeletionHookInterface;
  * The drafts' photos are unsent uploads, which the media hook purges.
  *
  * @see docs/specs/scout-app-link.md §3.3, §6.1
+ *
+ * @api
  */
 final readonly class ScoutLinkDeletionHook implements UserDeletionHookInterface
 {

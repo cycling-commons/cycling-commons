@@ -29,6 +29,8 @@ use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface
  * expired or revoked token, or a suspended account, answers a JSON 401.
  *
  * @see docs/specs/scout-app-link.md §3.3
+ *
+ * @api
  */
 final class ScoutTokenAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface
 {

@@ -183,7 +183,7 @@ final readonly class OAuthServer
             ['at' => $this->now(), 'id' => (int) $row['grant_id']],
         );
 
-        return new AccessContext((int) $row['user_id'], (int) $row['grant_id'], $row['client_id'], self::decodeScopes($row['scopes']));
+        return new AccessContext((int) $row['user_id'], self::decodeScopes($row['scopes']));
     }
 
     /**

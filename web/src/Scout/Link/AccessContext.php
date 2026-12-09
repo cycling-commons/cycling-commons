@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace App\Scout\Link;
 
 /**
- * Who a live access token signs in, through which sign-in, with which scopes.
+ * Who a live access token signs in, with which scopes.
  *
  * @see docs/specs/scout-app-link.md §3.3
  */
@@ -19,8 +19,6 @@ final readonly class AccessContext
     /** @param list<string> $scopes */
     public function __construct(
         public int $userId,
-        public int $grantId,
-        public string $clientId,
         public array $scopes,
     ) {
     }

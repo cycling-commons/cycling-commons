@@ -17,6 +17,8 @@ use Doctrine\ORM\Events;
  * password because it leaked must not stay signed in on a phone they lost.
  *
  * @see docs/specs/scout-app-link.md §3.3
+ *
+ * @api
  */
 #[AsDoctrineListener(event: Events::preUpdate)]
 final readonly class PasswordChangeSignsAppsOut
