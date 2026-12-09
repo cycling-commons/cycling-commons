@@ -101,7 +101,11 @@ gets its own `client_id`, never these.
 No scope reads, changes or sends a draft. Only the website does that, with the
 rider signed in.
 
-- **Access token:** 1 hour, `Authorization: Bearer <token>`.
+- **Access token:** 1 hour, `Authorization: Bearer <token>`. Behind an HTTP
+  password (staging), `Authorization` carries the password, so the app sends
+  the token as `X-Scout-Token: <token>` instead. `Authorization: Bearer` wins
+  when both are present. `/oauth/token`, `/oauth/revoke` and the discovery
+  file take no token header, so they need nothing extra.
 - **Refresh token:** 30 days, rotated on every use. A refresh token used a
   second time revokes every token of that sign-in.
 - **Stored as hashes only.** A token is shown once to the app and never stored

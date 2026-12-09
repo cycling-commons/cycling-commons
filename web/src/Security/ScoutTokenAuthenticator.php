@@ -34,6 +34,9 @@ use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface
  */
 final class ScoutTokenAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface
 {
+    /** @see docs/specs/scout-app-link.md §3.3 */
+    public const string FALLBACK_HEADER = 'X-Scout-Token';
+
     public function __construct(
         private readonly OAuthServer $oauth,
         private readonly UserRepository $users,
@@ -50,8 +53,7 @@ final class ScoutTokenAuthenticator extends AbstractAuthenticator implements Aut
     #[\Override]
     public function authenticate(Request $request): Passport
     {
-        $header = (string) $request->headers->get('Authorization', '');
-        $token = 1 === preg_match('~^Bearer\s+(\S+)$~i', $header, $m) ? $m[1] : null;
+        $token = self::token($request);
         $context = null === $token ? null : $this->oauth->authenticate($token);
         if (null === $context) {
             throw new CustomUserMessageAuthenticationException('invalid_token');
@@ -66,6 +68,17 @@ final class ScoutTokenAuthenticator extends AbstractAuthenticator implements Aut
 
             return $user;
         }));
+    }
+
+    /** The Bearer token, or X-Scout-Token where a staging password holds the Authorization header. */
+    private static function token(Request $request): ?string
+    {
+        if (1 === preg_match('~^Bearer\s+(\S+)$~i', (string) $request->headers->get('Authorization', ''), $m)) {
+            return $m[1];
+        }
+        $fallback = trim((string) $request->headers->get(self::FALLBACK_HEADER, ''));
+
+        return 1 === preg_match('~^\S+$~', $fallback) ? $fallback : null;
     }
 
     #[\Override]

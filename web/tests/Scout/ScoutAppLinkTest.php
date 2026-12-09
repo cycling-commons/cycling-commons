@@ -244,6 +244,28 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertResponseStatusCodeSame(401);
     }
 
+    public function testBehindAStagingPasswordTheTokenRidesInItsOwnHeader(): void
+    {
+        $token = (string) $this->signIn($this->rider('basic'))['access_token'];
+        $basic = 'Basic '.base64_encode('staging:secret');
+
+        $this->client->request('GET', '/v1/me', [], [], ['HTTP_AUTHORIZATION' => $basic, 'HTTP_X_SCOUT_TOKEN' => $token]);
+        self::assertResponseIsSuccessful();
+        self::assertSame('App Rider', $this->json()['display_name']);
+
+        $raw = json_encode(['tag' => 'closure', 'detail' => 1, 'lat' => 50.8, 'lon' => 4.3], \JSON_THROW_ON_ERROR);
+        $this->client->request('POST', '/v1/scout/drafts', [], [], [
+            'CONTENT_TYPE' => 'application/json', 'HTTP_AUTHORIZATION' => $basic,
+            'HTTP_X_SCOUT_TOKEN' => $token, 'HTTP_IDEMPOTENCY_KEY' => hash('sha256', $raw),
+        ], $raw);
+        self::assertResponseStatusCodeSame(201);
+
+        $this->client->request('GET', '/v1/me', [], [], ['HTTP_AUTHORIZATION' => $basic]);
+        self::assertResponseStatusCodeSame(401);
+        $this->client->request('GET', '/v1/me', [], [], ['HTTP_AUTHORIZATION' => $basic, 'HTTP_X_SCOUT_TOKEN' => 'cca_not-a-token']);
+        self::assertResponseStatusCodeSame(401);
+    }
+
     public function testNoTokenIs401AndNoBrowserMayCall(): void
     {
         $this->client->request('POST', '/v1/scout/drafts', [], [], ['CONTENT_TYPE' => 'application/json'], '{}');
