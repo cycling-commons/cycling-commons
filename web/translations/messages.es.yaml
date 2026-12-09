@@ -879,6 +879,12 @@ profile:
   public_pending_one: '%count% ruta propuesta a la espera de verificación'
   public_pending_many: '%count% rutas propuestas a la espera de verificación'
 settings:
+  apps_label: "Aplicaciones Scout"
+  apps_none: "Ninguna aplicación Scout ha iniciado sesión en tu cuenta."
+  apps_help: "Estas aplicaciones pueden enviar marcas y fotos a tu bandeja de Scout. Cierra la sesión de una y se detiene al momento."
+  apps_since: "Sesión iniciada el %date%"
+  apps_last_used: "último uso el %date%"
+  apps_sign_out: "Cerrar sesión"
   updates_consent: 'Escríbeme cuando salga una versión. Solo notas de versión, unas pocas veces al año, y puedes parar cuando quieras: aquí o desde un enlace del mensaje.'
   updates_consent_v2: "Mantenme al día. Puedes parar cuando quieras: aquí o desde un enlace del mensaje."
   updates_cadence_legend: 'Con qué frecuencia'
@@ -979,6 +985,8 @@ export:
       translations.json   Tus propuestas de traducción de la interfaz. Son
                           contribuciones AGPL-3.0-only, no datos personales sobre el
                           ciclista.
+      scout-app.json      Tus borradores de la bandeja de Scout y las
+                          aplicaciones Scout a las que diste acceso, sin sus tokens.
       photos/index.json   Una entrada por cada foto que subiste, con su estado
                           y el archivo al que corresponde.
       photos/*.webp       Las fotos en sí.
@@ -1014,6 +1022,11 @@ export:
 
       info@cyclingcommons.org
 scout:
+  inbox_title: "Bandeja de Scout"
+  inbox_hint: "Marcas y fotos de la aplicación Scout. Complétalas y envíalas. Un borrador se borra a los 14 días."
+  inbox_empty: "Tu bandeja de Scout está vacía. Las marcas y fotos que envíes desde la aplicación Scout llegan aquí."
+  inbox_open_ride: "Abrir mejor un archivo de salida"
+  inbox_link: "Bandeja de Scout (%count%)"
   kicker: 'Scout · el CC Tagger'
   title: 'Marca lo que ves, mientras ruedas.'
   lead: "Scout es un registrador de campo de un solo toque para tu ciclocomputador. Marca un peligro, un corte, un cambio de firme o una fuente justo cuando pasas por delante: sin parar, sin móvil, sin escribir. Cada marca se escribe directamente en el archivo de tu ruta, en un formato abierto y documentado. Con un radar trasero, Scout también cuenta los vehículos que te adelantan, para medir el tráfico en las carreteras por las que circulas."
@@ -1779,6 +1792,15 @@ ride_check:
     length_range: 'Una salida debe medir entre %min% y %max%.'
     radius: 'Distancia de búsqueda no válida.'
 map:
+  d_scout_inbox_photo: "Foto"
+  d_scout_inbox_what: "¿Qué muestra?"
+  d_scout_inbox_remove_ask: "¿Borrar este borrador y sus fotos? No podrás recuperarlo."
+  d_scout_inbox_remove_failed: "No se pudo borrar ese borrador. Vuelve a intentarlo."
+  d_scout_inbox_need_what: "Elige qué muestra la foto antes de enviarla."
+  d_scout_inbox_photos: "{n} foto(s) de la aplicación Scout, enviada(s) con esta marca"
+  d_scout_inbox_checking: "Revisando"
+  d_scout_inbox_day: "Queda 1 día"
+  d_scout_inbox_days: "Quedan {n} días"
   coords: '◎ Valonia · 50,32°N 5,01°E'
   search_title: 'Buscar en Valonia'
   search_in: 'Buscar en {area}'
@@ -4271,6 +4293,7 @@ legend:
   line_knoop_t: 'Disco blanco, anillo morado y número, tal como lo dibujan las teselas de la red.'
   back_to_map: 'Volver al mapa'
 flash:
+  app_signed_out: "Se ha cerrado la sesión de la aplicación."
   already_signed_in: 'Ya tienes la sesión iniciada — aquí tienes el atlas.'
   email_verified: 'Tu correo se ha verificado. Ya puedes iniciar sesión.'
   password_reset: 'Tu contraseña se ha restablecido. Ya puedes iniciar sesión con la nueva.'
@@ -6193,3 +6216,30 @@ country_in_text:
   SB: 'Islas Salomón'
   SC: 'Seychelles'
   US: 'Estados Unidos'
+oauth:
+  authorize_h: "¿Dejar que %app% use tu cuenta?"
+  authorize_lead: "Has iniciado sesión como %name%. %app% pide:"
+  scope_tags: "enviar las marcas de tus salidas a tu bandeja de Scout"
+  scope_photos: "subir fotos a tu bandeja de Scout"
+  authorize_note: "La aplicación no puede leer, cambiar ni enviar nada más. Puedes cerrar su sesión en Ajustes cuando quieras."
+  authorize_allow: "Permitir"
+  authorize_deny: "Cancelar"
+  error_h: "Esta aplicación no puede iniciar sesión aquí"
+  error_lead: "Cycling Commons no conoce esta aplicación o su dirección de retorno. Actualiza la aplicación. Si no sirve, escríbenos."
+scout_app:
+  error:
+    insufficient_scope: "La aplicación no puede hacer esto. Cierra su sesión y vuelve a iniciarla."
+    invalid_field: "La aplicación envió algo que no podemos leer. Actualiza la aplicación."
+    bad_request: "La aplicación envió algo que no podemos leer. Actualiza la aplicación."
+    bad_tag: "La aplicación envió un tipo de marca que no conocemos. Actualiza la aplicación."
+    photo_consent_required: "Acepta una vez la licencia de las fotos en el sitio web y vuelve a enviar tus fotos."
+    rate_limited: "Hoy has enviado mucho. Vuelve a intentarlo más tarde."
+    payload_too_large: "Este archivo es demasiado grande."
+    unsupported_media_type: "No podemos leer este tipo de archivo."
+    storage_unavailable: "Ahora no se pueden guardar fotos. Vuelve a intentarlo más tarde."
+    missing_location: "Esto necesita un lugar en el mapa."
+    location_unresolvable: "Este lugar no está en ningún continente para el que guardemos fotos."
+    track_not_accepted: "Cycling Commons no acepta el trazado de una salida. Actualiza la aplicación."
+    segment_required: "Un tramo de firme necesita su línea de principio a fin."
+    unknown_photo: "Una foto de esta marca no la subiste tú, o ya está en uso."
+    in_progress: "Esta subida aún se está procesando. Vuelve a intentarlo en unos segundos."

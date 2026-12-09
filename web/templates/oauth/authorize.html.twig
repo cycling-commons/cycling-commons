@@ -1,0 +1,28 @@
+{# SPDX-License-Identifier: AGPL-3.0-only #}
+{# The Scout app asks once per account to sign in (scout-app-link.md section 3.1). #}
+{% extends 'base.html.twig' %}
+
+{% block head_styles %}
+<link rel="stylesheet" href="{{ asset('styles/page/oauth/authorize.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="oauth-wrap">
+  <h1>{{ 'oauth.authorize_h'|trans({'%app%': app_name}) }}</h1>
+  <p class="oauth-lead">{{ 'oauth.authorize_lead'|trans({'%app%': app_name, '%name%': app.user.displayName}) }}</p>
+  <ul class="oauth-scopes">
+    {% for scope in scopes %}
+      <li>{{ (scope == 'photos:create' ? 'oauth.scope_photos' : 'oauth.scope_tags')|trans }}</li>
+    {% endfor %}
+  </ul>
+  <p class="oauth-note">{{ 'oauth.authorize_note'|trans }}</p>
+  <form method="post" action="{{ path('oauth_authorize') }}" class="oauth-actions">
+    {% for name, value in fields %}
+      <input type="hidden" name="{{ name }}" value="{{ value }}">
+    {% endfor %}
+    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+    <button type="submit" name="decision" value="deny" class="oauth-btn ghost">{{ 'oauth.authorize_deny'|trans }}</button>
+    <button type="submit" name="decision" value="allow" class="oauth-btn">{{ 'oauth.authorize_allow'|trans }}</button>
+  </form>
+</div>
+{% endblock %}

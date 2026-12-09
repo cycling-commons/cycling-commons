@@ -9,6 +9,9 @@ namespace App\Media\Command;
 use App\Media\MediaDisposalService;
 use App\Media\MediaTakedownService;
 use App\Messaging\CuratorRoom;
+use App\Scout\Inbox\ScoutInbox;
+use App\Scout\Link\Idempotency;
+use App\Scout\Link\OAuthServer;
 use App\Support\BugReporterEmailRetention;
 use App\Support\ContactMessageRetention;
 use App\Support\ReportContactRetention;
@@ -34,7 +37,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * @api
  */
-#[AsCommand(name: 'app:media:gc', description: 'Collect orphaned uploads, expired rejected media, expired reporter contacts and expired support mail')]
+#[AsCommand(name: 'app:media:gc', description: 'Collect orphaned uploads, expired rejected media, expired reporter contacts, expired support mail and expired Scout app drafts and sign-ins')]
 final class MediaGcCommand extends Command
 {
     public function __construct(
@@ -44,6 +47,9 @@ final class MediaGcCommand extends Command
         private readonly ReportContactRetention $reportContacts,
         private readonly ContactMessageRetention $contactMessages,
         private readonly BugReporterEmailRetention $bugReporterEmails,
+        private readonly ScoutInbox $scoutInbox,
+        private readonly OAuthServer $oauth,
+        private readonly Idempotency $idempotency,
     ) {
         parent::__construct();
     }
@@ -53,6 +59,10 @@ final class MediaGcCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
 
+        // Scout inbox drafts after 14 days, with their photos, before the orphan sweep (scout-app-link.md §6.1).
+        $drafts = $this->scoutInbox->sweep();
+        $signIns = $this->oauth->sweep();
+        $this->idempotency->sweep();
         $orphans = $this->disposal->collectOrphans();
         $rejected = $this->disposal->collectRejected();
         $contacts = $this->takedowns->purgeExpiredContacts(new \DateTimeImmutable());
@@ -63,7 +73,7 @@ final class MediaGcCommand extends Command
         $roomImages = $this->room->collectUnclaimedImages();
 
         $io->success(\sprintf(
-            'Collected %d orphaned upload(s); deleted the objects of %d expired rejected photo(s); cleared %d expired photo reporter contact(s); cleared %d expired content report contact(s); deleted %d expired contact message(s); cleared %d expired bug reporter address(es); dropped %d unposted room picture(s).',
+            'Collected %d orphaned upload(s); deleted the objects of %d expired rejected photo(s); cleared %d expired photo reporter contact(s); cleared %d expired content report contact(s); deleted %d expired contact message(s); cleared %d expired bug reporter address(es); dropped %d unposted room picture(s); deleted %d expired Scout draft(s) and %d ended app sign-in(s).',
             $orphans,
             $rejected,
             $contacts,
@@ -71,6 +81,8 @@ final class MediaGcCommand extends Command
             $contactMessages,
             $bugReporterEmails,
             $roomImages,
+            $drafts,
+            $signIns,
         ));
 
         return Command::SUCCESS;

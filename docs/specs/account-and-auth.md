@@ -528,7 +528,9 @@ codes and disables the flag: audited, confirm-gated.
 
 ## 5. Firewall and access-control shape
 
-`web/config/packages/security.yaml`: a **single `main` firewall** (lazy):
+`web/config/packages/security.yaml`: a **single `main` firewall** (lazy).
+The Scout app's token sign-in adds a stateless `api_user` firewall when it is
+built (scout-app-link.md section 7).
 
 | Element | Value |
 |---|---|

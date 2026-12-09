@@ -419,6 +419,30 @@
     </a>
   </div>
 
+  {# Scout app sign-ins (scout-app-link.md section 3.3): one row each, Sign out ends it at once. #}
+  <div style="margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(20,22,14,.1)" id="apps">
+    <h2 class="sec">{{ 'settings.apps_label'|trans }}</h2>
+    {% if app_sign_ins is empty %}
+      <p class="fhelp" style="margin:0">{{ 'settings.apps_none'|trans }}</p>
+    {% else %}
+      <p class="fhelp" style="margin:0 0 .8rem">{{ 'settings.apps_help'|trans }}</p>
+      <ul style="list-style:none;margin:0;padding:0;max-width:42rem">
+        {% for app_row in app_sign_ins %}
+          <li style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid rgba(20,22,14,.08)">
+            <span>
+              <b>{{ app_row.name }}</b><br>
+              <span class="fhelp">{{ 'settings.apps_since'|trans({'%date%': app_row.created_at|cc_date}) }}{% if app_row.last_used_at %} · {{ 'settings.apps_last_used'|trans({'%date%': app_row.last_used_at|cc_date}) }}{% endif %}</span>
+            </span>
+            <form method="post" action="{{ path('settings_app_sign_out', {id: app_row.id}) }}">
+              <input type="hidden" name="_token" value="{{ csrf_token('app_sign_out') }}">
+              <button type="submit" class="btn ghost">{{ 'settings.apps_sign_out'|trans }}</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
   </div>{# /#tab-security #}
 
   {# Your data: download it, or delete the account (owner 2026-10-15, account-and-auth.md §8). #}

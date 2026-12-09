@@ -40,7 +40,7 @@ final class PublicApiCorsSubscriber implements EventSubscriberInterface
     public function onKernelRequest(RequestEvent $event): void
     {
         $request = $event->getRequest();
-        if (!$event->isMainRequest() || !$request->isMethod('OPTIONS') || !str_starts_with($request->getPathInfo(), '/v1/')) {
+        if (!$event->isMainRequest() || !$request->isMethod('OPTIONS') || !self::isPublic($request->getPathInfo())) {
             return;
         }
         $event->setResponse(new Response('', 204, self::CORS_HEADERS + ['Allow' => 'GET']));
@@ -48,11 +48,17 @@ final class PublicApiCorsSubscriber implements EventSubscriberInterface
 
     public function onKernelResponse(ResponseEvent $event): void
     {
-        if (!$event->isMainRequest() || !str_starts_with($event->getRequest()->getPathInfo(), '/v1/')) {
+        if (!$event->isMainRequest() || !self::isPublic($event->getRequest()->getPathInfo())) {
             return;
         }
         foreach (self::CORS_HEADERS as $name => $value) {
             $event->getResponse()->headers->set($name, $value);
         }
+    }
+
+    /** The public `/v1` API; the Scout app's own routes answer no browser (scout-app-link.md §4.4). */
+    private static function isPublic(string $path): bool
+    {
+        return str_starts_with($path, '/v1/') && 1 !== preg_match('~^/v1/(scout/|photos$|me$)~', $path);
     }
 }

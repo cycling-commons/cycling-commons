@@ -876,6 +876,12 @@ profile:
   public_pending_one: '%count% vorgeschlagene Route wartet auf Verifizierung'
   public_pending_many: '%count% vorgeschlagene Routen warten auf Verifizierung'
 settings:
+  apps_label: "Scout-Apps"
+  apps_none: "Keine Scout-App ist bei deinem Konto angemeldet."
+  apps_help: "Diese Apps können Markierungen und Fotos an deinen Scout-Eingang senden. Meldest du eine ab, hört sie sofort auf."
+  apps_since: "Angemeldet am %date%"
+  apps_last_used: "zuletzt genutzt am %date%"
+  apps_sign_out: "Abmelden"
   updates_consent: 'Schreib mir, wenn eine Version erscheint. Nur Release-Notizen, ein paar Mal im Jahr, und du kannst jederzeit aufhören: hier oder über einen Link in der Nachricht.'
   updates_consent_v2: "Halte mich auf dem Laufenden. Du kannst jederzeit aufhören: hier oder über einen Link in der Nachricht."
   updates_cadence_legend: 'Wie oft'
@@ -976,6 +982,8 @@ export:
       translations.json   Deine vorgeschlagenen UI-Übersetzungen. Das sind
                           AGPL-3.0-only-Beiträge, keine personenbezogenen Daten über
                           den Fahrer.
+      scout-app.json      Deine Entwürfe im Scout-Eingang und die Scout-Apps,
+                          die du angemeldet hast, ohne ihre Tokens.
       photos/index.json   Ein Eintrag pro hochgeladenem Foto, mit Status und
                           der zugehörigen Datei.
       photos/*.webp       Die Fotos selbst.
@@ -1014,6 +1022,11 @@ export:
 
       info@cyclingcommons.org
 scout:
+  inbox_title: "Scout-Eingang"
+  inbox_hint: "Markierungen und Fotos aus der Scout-App. Vervollständige sie und sende sie. Ein Entwurf wird nach 14 Tagen gelöscht."
+  inbox_empty: "Dein Scout-Eingang ist leer. Markierungen und Fotos, die du aus der Scout-App sendest, landen hier."
+  inbox_open_ride: "Lieber eine Fahrtdatei öffnen"
+  inbox_link: "Scout-Eingang (%count%)"
   kicker: 'Scout · der CC Tagger'
   title: 'Markiere, was du siehst — während du fährst.'
   lead: "Scout ist ein Feldrekorder mit einem Fingertipp, für deinen Radcomputer. Markiere eine Gefahrenstelle, eine Sperrung, einen Belagswechsel oder eine Wasserstelle genau dann, wenn du vorbeifährst: ohne anzuhalten, ohne Handy, ohne Tippen. Jede Markierung wird direkt in deine Aufzeichnung geschrieben, in einem offenen, dokumentierten Format. Mit einem Rückradar zählt Scout auch die Fahrzeuge, die dich überholen, und misst so den Verkehr auf den Straßen, die du fährst."
@@ -1175,6 +1188,15 @@ ride_check:
     length_range: 'Eine Tour muss zwischen %min% und %max% lang sein.'
     radius: 'Ungültige Suchdistanz.'
 map:
+  d_scout_inbox_photo: "Foto"
+  d_scout_inbox_what: "Was zeigt es?"
+  d_scout_inbox_remove_ask: "Diesen Entwurf und seine Fotos löschen? Du bekommst ihn nicht zurück."
+  d_scout_inbox_remove_failed: "Der Entwurf konnte nicht gelöscht werden. Versuche es noch einmal."
+  d_scout_inbox_need_what: "Wähle, was das Foto zeigt, bevor du es sendest."
+  d_scout_inbox_photos: "{n} Foto(s) aus der Scout-App, gesendet mit dieser Markierung"
+  d_scout_inbox_checking: "Prüfung"
+  d_scout_inbox_day: "Noch 1 Tag"
+  d_scout_inbox_days: "Noch {n} Tage"
   coords: '◎ Wallonien · 50.32°N 5.01°E'
   search_title: 'In Wallonien suchen'
   search_in: 'In {area} suchen'
@@ -4249,6 +4271,7 @@ legend:
   line_knoop_t: 'Weiße Scheibe, violetter Ring und Nummer, genau wie die Netz-Kacheln es zeichnen.'
   back_to_map: 'Zurück zur Karte'
 flash:
+  app_signed_out: "Die App ist abgemeldet."
   already_signed_in: 'Du bist bereits angemeldet — hier ist der Atlas.'
   email_verified: 'Deine E-Mail-Adresse wurde bestätigt. Du kannst dich jetzt anmelden.'
   password_reset: 'Dein Passwort wurde zurückgesetzt. Du kannst dich jetzt mit deinem neuen Passwort anmelden.'
@@ -6166,3 +6189,30 @@ country_in_text:
   SB: 'Salomonen'
   SC: 'Seychellen'
   US: 'Vereinigte Staaten'
+oauth:
+  authorize_h: "Darf %app% dein Konto nutzen?"
+  authorize_lead: "Du bist als %name% angemeldet. %app% möchte:"
+  scope_tags: "Markierungen deiner Fahrten an deinen Scout-Eingang senden"
+  scope_photos: "Fotos in deinen Scout-Eingang hochladen"
+  authorize_note: "Die App kann sonst nichts lesen, ändern oder senden. Du kannst sie jederzeit in den Einstellungen abmelden."
+  authorize_allow: "Erlauben"
+  authorize_deny: "Abbrechen"
+  error_h: "Diese App kann sich hier nicht anmelden"
+  error_lead: "Cycling Commons kennt diese App oder ihre Rücksprungadresse nicht. Aktualisiere die App. Hilft das nicht, schreib uns."
+scout_app:
+  error:
+    insufficient_scope: "Die App darf das nicht. Melde sie ab und melde dich neu an."
+    invalid_field: "Die App hat etwas gesendet, das wir nicht lesen können. Aktualisiere die App."
+    bad_request: "Die App hat etwas gesendet, das wir nicht lesen können. Aktualisiere die App."
+    bad_tag: "Die App hat eine Art von Markierung gesendet, die wir nicht kennen. Aktualisiere die App."
+    photo_consent_required: "Stimme der Fotolizenz einmal auf der Website zu und sende deine Fotos dann erneut."
+    rate_limited: "Du hast heute viel gesendet. Versuche es später noch einmal."
+    payload_too_large: "Diese Datei ist zu groß."
+    unsupported_media_type: "Diese Art von Datei können wir nicht lesen."
+    storage_unavailable: "Fotos können gerade nicht gespeichert werden. Versuche es später noch einmal."
+    missing_location: "Dazu gehört ein Ort auf der Karte."
+    location_unresolvable: "Dieser Ort liegt auf keinem Kontinent, für den wir Fotos speichern."
+    track_not_accepted: "Cycling Commons nimmt keine Fahrtspur an. Aktualisiere die App."
+    segment_required: "Ein Belagsabschnitt braucht seine Linie vom Anfang bis zum Ende."
+    unknown_photo: "Ein Foto dieser Markierung hast nicht du hochgeladen, oder es wird schon verwendet."
+    in_progress: "Dieser Upload wird noch bearbeitet. Versuche es in ein paar Sekunden noch einmal."

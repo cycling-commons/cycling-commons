@@ -1375,6 +1375,10 @@ window.CC_VENDOR = {{ {
   {% if not scout_review|default(false) %}
   window.CC_ROAD_SAFETY = {{ {url: path('map_road_safety'), token: csrf_token('road-safety')}|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }};
   {% endif %}
+  {# The Scout inbox (scout-app-link.md section 6): the drafts a Scout app sent, which fill the panel instead of a ride file. #}
+  {% if scout_inbox is defined and scout_inbox is not null %}
+  window.CC_SCOUT_INBOX = {{ scout_inbox|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
+  {% endif %}
   {% if scout_review|default(false) %}
   window.CC_TRAFFIC_TOKEN = {{ csrf_token('scout-traffic')|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
   {% endif %}

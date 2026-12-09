@@ -1007,6 +1007,11 @@
   .scout-pick{background:var(--trail);color:var(--ink);border:none;border-radius:6px;padding:.5rem .9rem;
     font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
   .scout-hint{margin:.6rem 0 0;font-size:.82rem;color:rgb(var(--chrome-fg) / .72);line-height:1.4}
+  /* The Scout inbox (scout-app-link.md section 6): a plain link in, a plain link out. */
+  .scout-inbox{margin-bottom:.4rem}
+  .scout-inbox-link{display:inline-block;margin:.5rem 0 .7rem;font-size:.82rem;color:var(--trail);text-decoration:underline;text-underline-offset:2px}
+  .scout-days{font-size:.72rem;color:rgb(var(--chrome-fg) / .65);margin-left:.35rem}
+  .scout-bphoto .scout-wait{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:.62rem;text-align:center;color:rgb(var(--chrome-fg) / .7)}
   /* A fixed small square beside the title (owner 2026-08-18: half the old
      mark, lead paragraph gone) - no measuring, no observer. The image stays
      out of flow so its 400px intrinsic width cannot drive the layout. */

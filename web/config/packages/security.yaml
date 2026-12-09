@@ -15,6 +15,18 @@ security:
         # a trap for whoever adds the first one (security scan 2026-08-25), so
         # only the profiler stays.
         dev: { pattern: ^/(_(profiler|wdt))/, security: false }
+        # The Scout app's own routes (docs/specs/scout-app-link.md §3, §4): a
+        # bearer token on every request, no session, no cookie. The token and
+        # revoke endpoints and the discovery file need no user at all.
+        scout_api:
+            pattern: ^/v1/(scout/|photos$|me$)
+            stateless: true
+            provider: app_users
+            custom_authenticators: [App\Security\ScoutTokenAuthenticator]
+            entry_point: App\Security\ScoutTokenAuthenticator
+        scout_oauth_public:
+            pattern: ^/(oauth/(token|revoke)$|\.well-known/scout-upload\.json$)
+            security: false
         main:
             lazy: true
             provider: app_users
@@ -143,6 +155,8 @@ security:
         # the login page; their auth is pinned by their own controller tests.
         - { path: '^(/[a-z]{2})?/translate', roles: ROLE_USER }
         - { path: ^/scout/tags, roles: ROLE_USER }
+        - { path: ^/scout/inbox, roles: ROLE_USER }
+        - { path: ^/oauth/authorize, roles: ROLE_USER }
         - { path: '^(/[a-z]{2})?/moderate', roles: ROLE_CURATOR }
         - { path: ^/admin, roles: ROLE_ADMIN }
 

@@ -13,6 +13,7 @@ use App\Catalog\PlaceKind;
 use App\Catalog\SurfaceVocabulary;
 use App\Contribution\CatalogContributionService;
 use App\Entity\User;
+use App\Scout\Inbox\ScoutInbox;
 use App\Scout\ScoutTag;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -36,11 +37,12 @@ final class ScoutIntakeController extends AbstractController
      *
      * @see docs/specs/moderation-and-contribution.md (Scout intake)
      */
-    private const array TRACK_KEYS = ['track', 'points', 'trkpt', 'polyline', 'records', 'route', 'coordinates', 'gpx', 'fit'];
+    public const array TRACK_KEYS = ['track', 'points', 'trkpt', 'polyline', 'records', 'route', 'coordinates', 'gpx', 'fit'];
 
     public function __construct(
         private readonly CatalogContributionService $contributions,
         private readonly ClockInterface $clock,
+        private readonly ScoutInbox $inbox,
     ) {
     }
 
@@ -169,6 +171,11 @@ final class ScoutIntakeController extends AbstractController
             }
 
             return new JsonResponse(['error' => 'invalid', 'messages' => $messages], 422);
+        }
+
+        // docs/specs/scout-app-link.md §6: a card from the Scout inbox leaves it once sent.
+        if (\is_string($payload['draftId'] ?? null)) {
+            $this->inbox->sent((int) $user->getId(), $payload['draftId']);
         }
 
         return new JsonResponse(['ok' => true, 'ref' => $receipt->reference]);

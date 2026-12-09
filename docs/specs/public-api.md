@@ -342,6 +342,10 @@ a key without any sales contact ([api-strategy.md §5](api-strategy.md)).
 to a Cycling Commons account for the moderation loop, so it requires a
 user-scoped token, not just the consuming app's key.
 
+The Scout phone app is not a partner app: it is the project's own app, and
+its rider signs in to a Cycling Commons account with OAuth. Its routes and
+tokens are in scout-app-link.md, not here.
+
 ## 4. Reference-only vs. hydrated: response detail
 
 Restates nothing; points at the owning policy. The default is **reference-only**

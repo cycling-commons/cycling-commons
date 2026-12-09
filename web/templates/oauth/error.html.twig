@@ -1,0 +1,14 @@
+{# SPDX-License-Identifier: AGPL-3.0-only #}
+{# An app sign-in with an unknown app or return address: shown here, never sent back (RFC 6749 section 4.1.2.1). #}
+{% extends 'base.html.twig' %}
+
+{% block head_styles %}
+<link rel="stylesheet" href="{{ asset('styles/page/oauth/authorize.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="oauth-wrap">
+  <h1>{{ 'oauth.error_h'|trans }}</h1>
+  <p class="oauth-lead">{{ 'oauth.error_lead'|trans }}</p>
+</div>
+{% endblock %}

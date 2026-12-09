@@ -15,6 +15,9 @@ Decided with the owner on 2026-09-18.
 is the app side of this format. This page is what the review page reads;
 when the two disagree, fix both in the same change.
 
+A signed-in Scout app can also send tags and photos straight to the
+rider's Scout inbox, with no bundle: scout-app-link.md.
+
 ## 1. What stays the same
 
 Everything is read in the rider's browser, as with a bare `.fit`. The page

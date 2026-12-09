@@ -84,6 +84,9 @@ Revisit when there is a separate infrastructure repository to hold it.
   addressed and served underneath `photo-uploads.md`.
 - `scout-bundle.md`: the ride bundle a Scout phone app exports and
   `/scout/review` opens: a FIT file plus photos and notes.
+- `scout-app-link.md`: signing in from the Scout phone app (OAuth with
+  PKCE) and the Scout inbox the app sends tags and photos to; the ride
+  itself is never sent.
 - `traffic-measurements.md`: traffic from a rider's bike radar: road pieces,
   the per-road summary Scout's ride review builds in the browser, the
   encrypted waiting room and plain totals on the server, and the curator

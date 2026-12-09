@@ -26,6 +26,9 @@ final class MediaDisposalService
     /** Unclaimed pending uploads older than this are orphans. @see docs/specs/photo-uploads.md §6 */
     public const int ORPHAN_DAYS = 7;
 
+    /** How long a Scout inbox draft keeps its photos (docs/specs/scout-app-link.md §6.1). */
+    public const int SCOUT_DRAFT_DAYS = 14;
+
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly MediaStorage $storage,
@@ -92,10 +95,13 @@ final class MediaDisposalService
         /** @var list<MediaUpload> $orphans */
         $orphans = $this->em->createQuery(
             'SELECT m FROM '.MediaUpload::class.' m
-             WHERE m.status IN (:pending) AND m.submissionId IS NULL AND m.routeId IS NULL AND m.createdAt < :cutoff',
+             WHERE m.status IN (:pending) AND m.submissionId IS NULL AND m.routeId IS NULL AND m.createdAt < :cutoff
+               AND (m.scoutDraftId IS NULL OR m.createdAt < :draftCutoff)',
         )
             ->setParameter('pending', [MediaStatus::Pending, MediaStatus::PendingScan])
             ->setParameter('cutoff', $cutoff)
+            // A Scout inbox draft holds its photos 14 days; a day more is the backstop for a draft that vanished without them.
+            ->setParameter('draftCutoff', $this->clock->now()->modify(\sprintf('-%d days', self::SCOUT_DRAFT_DAYS + 1)))
             ->getResult();
 
         foreach ($orphans as $orphan) {

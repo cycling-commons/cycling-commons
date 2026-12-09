@@ -28,6 +28,7 @@ use Symfony\Component\Uid\Uuid;
 #[ORM\Index(name: 'idx_media_item', columns: ['item_id'])]
 #[ORM\Index(name: 'idx_media_route', columns: ['route_id'])]
 #[ORM\Index(name: 'idx_media_route_suggestion', columns: ['route_suggestion_id'])]
+#[ORM\Index(name: 'idx_media_scout_draft', columns: ['scout_draft_id'])]
 class MediaUpload
 {
     #[ORM\Id]
@@ -112,6 +113,15 @@ class MediaUpload
      */
     #[ORM\Column(name: 'route_id', type: Types::BIGINT, nullable: true)]
     private ?int $routeId = null;
+
+    /**
+     * The Scout inbox draft holding this photo until the rider sends it; keeps
+     * it out of the orphan sweep for the draft's 14 days.
+     *
+     * @see docs/specs/scout-app-link.md §6
+     */
+    #[ORM\Column(name: 'scout_draft_id', type: 'uuid', nullable: true)]
+    private ?Uuid $scoutDraftId = null;
 
     /** The photo correction this photo came with; null when it came with the route proposal. @see docs/specs/photo-uploads.md §5i */
     #[ORM\Column(name: 'route_suggestion_id', type: Types::BIGINT, nullable: true)]
@@ -418,6 +428,17 @@ class MediaUpload
     {
         $this->routeId = $routeId;
         $this->routeSuggestionId = $suggestionId;
+    }
+
+    /** Held by a Scout inbox draft, or released from it with null. */
+    public function holdForScoutDraft(?Uuid $draftId): void
+    {
+        $this->scoutDraftId = $draftId;
+    }
+
+    public function getScoutDraftId(): ?Uuid
+    {
+        return $this->scoutDraftId;
     }
 
     /** Bound to a submission or to a route: no longer an orphan, and never again claimable. */

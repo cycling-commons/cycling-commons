@@ -135,6 +135,20 @@ tables:
         Every version of a town text, a region's geography text and a region's history text,
         one row per write: its words, who wrote and approved it, and when; the public list of
         a text's changes (moderation-and-contribution.md 3.1f).
+    api_idempotency: >-
+        The answer each Scout app upload got, keyed on the rider and a hash of its Idempotency-Key,
+        so a retry gets the same answer; kept 14 days.
+    oauth_consent: >-
+        Which Scout app a rider allowed to sign in, and with which scopes, so a later sign-in asks nothing.
+    oauth_code: >-
+        One-time sign-in codes of the Scout app (SHA-256 only, PKCE challenge, 5 minutes).
+    oauth_grant: >-
+        One row per Scout app sign-in: the rider, the app, the scopes, first and last use, and when it was signed out.
+    oauth_token: >-
+        Access and refresh tokens of a Scout app sign-in, as SHA-256 only, with their expiry.
+    scout_draft: >-
+        Tags and photos a Scout app sent to the rider's inbox, waiting to be finished on the website: place,
+        Scout pick, note, the day (never a time), a stretch line; deleted when sent, removed or after 14 days.
     job_run: >-
         Last good run of each daily console job; the admin dashboard warns when one is late.
 

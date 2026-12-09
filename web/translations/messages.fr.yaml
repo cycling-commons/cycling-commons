@@ -874,6 +874,12 @@ profile:
   public_pending_one: '%count% itinéraire proposé en attente de vérification'
   public_pending_many: '%count% itinéraires proposés en attente de vérification'
 settings:
+  apps_label: "Applications Scout"
+  apps_none: "Aucune application Scout n'est connectée à votre compte."
+  apps_help: "Ces applications peuvent envoyer des repères et des photos vers votre boîte Scout. Déconnectez-en une et elle s'arrête aussitôt."
+  apps_since: "Connectée le %date%"
+  apps_last_used: "dernière utilisation le %date%"
+  apps_sign_out: "Déconnecter"
   updates_consent: 'Prévenez-moi par courriel quand une version sort. Uniquement des notes de version, quelques fois par an, et vous pouvez arrêter quand vous voulez, ici ou depuis un lien dans le message.'
   updates_consent_v2: "Tenez-moi au courant. Vous pouvez arrêter quand vous voulez, ici ou depuis un lien dans le message."
   updates_cadence_legend: 'À quelle fréquence'
@@ -974,6 +980,8 @@ export:
       translations.json   Vos propositions de traduction de l'interface. Ce
                           sont des contributions AGPL-3.0-only, pas des données
                           personnelles sur le cycliste.
+      scout-app.json      Vos brouillons de la boîte Scout, et les applications
+                          Scout que vous avez connectées, sans leurs jetons.
       photos/index.json   Une entrée par photo envoyée, avec son statut et le
                           fichier correspondant.
       photos/*.webp       Les photos elles-mêmes.
@@ -1009,6 +1017,11 @@ export:
 
       info@cyclingcommons.org
 scout:
+  inbox_title: "Boîte Scout"
+  inbox_hint: "Repères et photos venus de l'application Scout. Complétez-les et envoyez-les. Un brouillon est supprimé après 14 jours."
+  inbox_empty: "Votre boîte Scout est vide. Les repères et photos que vous envoyez depuis l'application Scout arrivent ici."
+  inbox_open_ride: "Ouvrir plutôt un fichier de sortie"
+  inbox_link: "Boîte Scout (%count%)"
   kicker: 'Scout · le CC Tagger'
   title: 'Marquez ce que vous voyez, en roulant.'
   lead: "Scout est un enregistreur de terrain à une pression, pour votre compteur. Signalez un danger, une route fermée, un changement de revêtement ou un point d'eau au moment où vous passez : sans vous arrêter, sans téléphone, sans rien taper. Chaque marqueur est écrit directement dans le fichier de votre sortie, dans un format ouvert et documenté. Avec un radar arrière, Scout compte aussi les véhicules qui vous dépassent, pour mesurer le trafic sur les routes où vous roulez."
@@ -1170,6 +1183,15 @@ ride_check:
     length_range: 'Un parcours doit faire entre %min% et %max%.'
     radius: 'Distance de recherche non valide.'
 map:
+  d_scout_inbox_photo: "Photo"
+  d_scout_inbox_what: "Que montre-t-elle ?"
+  d_scout_inbox_remove_ask: "Supprimer ce brouillon et ses photos ? Vous ne pourrez pas le récupérer."
+  d_scout_inbox_remove_failed: "Ce brouillon n'a pas pu être supprimé. Réessayez."
+  d_scout_inbox_need_what: "Choisissez ce que montre la photo avant de l'envoyer."
+  d_scout_inbox_photos: "{n} photo(s) de l'application Scout, envoyée(s) avec ce repère"
+  d_scout_inbox_checking: "Vérification"
+  d_scout_inbox_day: "Encore 1 jour"
+  d_scout_inbox_days: "Encore {n} jours"
   coords: '◎ Wallonie · 50.32°N 5.01°E'
   search_title: 'Rechercher en Wallonie'
   search_in: 'Rechercher dans {area}'
@@ -4244,6 +4266,7 @@ legend:
   line_knoop_t: 'Disque blanc, anneau violet et numéro, exactement comme les tuiles du réseau le dessinent.'
   back_to_map: 'Retour à la carte'
 flash:
+  app_signed_out: "L'application est déconnectée."
   already_signed_in: 'Vous êtes déjà connecté — voici l''atlas.'
   email_verified: 'Votre adresse e-mail a été vérifiée. Vous pouvez maintenant vous connecter.'
   password_reset: 'Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.'
@@ -6161,3 +6184,30 @@ country_in_text:
   SB: 'Îles Salomon'
   SC: 'Seychelles'
   US: 'États-Unis'
+oauth:
+  authorize_h: "Autoriser %app% à utiliser votre compte ?"
+  authorize_lead: "Vous êtes connecté en tant que %name%. %app% demande à :"
+  scope_tags: "envoyer les repères de vos sorties vers votre boîte Scout"
+  scope_photos: "envoyer des photos vers votre boîte Scout"
+  authorize_note: "L'application ne peut rien lire, modifier ou envoyer d'autre. Vous pouvez la déconnecter à tout moment dans les Réglages."
+  authorize_allow: "Autoriser"
+  authorize_deny: "Annuler"
+  error_h: "Cette application ne peut pas se connecter ici"
+  error_lead: "Cycling Commons ne connaît pas cette application ou son adresse de retour. Mettez l'application à jour. Si cela ne suffit pas, contactez-nous."
+scout_app:
+  error:
+    insufficient_scope: "L'application n'a pas le droit de faire cela. Déconnectez-la et reconnectez-vous."
+    invalid_field: "L'application a envoyé quelque chose que nous ne pouvons pas lire. Mettez l'application à jour."
+    bad_request: "L'application a envoyé quelque chose que nous ne pouvons pas lire. Mettez l'application à jour."
+    bad_tag: "L'application a envoyé un type de repère que nous ne connaissons pas. Mettez l'application à jour."
+    photo_consent_required: "Acceptez une fois la licence des photos sur le site, puis renvoyez vos photos."
+    rate_limited: "Vous avez beaucoup envoyé aujourd'hui. Réessayez plus tard."
+    payload_too_large: "Ce fichier est trop lourd."
+    unsupported_media_type: "Nous ne pouvons pas lire ce type de fichier."
+    storage_unavailable: "Les photos ne peuvent pas être enregistrées pour le moment. Réessayez plus tard."
+    missing_location: "Il faut un lieu sur la carte."
+    location_unresolvable: "Ce lieu n'est sur aucun continent pour lequel nous stockons des photos."
+    track_not_accepted: "Cycling Commons n'accepte pas de trace de sortie. Mettez l'application à jour."
+    segment_required: "Un tronçon de revêtement a besoin de sa ligne du début à la fin."
+    unknown_photo: "Une photo de ce repère n'a pas été envoyée par vous, ou elle est déjà utilisée."
+    in_progress: "Cet envoi est encore en cours de traitement. Réessayez dans quelques secondes."

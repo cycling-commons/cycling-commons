@@ -11,6 +11,8 @@ use App\Media\Entity\MediaUpload;
 use App\Media\MediaAction;
 use App\Media\MediaStorage;
 use App\Media\MediaTakedownSource;
+use App\Scout\Inbox\ScoutInbox;
+use App\Scout\Link\OAuthServer;
 use Doctrine\DBAL\Connection;
 use Psr\Clock\ClockInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -32,6 +34,8 @@ final class DataExportService
         private readonly MediaStorage $storage,
         private readonly ClockInterface $clock,
         private readonly TranslatorInterface $translator,
+        private readonly ScoutInbox $scoutInbox,
+        private readonly OAuthServer $oauth,
     ) {
     }
 
@@ -63,6 +67,8 @@ final class DataExportService
         $zip->addFromString('consent.json', $this->json($this->consent($userId)));
         $zip->addFromString('translations.json', $this->json($this->translations($userId)));
         $zip->addFromString('map-presets.json', $this->json($this->mapPresets($userId)));
+        // docs/specs/scout-app-link.md §6.1: the Scout inbox drafts and the app sign-ins, never a token.
+        $zip->addFromString('scout-app.json', $this->json(['inbox' => $this->scoutInbox->exportFor($userId)] + $this->oauth->exportFor($userId)));
 
         // addFile() reads at close(); addFromString() would hold every photo in RAM.
         $staged = $this->stagePhotos($userId, $zip);

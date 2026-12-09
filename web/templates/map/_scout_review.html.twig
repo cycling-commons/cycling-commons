@@ -20,10 +20,21 @@
   <div class="scout-head">
     <span class="scout-markbox"><img class="scout-mark" src="{{ asset('brand/scout-logo.svg') }}" alt=""></span>
     <div class="scout-headtext">
-      <h2>{{ 'scout.review_title'|trans }}</h2>
+      <h2>{{ (scout_inbox is not null ? 'scout.inbox_title' : 'scout.review_title')|trans }}</h2>
     </div>
   </div>
 
+  {# The Scout inbox (scout-app-link.md section 6): drafts from the Scout app
+     instead of a ride file. No drop zone; the cards are the same. #}
+  {% if scout_inbox is not null %}
+  <div class="scout-inbox" id="scoutInbox">
+    <p class="scout-hint">{{ (scout_inbox is empty ? 'scout.inbox_empty' : 'scout.inbox_hint')|trans }}</p>
+    <a class="scout-inbox-link" href="{{ path('scout_review') }}">{{ 'scout.inbox_open_ride'|trans }}</a>
+  </div>
+  {% else %}
+  {% if scout_inbox_count > 0 %}
+  <a class="scout-inbox-link" href="{{ path('scout_inbox') }}">{{ 'scout.inbox_link'|trans({'%count%': scout_inbox_count}) }}</a>
+  {% endif %}
   <div class="scout-drop" id="scoutDrop">
     {# One ride or many (docs/specs/traffic-measurements.md §3.2): several files,
        or a .zip with several rides, go to several-rides mode, read here one file
@@ -32,6 +43,7 @@
     <button type="button" class="scout-pick" id="scoutPick">{{ 'scout.review_pick'|trans }}</button>
     <p class="scout-hint">{{ 'scout.review_hint'|trans }}</p>
   </div>
+  {% endif %}
 
   {# Two steps only when the ride has radar data: tags, then traffic. A ride
      without radar shows the tag review alone, exactly as before. #}

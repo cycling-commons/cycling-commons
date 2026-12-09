@@ -180,14 +180,26 @@
       })
         .then(function (res) { if (!res.ok) throw new Error('bootstrap'); return res.json(); })
         .then(function (data) {
+          booted = true;
           if (data && data.consentId) {
             consentId = data.consentId;
             renderConsent(data.consentedAt);
           } else {
             renderConsentPrompt();
+            if (askAfterBoot) openConsentModal();
           }
         })
-        .catch(function () { renderConsentPrompt(); });
+        .catch(function () { booted = true; renderConsentPrompt(); });
+    }
+
+    /* The licence asked for with no file in hand: the Scout app sends a rider
+       here before its first photo upload (scout-app-link.md section 4.1). */
+    var booted = false;
+    var askAfterBoot = false;
+    function askConsent() {
+      if (consentId) return;
+      if (!booted) { askAfterBoot = true; return; }
+      openConsentModal();
     }
 
     function ensureToken() {
@@ -566,6 +578,6 @@
 
     /* `accept` lets a page hand over files it already holds (a Scout bundle's
        photos); they take the same consent gate as a picked file. */
-    return { count: function () { return items.length; }, accept: accept };
+    return { count: function () { return items.length; }, accept: accept, askConsent: askConsent };
   };
 })();

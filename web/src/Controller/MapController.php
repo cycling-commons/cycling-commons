@@ -47,6 +47,7 @@ use App\Moderation\DeskSeen;
 use App\Moderation\ModerationScopeProvider;
 use App\Moderation\SeenSubject;
 use App\Moderation\SubmissionQueue;
+use App\Scout\Inbox\ScoutInbox;
 use App\Scout\ScoutTag;
 use App\Security\TwoFactorPolicy;
 use App\Service\BaseAreaResolver;
@@ -92,8 +93,25 @@ final class MapController extends AbstractController
         return $this->map($request, $queue, $schema, $translator, $scopeProvider, $twoFactorPolicy, $coverage, $surface, $routes, $regions, $catalogProvider, $settings, $freshness, $db, scoutReview: true, roadPieces: $roadPieces);
     }
 
+    /**
+     * Scout inbox: the review page, filled from the drafts a signed-in Scout
+     * app sent instead of from a ride file. The app never sends a ride.
+     *
+     * @see docs/specs/scout-app-link.md §6
+     */
+    #[Route('/scout/inbox', name: 'scout_inbox', methods: ['GET'])]
+    #[IsGranted('ROLE_USER')]
+    public function scoutInbox(Request $request, SubmissionQueue $queue, CatalogSchemaProvider $schema, TranslatorInterface $translator, ModerationScopeProvider $scopeProvider, TwoFactorPolicy $twoFactorPolicy, CoverageManifest $coverage, SurfaceManifest $surface, RoutesManifest $routes, RegionRegistryProvider $regions, CatalogProvider $catalogProvider, SettingsProviderInterface $settings, ConfirmationFreshness $freshness, Connection $db, ScoutInbox $inbox): Response
+    {
+        $user = $this->getUser();
+        \assert($user instanceof User);
+
+        return $this->map($request, $queue, $schema, $translator, $scopeProvider, $twoFactorPolicy, $coverage, $surface, $routes, $regions, $catalogProvider, $settings, $freshness, $db, scoutReview: true, inboxDrafts: $inbox->listFor((int) $user->getId()));
+    }
+
+    /** @param list<array<string, mixed>>|null $inboxDrafts the Scout inbox's drafts, on /scout/inbox only */
     #[Route('/map', name: 'map')]
-    public function map(Request $request, SubmissionQueue $queue, CatalogSchemaProvider $schema, TranslatorInterface $translator, ModerationScopeProvider $scopeProvider, TwoFactorPolicy $twoFactorPolicy, CoverageManifest $coverage, SurfaceManifest $surface, RoutesManifest $routes, RegionRegistryProvider $regions, CatalogProvider $catalogProvider, SettingsProviderInterface $settings, ConfirmationFreshness $freshness, Connection $db, bool $scoutReview = false, ?RoadPiecesManifest $roadPieces = null): Response
+    public function map(Request $request, SubmissionQueue $queue, CatalogSchemaProvider $schema, TranslatorInterface $translator, ModerationScopeProvider $scopeProvider, TwoFactorPolicy $twoFactorPolicy, CoverageManifest $coverage, SurfaceManifest $surface, RoutesManifest $routes, RegionRegistryProvider $regions, CatalogProvider $catalogProvider, SettingsProviderInterface $settings, ConfirmationFreshness $freshness, Connection $db, bool $scoutReview = false, ?RoadPiecesManifest $roadPieces = null, ?array $inboxDrafts = null): Response
     {
         // Three bucket round trips, started together instead of one after the
         // other. Read in sequence they add up, and each carries its own
@@ -243,6 +261,11 @@ final class MapController extends AbstractController
         }
 
         $params['scout_review'] = $scoutReview;
+        // docs/specs/scout-app-link.md §6: the inbox fills the review panel; the review page links to it.
+        $params['scout_inbox'] = $inboxDrafts;
+        $params['scout_inbox_count'] = $scoutReview && null === $inboxDrafts && $user instanceof User
+            ? (int) $db->fetchOne('SELECT COUNT(*) FROM scout_draft WHERE user_id = :u', ['u' => (int) $user->getId()])
+            : 0;
         // docs/specs/moderation-and-contribution.md (Scout intake) — one vocabulary, shared with the endpoint.
         $offers = [];
         foreach (ScoutTag::TYPES as $tagType) {
@@ -514,6 +537,10 @@ final class MapController extends AbstractController
             'scoutBundleBad' => 'd_scout_bundle_bad', 'scoutBundleVersion' => 'd_scout_bundle_version',
             'scoutBundleTooLarge' => 'd_scout_bundle_too_large', 'scoutBundlePhotos' => 'd_scout_bundle_photos',
             'scoutBundlePhotoRemove' => 'd_scout_bundle_photo_remove', 'scoutBundlePhotosFailed' => 'd_scout_bundle_photos_failed',
+            'scoutInboxPhoto' => 'd_scout_inbox_photo', 'scoutInboxWhat' => 'd_scout_inbox_what',
+            'scoutInboxRemoveAsk' => 'd_scout_inbox_remove_ask', 'scoutInboxRemoveFailed' => 'd_scout_inbox_remove_failed',
+            'scoutInboxNeedWhat' => 'd_scout_inbox_need_what', 'scoutInboxPhotos' => 'd_scout_inbox_photos',
+            'scoutInboxChecking' => 'd_scout_inbox_checking', 'scoutInboxDay' => 'd_scout_inbox_day', 'scoutInboxDays' => 'd_scout_inbox_days',
             'scoutBundleUnmatched' => 'd_scout_bundle_unmatched',
             'scoutAddPhoto' => 'd_scout_add_photo', 'scoutPhotoAttached' => 'd_scout_photo_attached', 'scoutPhotosAttached' => 'd_scout_photos_attached',
             'scoutRadar' => 'd_scout_radar', 'scoutRadar1' => 'd_scout_radar_1',

@@ -876,6 +876,12 @@ profile:
   public_pending_one: '%count% proposed route awaiting verification'
   public_pending_many: '%count% proposed routes awaiting verification'
 settings:
+  apps_label: "Scout apps"
+  apps_none: "No Scout app is signed in to your account."
+  apps_help: "These apps can send tags and photos to your Scout inbox. Sign one out and it stops at once."
+  apps_since: "Signed in %date%"
+  apps_last_used: "last used %date%"
+  apps_sign_out: "Sign out"
   updates_consent: 'Email me when a release ships. Release notes only, a few times a year, and you can stop at any time from here or from a link in the message.'
   updates_consent_v2: "Keep me up to date. You can stop at any time from here or from a link in the message."
   updates_cadence_legend: 'How often'
@@ -972,6 +978,8 @@ export:
                           version of it, and when.
       translations.json   Your proposed UI translations. These are AGPL-3.0-only
                           contributions, not personal data about the rider.
+      scout-app.json      Your Scout inbox drafts, and the Scout apps you let
+                          sign in, without their tokens.
       photos/index.json   One entry per photo you uploaded, with its status and
                           the file it corresponds to.
       photos/*.webp       The photos themselves.
@@ -1005,6 +1013,11 @@ export:
 
       info@cyclingcommons.org
 scout:
+  inbox_title: "Scout inbox"
+  inbox_hint: "Tags and photos from the Scout app. Finish each one and send it. A draft is deleted after 14 days."
+  inbox_empty: "Your Scout inbox is empty. Tags and photos you send from the Scout app come here."
+  inbox_open_ride: "Open a ride file instead"
+  inbox_link: "Scout inbox (%count%)"
   kicker: 'Scout · the CC Tagger'
   title: 'Tag what you see, while you ride.'
   lead: "Scout is a one-tap field recorder for your bike computer. Mark a hazard, a closure, a surface change or a water stop as you pass it: no stopping, no phone, no typing. Every tag is written straight into your ride file, in an open, documented format. With a rear radar, Scout also counts the vehicles that pass you, to measure the traffic on the roads you ride."
@@ -1773,6 +1786,15 @@ ride_check:
     length_range: 'A ride must be between %min% and %max%.'
     radius: 'Invalid search distance.'
 map:
+  d_scout_inbox_photo: "Photo"
+  d_scout_inbox_what: "What does it show?"
+  d_scout_inbox_remove_ask: "Delete this draft and its photos? You cannot get it back."
+  d_scout_inbox_remove_failed: "That draft could not be deleted. Try again."
+  d_scout_inbox_need_what: "Pick what the photo shows before you send it."
+  d_scout_inbox_photos: "{n} photo(s) from the Scout app, sent with this tag"
+  d_scout_inbox_checking: "Checking"
+  d_scout_inbox_day: "1 day left"
+  d_scout_inbox_days: "{n} days left"
   coords: '◎ Wallonia · 50.32°N 5.01°E'
   search_title: 'Search in Wallonia'
   search_in: 'Search in {area}'
@@ -4263,6 +4285,7 @@ legend:
   line_knoop_t: 'A knooppunt: white disc, purple ring and number, exactly as the network tiles draw it.'
   back_to_map: 'Back to the map'
 flash:
+  app_signed_out: "The app is signed out."
   already_signed_in: 'You are already signed in — here is the atlas.'
   email_verified: 'Your email has been verified. You can now sign in.'
   password_reset: 'Your password has been reset. You can now sign in with your new password.'
@@ -6183,3 +6206,30 @@ country_in_text:
   SB: 'the Solomon Islands'
   SC: 'the Seychelles'
   US: 'the USA'
+oauth:
+  authorize_h: "Let %app% use your account?"
+  authorize_lead: "You are signed in as %name%. %app% asks to:"
+  scope_tags: "send tags from your rides to your Scout inbox"
+  scope_photos: "upload photos to your Scout inbox"
+  authorize_note: "The app cannot read, change or send anything else. You can sign it out in Settings at any time."
+  authorize_allow: "Allow"
+  authorize_deny: "Cancel"
+  error_h: "This app cannot sign in here"
+  error_lead: "Cycling Commons does not know this app or its return address. Update the app. If that does not help, contact us."
+scout_app:
+  error:
+    insufficient_scope: "The app may not do this. Sign it out and sign in again."
+    invalid_field: "The app sent something we cannot read. Update the app."
+    bad_request: "The app sent something we cannot read. Update the app."
+    bad_tag: "The app sent a tag type we do not know. Update the app."
+    photo_consent_required: "Agree to the photo licence once on the website, then send your photos again."
+    rate_limited: "You sent a lot today. Try again later."
+    payload_too_large: "This file is too large."
+    unsupported_media_type: "We cannot read this kind of file."
+    storage_unavailable: "Photos cannot be stored right now. Try again later."
+    missing_location: "This needs a place on the map."
+    location_unresolvable: "This place is not on a continent we store photos for."
+    track_not_accepted: "Cycling Commons does not take a ride track. Update the app."
+    segment_required: "A surface stretch needs its line from start to end."
+    unknown_photo: "A photo in this tag is not one you uploaded, or it is already used."
+    in_progress: "This upload is still being handled. Try again in a few seconds."

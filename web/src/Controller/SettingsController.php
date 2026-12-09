@@ -14,6 +14,8 @@ use App\Map\MapPresets;
 use App\Map\PresetCatalog;
 use App\Media\RiderCreditSync;
 use App\Routing\LocalePrefix;
+use App\Scout\Link\OAuthClients;
+use App\Scout\Link\OAuthServer;
 use App\Service\BaseLocationService;
 use App\Service\UserDeletionService;
 use Doctrine\DBAL\ArrayParameterType;
@@ -57,7 +59,7 @@ final class SettingsController extends AbstractController
     }
 
     #[Route('/account/settings', name: 'settings')]
-    public function index(Request $request): Response
+    public function index(Request $request, OAuthServer $oauth, OAuthClients $clients): Response
     {
         /** @var User $user */
         $user = $this->getUser();
@@ -183,6 +185,8 @@ final class SettingsController extends AbstractController
             'passwordForm' => $passwordForm,
             'active_tab' => $activeTab,
             'base_region_slugs' => $baseRegionSlugs,
+            // Scout app sign-ins (scout-app-link.md section 3.3): one row each, with Sign out.
+            'app_sign_ins' => array_map(static fn (array $g): array => $g + ['name' => $clients->name($g['client_id'])], $oauth->grantsFor((int) $user->getId())),
             'has_approved_photos' => $user->isPublicProfile() && $this->hasApprovedPhotos($user),
             // The display-name hint, answered here too so it shows without
             // JavaScript, after a save as on any visit (account-and-auth.md §9).
@@ -254,6 +258,25 @@ final class SettingsController extends AbstractController
         $this->addFlash('success', 'flash.deletion_code_sent');
 
         return $this->redirectToRoute('settings', ['tab' => 'data']);
+    }
+
+    /**
+     * Sign one Scout app out: its tokens stop working at once.
+     *
+     * @see docs/specs/scout-app-link.md §3.3
+     */
+    #[Route('/account/settings/apps/{id}/sign-out', name: 'settings_app_sign_out', requirements: ['id' => '\d{1,18}'], methods: ['POST'])]
+    public function appSignOut(int $id, Request $request, OAuthServer $oauth): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+        if (!$this->isCsrfTokenValid('app_sign_out', $request->request->getString('_token'))) {
+            $this->addFlash('error', 'flash.invalid_token');
+        } elseif ($oauth->revokeGrant((int) $user->getId(), $id)) {
+            $this->addFlash('success', 'flash.app_signed_out');
+        }
+
+        return $this->redirectToRoute('settings', ['tab' => 'security', '_fragment' => 'apps']);
     }
 
     /**

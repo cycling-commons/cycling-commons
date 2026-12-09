@@ -55,6 +55,14 @@ final class ScoutTag
     ];
 
     /**
+     * A surface tap's poi_detail in OSM `surface=` spelling: the mirror of
+     * OSM_SURFACE in assets/lib/scout-fit.js, which the Scout inbox reads too.
+     *
+     * @var array<int, string>
+     */
+    public const array SURFACE_OSM = [1 => 'asphalt', 2 => 'concrete', 3 => 'paving_stones', 4 => 'sett', 5 => 'cobblestone', 6 => 'gravel', 7 => 'ground', 8 => 'sand'];
+
+    /**
      * @var array<string, array<int, array<string, string>>> tag type → poi_detail → form attributes
      */
     public const array DETAIL_FIELDS = [

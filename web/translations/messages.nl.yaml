@@ -876,6 +876,12 @@ profile:
   public_pending_one: '%count% voorgestelde route wacht op verificatie'
   public_pending_many: '%count% voorgestelde routes wachten op verificatie'
 settings:
+  apps_label: "Scout-apps"
+  apps_none: "Er is geen Scout-app ingelogd op je account."
+  apps_help: "Deze apps kunnen markeringen en foto's naar je Scout-inbox sturen. Meld er een af en die stopt meteen."
+  apps_since: "Ingelogd op %date%"
+  apps_last_used: "laatst gebruikt op %date%"
+  apps_sign_out: "Afmelden"
   updates_consent: 'Mail me als er een uitgave komt. Alleen release-notities, een paar keer per jaar, en je kunt altijd stoppen: hier of via een link in het bericht.'
   updates_consent_v2: "Houd me op de hoogte. Je kunt altijd stoppen: hier of via een link in het bericht."
   updates_cadence_legend: 'Hoe vaak'
@@ -976,6 +982,8 @@ export:
       translations.json   Jouw voorgestelde UI-vertalingen. Dit zijn
                           AGPL-3.0-only-bijdragen, geen persoonsgegevens over de
                           fietser.
+      scout-app.json      Je concepten in de Scout-inbox, en de Scout-apps die
+                          je liet inloggen, zonder hun tokens.
       photos/index.json   Eén regel per geüploade foto, met status en het
                           bijbehorende bestand.
       photos/*.webp       De foto's zelf.
@@ -1011,6 +1019,11 @@ export:
 
       info@cyclingcommons.org
 scout:
+  inbox_title: "Scout-inbox"
+  inbox_hint: "Markeringen en foto's uit de Scout-app. Maak ze af en verstuur ze. Een concept wordt na 14 dagen verwijderd."
+  inbox_empty: "Je Scout-inbox is leeg. Markeringen en foto's die je vanuit de Scout-app verstuurt, komen hier."
+  inbox_open_ride: "Open liever een ritbestand"
+  inbox_link: "Scout-inbox (%count%)"
   kicker: 'Scout · de CC Tagger'
   title: 'Markeer wat je ziet, terwijl je rijdt.'
   lead: "Scout is een veldrecorder met één druk op de knop, voor je fietscomputer. Markeer een gevaar, een afsluiting, een verandering van ondergrond of een waterpunt op het moment dat je erlangs rijdt: zonder te stoppen, zonder telefoon, zonder typen. Elke markering wordt rechtstreeks in je ritbestand geschreven, in een open, gedocumenteerd formaat. Met een achterradar telt Scout ook de voertuigen die je passeren, om het verkeer te meten op de wegen waar je fietst."
@@ -1172,6 +1185,15 @@ ride_check:
     length_range: 'Een rit moet tussen %min% en %max% lang zijn.'
     radius: 'Ongeldige zoekafstand.'
 map:
+  d_scout_inbox_photo: "Foto"
+  d_scout_inbox_what: "Wat staat erop?"
+  d_scout_inbox_remove_ask: "Dit concept en zijn foto's verwijderen? Je krijgt het niet terug."
+  d_scout_inbox_remove_failed: "Dat concept kon niet worden verwijderd. Probeer het opnieuw."
+  d_scout_inbox_need_what: "Kies wat er op de foto staat voordat je hem verstuurt."
+  d_scout_inbox_photos: "{n} foto('s) uit de Scout-app, verstuurd met deze markering"
+  d_scout_inbox_checking: "Controle"
+  d_scout_inbox_day: "Nog 1 dag"
+  d_scout_inbox_days: "Nog {n} dagen"
   coords: '◎ Wallonië · 50.32°N 5.01°E'
   search_title: 'Zoeken in Wallonië'
   search_in: 'Zoeken in {area}'
@@ -4248,6 +4270,7 @@ legend:
   line_knoop_t: 'Witte schijf, paarse ring en nummer, precies zoals de netwerktegels het tekenen.'
   back_to_map: 'Terug naar de kaart'
 flash:
+  app_signed_out: "De app is afgemeld."
   already_signed_in: 'Je bent al ingelogd — hier is de atlas.'
   email_verified: 'Je e-mailadres is bevestigd. Je kunt nu inloggen.'
   password_reset: 'Je wachtwoord is opnieuw ingesteld. Je kunt nu inloggen met je nieuwe wachtwoord.'
@@ -6165,3 +6188,30 @@ country_in_text:
   SB: 'de Salomonseilanden'
   SC: 'de Seychellen'
   US: 'de VS'
+oauth:
+  authorize_h: "Mag %app% je account gebruiken?"
+  authorize_lead: "Je bent ingelogd als %name%. %app% vraagt om:"
+  scope_tags: "markeringen van je ritten naar je Scout-inbox te sturen"
+  scope_photos: "foto's naar je Scout-inbox te uploaden"
+  authorize_note: "De app kan verder niets lezen, wijzigen of versturen. Je kunt de app altijd afmelden in Instellingen."
+  authorize_allow: "Toestaan"
+  authorize_deny: "Annuleren"
+  error_h: "Deze app kan hier niet inloggen"
+  error_lead: "Cycling Commons kent deze app of zijn terugadres niet. Werk de app bij. Helpt dat niet, neem dan contact met ons op."
+scout_app:
+  error:
+    insufficient_scope: "De app mag dit niet doen. Meld de app af en log opnieuw in."
+    invalid_field: "De app stuurde iets wat we niet kunnen lezen. Werk de app bij."
+    bad_request: "De app stuurde iets wat we niet kunnen lezen. Werk de app bij."
+    bad_tag: "De app stuurde een soort markering die we niet kennen. Werk de app bij."
+    photo_consent_required: "Ga één keer akkoord met de fotolicentie op de website en stuur je foto's daarna opnieuw."
+    rate_limited: "Je hebt vandaag veel verstuurd. Probeer het later opnieuw."
+    payload_too_large: "Dit bestand is te groot."
+    unsupported_media_type: "Dit soort bestand kunnen we niet lezen."
+    storage_unavailable: "Foto's kunnen nu niet worden opgeslagen. Probeer het later opnieuw."
+    missing_location: "Hier hoort een plek op de kaart bij."
+    location_unresolvable: "Deze plek ligt niet op een continent waarvoor we foto's opslaan."
+    track_not_accepted: "Cycling Commons neemt geen ritspoor aan. Werk de app bij."
+    segment_required: "Een stuk ondergrond heeft zijn lijn van begin tot eind nodig."
+    unknown_photo: "Een foto bij deze markering heb jij niet geüpload, of hij is al gebruikt."
+    in_progress: "Deze upload wordt nog verwerkt. Probeer het over een paar seconden opnieuw."

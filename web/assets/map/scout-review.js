@@ -18,6 +18,7 @@ import { readBundle, isZip, bundleKey } from './scout-bundle.js';
 import { prepareTraffic, resetTraffic, showTrafficStep, showMatchedPieces, initScoutTraffic, TRAFFIC_LINE_IDS } from './scout-traffic.js';
 import { initScoutBulk, hideBulk, startBulk } from './scout-bulk.js';
 import { fitEntries } from '../lib/ride-archive.js';
+import { inboxEntries, daysLeftText } from './scout-inbox.js';
 
 const RIDE_SRC = 'cc-scout-ride';
 const RIDE_LINE = 'cc-scout-ride-line';
@@ -42,6 +43,8 @@ let bareTaps = [];
 let bareMarkers = [];
 /** The stretch whose end the next map click sets, or null. */
 let endPick = null;
+/** True on /scout/inbox: the cards come from the Scout app's drafts, not a ride. */
+let inboxMode = false;
 
 const el = id => document.getElementById(id);
 const t = (k, fallback) => (D && D[k]) || fallback;
@@ -382,7 +385,8 @@ function renderList() {
     const head = document.createElement('button');
     head.type = 'button';
     head.className = 'scout-tag-head';
-    head.textContent = entry.n + ' · ' + (t('scoutTag_' + entry.tag, entry.tag)) + (answerFor(entry) ? ' · ' + answerFor(entry) : '');
+    head.textContent = entry.n + ' · ' + (entry.pickLetter ? t('scoutInboxPhoto', 'Photo') : t('scoutTag_' + entry.tag, entry.tag)) + (answerFor(entry) ? ' · ' + answerFor(entry) : '');
+    appendDaysLeft(head, entry);
     head.addEventListener('click', () => map.flyTo({ center: [entry.lng, entry.lat], zoom: 16 }));
     li.appendChild(head);
     li.classList.add('open');
@@ -392,10 +396,18 @@ function renderList() {
 
     // Letters this tag type may become — same list the server validates.
     /* Letterless entry is free-text (server auto-files as F notice). */
-    if (entry.letter) {
+    if (entry.letter || entry.pickLetter) {
       const letters = lettersFor(entry.tag, entry.detail);
       const sel = document.createElement('select');
       sel.className = 'scout-letter';
+      /* A photo from the inbox says what it shows before it can go. */
+      if (entry.pickLetter) {
+        const none = document.createElement('option');
+        none.value = '';
+        none.textContent = t('scoutInboxWhat', 'What does it show?');
+        if (!entry.letter) none.selected = true;
+        sel.appendChild(none);
+      }
       letters.forEach(L => {
         const o = document.createElement('option');
         o.value = L;
@@ -448,7 +460,7 @@ function renderList() {
     row.appendChild(approve);
 
     body.appendChild(row);
-    const strip = bundleStrip(entry);
+    const strip = bundleStrip(entry) || inboxStrip(entry);
     if (strip) body.appendChild(strip);
 
     li.appendChild(body);
@@ -494,6 +506,7 @@ function stretchCard(entry) {
   head.type = 'button';
   head.className = 'scout-tag-head';
   head.textContent = entry.n + ' · ' + t('scoutTag_surface', 'Surface');
+  appendDaysLeft(head, entry);
   head.addEventListener('click', () => fitStretch(entry));
   li.appendChild(head);
 
@@ -586,7 +599,7 @@ function stretchCard(entry) {
   row.appendChild(approve);
 
   body.appendChild(row);
-  const strip = bundleStrip(entry);
+  const strip = bundleStrip(entry) || inboxStrip(entry);
   if (strip) body.appendChild(strip);
   li.appendChild(body);
   return li;
@@ -749,7 +762,18 @@ function removeBtn(entry) {
   b.textContent = '\u00d7';
   b.title = t('scoutRemove', 'Remove this tag from the review');
   b.setAttribute('aria-label', b.title);
-  b.addEventListener('click', () => {
+  b.addEventListener('click', async () => {
+    if (entry.draftId && !entry.approved) {
+      if (!window.confirm(t('scoutInboxRemoveAsk', 'Delete this draft and its photos? It cannot be brought back.'))) return;
+      const res = await fetch('/scout/inbox/' + encodeURIComponent(entry.draftId), {
+        method: 'DELETE',
+        headers: { 'X-CC-Token': window.CC_SCOUT_TOKEN || '' },
+      }).catch(() => null);
+      if (!res || (!res.ok && 404 !== res.status)) {
+        msg(t('scoutInboxRemoveFailed', 'That draft could not be deleted. Try again.'), true);
+        return;
+      }
+    }
     if (endPick === entry) stopEndPick();
     entry.dismissed = true;
     if (entry.marker) entry.marker.remove();
@@ -833,6 +857,7 @@ async function sendStretch(entry, button, li) {
     surface: entry.surface,
     segment: entry.geom,
     mediaIds: entry.mediaIds,
+    draftId: entry.draftId,
     marker: null,
   };
   if (!wire.name) wire.name = fallbackName(wire);
@@ -854,6 +879,10 @@ async function sendOne(entry, button, li) {
   /* Letterless tag is its description — empty field refuses instead of falling back. */
   if ('' === entry.letter && !(entry.name || '').trim()) {
     msg(t('scoutNeedName', 'Give the tag a name before sending it.'), true);
+    return;
+  }
+  if (entry.pickLetter && !entry.letter) {
+    msg(t('scoutInboxNeedWhat', 'Pick what the photo shows before sending it.'), true);
     return;
   }
   if (needsKind(entry)) {
@@ -887,6 +916,8 @@ async function sendOne(entry, button, li) {
         segment: entry.segment ? JSON.stringify(entry.segment) : undefined,
         osmSurface: entry.osmSurface || undefined,
         mediaIds: entry.mediaIds || undefined,
+        /* A Scout inbox card: the server deletes the draft once this is filed. */
+        draftId: entry.draftId || undefined,
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -930,9 +961,10 @@ function placeStretchMarkers() {
   stretches.forEach(entry => {
     if (!entry.geom) return;
     [['seg-start', entry.geom.a], ['seg-end', entry.geom.b]].forEach(([cls, at]) => {
-      const m = new maplibregl.Marker({ element: stretchPinEl(entry, cls), anchor: 'center', draggable: !entry.approved })
+      const m = new maplibregl.Marker({ element: stretchPinEl(entry, cls), anchor: 'center', draggable: !entry.approved && !entry.fixed })
         .setLngLat(at).addTo(map);
       m.on('dragend', () => {
+        if (entry.fixed) return;
         const isStart = 'seg-start' === cls;
         let idx = nearestTrackIndex(track, m.getLngLat());
         idx = isStart ? Math.min(idx, entry.endIdx - 1) : Math.max(idx, entry.startIdx + 1);
@@ -1108,6 +1140,112 @@ function show(parsed) {
   else setStep(1);
   const nothing = !hasTags && !hasRadar;
   msg(nothing ? t('scoutNothing', 'Nothing in this ride to send.') : '', nothing);
+}
+
+/* The Scout inbox (docs/specs/scout-app-link.md §6): the drafts a signed-in
+   Scout app sent, as cards. No ride, so no ride line, no radar and no end to
+   drag: the phone settled every stretch's end before it sent it. */
+function showInbox(drafts) {
+  const panel = el('scoutPanel');
+  if (panel) panel.hidden = false;
+  clearRide();
+  const parsed = inboxEntries(drafts, {
+    lettersFor, osmSurface: OSM_SURFACE, deviceClass: DEVICE_CLASS, deviceDeclarable: DEVICE_DECLARABLE,
+  });
+  tags = parsed.points.map(w => ({ ...w, kind: filledKind(w, w.letter) }));
+  stretches = parsed.stretches;
+  const when = x => ('stretch' === x.kind ? (x.ref.seg.startTime ? x.ref.seg.startTime.getTime() : 0) : (x.ref.at ? Date.parse(x.ref.at) : 0));
+  order = [
+    ...tags.map(ref => ({ kind: 'point', ref })),
+    ...stretches.map(ref => ({ kind: 'stretch', ref })),
+  ].sort((a, b) => when(b) - when(a));
+  order.forEach((x, i) => { x.ref.n = i + 1; });
+
+  drawStretches();
+  raiseScoutLayers();
+  hookRaise();
+  placeTags();
+  placeStretchMarkers();
+  renderList();
+  el('scoutSteps').hidden = true;
+  el('scoutNextTraffic').hidden = true;
+  hideBulk();
+  resetTraffic();
+  setStep(1);
+  const list = el('scoutList');
+  if (list) list.hidden = !order.length;
+
+  const coords = [...tags.map(x => [x.lng, x.lat]), ...stretches.flatMap(x => x.geom.line)];
+  if (coords.length) {
+    const b = new maplibregl.LngLatBounds(coords[0], coords[0]);
+    coords.forEach(c => b.extend(c));
+    map.fitBounds(b, { padding: 80, maxZoom: 15, duration: 0 });
+  }
+  /* A link from the app names one draft: open its card. */
+  const wanted = (window.location.hash || '').replace(/^#d-/, '');
+  const target = wanted && order.find(x => x.ref.draftId === wanted);
+  if (target) {
+    const li = document.querySelector('#scoutTags [data-n="' + target.ref.n + '"]');
+    if (li) li.scrollIntoView({ block: 'nearest' });
+  }
+}
+
+/* The photos a draft brought from the phone: already uploaded, each
+   removable before the card goes. A photo still being checked shows a word. */
+function inboxStrip(entry) {
+  const photos = entry.inboxPhotos || [];
+  if (!photos.length || entry.approved) return null;
+  let ids = [];
+  try { ids = JSON.parse(entry.mediaIds || '[]'); } catch (e) { ids = []; }
+  const kept = photos.filter(p => ids.includes(p.id));
+  if (!kept.length) return null;
+  const wrap = document.createElement('div');
+  wrap.className = 'scout-bphotos';
+  const label = document.createElement('span');
+  label.className = 'scout-bphotos-l';
+  label.textContent = tplCount(t('scoutInboxPhotos', '{n} photo(s) from the Scout app, sent with this tag'), kept.length);
+  wrap.appendChild(label);
+  kept.forEach(p => {
+    const fig = document.createElement('span');
+    fig.className = 'scout-bphoto';
+    if (p.ready && p.sm) {
+      const img = document.createElement('img');
+      img.src = p.sm;
+      img.alt = '';
+      fig.appendChild(img);
+    } else {
+      const wait = document.createElement('span');
+      wait.className = 'scout-wait';
+      wait.textContent = t('scoutInboxChecking', 'Checking');
+      fig.appendChild(wait);
+    }
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = '\u00d7';
+    x.title = t('scoutBundlePhotoRemove', 'Do not send this photo');
+    x.setAttribute('aria-label', x.title);
+    x.addEventListener('click', () => {
+      const left = ids.filter(id => id !== p.id);
+      entry.mediaIds = left.length ? JSON.stringify(left) : undefined;
+      const card = wrap.closest('li');
+      const btn = card && card.querySelector('.scout-photo');
+      if (btn) photoBtnState(btn, photoCount(entry));
+      const next = inboxStrip(entry);
+      if (next) wrap.replaceWith(next); else wrap.remove();
+    });
+    fig.appendChild(x);
+    wrap.appendChild(fig);
+  });
+  return wrap;
+}
+
+function appendDaysLeft(head, entry) {
+  const text = daysLeftText(entry.daysLeft, t('scoutInboxDay', '1 day left'), t('scoutInboxDays', '{n} days left'));
+  if (!text) return;
+  const span = document.createElement('span');
+  span.className = 'scout-days';
+  span.textContent = text;
+  head.appendChild(span);
 }
 
 /* The no-type taps are a tags matter: their line shows on step 1 only, like
@@ -1437,7 +1575,7 @@ export function initScoutReview() {
   if (closeBtn) {
     closeBtn.addEventListener('click', () => {
       const unsent = [...tags, ...stretches].filter(x => !x.approved && !x.dismissed).length;
-      if (unsent > 0 && !window.confirm(tpl(t('scoutCloseUnsent', 'Close the review? {n} tag(s) have not been sent — they stay in your ride file, so you can open it here again later.'), { n: unsent }))) return;
+      if (!inboxMode && unsent > 0 && !window.confirm(tpl(t('scoutCloseUnsent', 'Close the review? {n} tag(s) have not been sent — they stay in your ride file, so you can open it here again later.'), { n: unsent }))) return;
       clearRide();
       panel.hidden = true;
     });
@@ -1445,6 +1583,13 @@ export function initScoutReview() {
 
   mountPhotos();
   initScoutTraffic();
+  /* The Scout inbox (scout-app-link.md section 6): drafts in place of a ride. */
+  if (Array.isArray(window.CC_SCOUT_INBOX)) {
+    inboxMode = true;
+    const start = () => showInbox(window.CC_SCOUT_INBOX);
+    if (map.isStyleLoaded()) start(); else map.once('load', start);
+    if (/[?&]consent=1(&|$)/.test(window.location.search) && uploader && uploader.askConsent) uploader.askConsent();
+  }
   initScoutBulk({ onStart: () => { clearRide(); msg(''); } });
   const tagsBtn = el('scoutStepTags');
   if (tagsBtn) tagsBtn.addEventListener('click', () => { if (!tagsBtn.matches('[aria-disabled="true"]')) setStep(1); });
