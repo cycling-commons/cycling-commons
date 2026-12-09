@@ -47,6 +47,13 @@ tables:
     coverage_way_surface_country: >-
         One country whose ways are loaded into coverage_way_surface, with the inputs fingerprint
         of that load. A way of a loaded country that is not in the table has nothing recorded.
+    coverage_water: >-
+        One big lake, reservoir or lagoon of an extract, 20 km2 or more, simplified to about 50 m.
+        region_silhouettes_refresh() leaves these out of the drawn region shapes; nothing else reads
+        it (map-and-search.md section 4.6).
+    coverage_water_extract: >-
+        One extract whose lakes are loaded into coverage_water, with the inputs they were read from
+        and the lake count. An extract read from the same inputs is skipped on the next harvest.
     coverage_run: >-
         One run of the coverage pipeline (pipeline/coverage/tracker.py): who started it, when,
         how many regions it asked for and loaded, and the archive it published. The nightly
