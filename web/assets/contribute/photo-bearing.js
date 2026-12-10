@@ -85,7 +85,9 @@
   }
 
   function row(p) {
-    var li = document.createElement('li');
+    // A div, not an li: the site paints every list inside a form as a field error.
+    var li = document.createElement('div');
+    li.setAttribute('role', 'listitem');
     li.className = 'wz-bearing-row' + (typeof p.bearing === 'number' ? '' : ' unset');
     li.dataset.id = p.id;
     var img = document.createElement(p.pending ? 'span' : 'img');

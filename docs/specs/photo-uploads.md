@@ -1778,7 +1778,10 @@ photo the person may write to, with a "Clear" button. A red cone at the pin
 shows the direction of the photo being set and turns while the slider moves.
 The list holds the place's published rider photos (the uploader's own, or any
 in a curator's own areas), the photos waiting with the rider's own open change,
-and photos uploaded in the same form once they are checked. Commons and seeded
+the photos sent with the change a curator reviews in their own areas, and
+photos uploaded in the same form once they are checked. A photo that waits with
+a change counts as in that change's place for the curator rule; a photo sent
+with no change is its uploader's alone. Commons and seeded
 photos have no upload row and get no slider.
 
 With no photo in the list yet (a new place), the block still shows one

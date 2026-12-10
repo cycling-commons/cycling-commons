@@ -158,6 +158,50 @@ final class PhotoBearingTest extends WebTestCase
         self::assertStringContainsString('"bearing":45', (string) $client->getResponse()->getContent());
     }
 
+    public function testTheCuratorReviewingANewPlaceSeesAndSetsItsPhotoDirection(): void
+    {
+        $client = static::createClient();
+        $client->disableReboot();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+
+        $owner = $this->user($em, 'bearing-review-rider@example.test');
+        $curator = $this->user($em, 'bearing-review-curator@example.test');
+        $curator->setRoles(['ROLE_CURATOR'])->setTotpSecret('JBSWY3DPEHPK3PXP')->setTwoFaEnabled(true);
+        $em->flush();
+        $item = (new Item())->setLetter('P')->setName('Dyke at noon')
+            ->setGeom('{"type":"Point","coordinates":[5.13,52.67]}')->setCountryCode('NL')
+            ->setSourceRef('bearing-review')->setSource(ItemSource::User)->setState(ItemState::Submitted);
+        $em->persist($item);
+        $em->flush();
+        $sub = (new Submission())->setType(SubmissionType::NewItem)->setLetter('P')
+            ->setUserId((int) $owner->getId())->setItemId($item->getId())
+            ->setStatus(SubmissionStatus::Pending)->setTitle('Dyke at noon')
+            ->setGeom('{"type":"Point","coordinates":[5.13,52.67]}')->setCountryCode('NL')
+            ->setChanges([])->setPayload([]);
+        $em->persist($sub);
+        $em->flush();
+        $upload = $this->photo($em, $owner);
+        $upload->claim((int) $sub->getId());
+        $upload->setBearingDeg(186);
+        $loose = $this->photo($em, $owner);
+        $em->flush();
+
+        $client->loginUser($curator);
+        $client->request('GET', '/improve?item='.$item->getId().'&type=P&sub='.$sub->getId());
+        self::assertResponseIsSuccessful();
+        $page = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('"id":"'.$upload->getId()->toRfc4122().'"', $page, 'the reviewed photo is in the direction list');
+        self::assertStringContainsString('"bearing":186', $page);
+
+        $token = $this->tokenFor($client);
+        $client->request('POST', '/media/photos/'.$upload->getId()->toRfc4122().'/bearing', ['_token' => $token, 'bearing' => '190']);
+        self::assertResponseIsSuccessful();
+        $client->request('POST', '/media/photos/'.$loose->getId()->toRfc4122().'/bearing', ['_token' => $token, 'bearing' => '10']);
+        self::assertResponseStatusCodeSame(404, 'a photo sent with no change is its uploader\'s alone');
+        $em->clear();
+        self::assertSame(190, $em->find(MediaUpload::class, $upload->getId())?->getBearingDeg());
+    }
+
     public function testTheAddPlaceFormOffersTheDirection(): void
     {
         $client = static::createClient();

@@ -7,6 +7,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Catalog\Entity\Item;
+use App\Catalog\Entity\Submission;
 use App\Contribution\CatalogContributionService;
 use App\Entity\User;
 use App\Media\ConsentMissing;
@@ -315,8 +316,18 @@ final class MediaController extends AbstractController
         }
         $itemId = $upload->getItemId();
         $item = $this->gallery->holderOf($upload) ?? (null === $itemId ? null : $this->em->find(Item::class, $itemId));
+        if (null === $item) {
+            // A photo waiting with a change belongs to that change's place; one sent with none is its uploader's alone.
+            $submissionId = $upload->getSubmissionId();
+            $submission = null === $submissionId ? null : $this->em->find(Submission::class, $submissionId);
+            $placeId = $submission?->getItemId();
+            $item = null === $placeId ? null : $this->em->find(Item::class, $placeId);
+            if (null === $item) {
+                return false;
+            }
+        }
 
-        return $this->scopes->allowsRegion($this->scopes->scopeFor($user), $item?->getRegionId());
+        return $this->scopes->allowsRegion($this->scopes->scopeFor($user), $item->getRegionId());
     }
 
     /**

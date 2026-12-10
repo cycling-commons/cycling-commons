@@ -623,10 +623,16 @@ final class ContributeController extends AbstractController
         // The photos sent with the rider's own waiting change, and every rider photo they may give a direction.
         $waitingPhotos = null !== $ownSubmission && null !== $ownSubmission->getId()
             ? $editablePhotos->waiting((int) $ownSubmission->getId(), (int) $ownSubmission->getUserId()) : [];
+        // A curator reviewing a change in their area may set the direction of the photos sent with it.
+        $reviewedPhotos = [];
+        if ($reviewing && $curatorWritesHere) {
+            $submitter = $em->getConnection()->fetchOne('SELECT user_id FROM submission WHERE id = :id', ['id' => $pendingSubmissionId]);
+            $reviewedPhotos = \is_numeric($submitter) ? $editablePhotos->waiting($pendingSubmissionId, (int) $submitter) : [];
+        }
         $gallery = $current['photos'] ?? ($current['photo'] ?? null);
         $gallery = \is_array($gallery) ? (isset($gallery['id']) ? [$gallery] : array_values($gallery)) : [];
         $bearingPhotos = $user instanceof User
-            ? array_merge($editablePhotos->onPlace($gallery, (int) $user->getId(), $curatorWritesHere), $waitingPhotos) : [];
+            ? array_merge($editablePhotos->onPlace($gallery, (int) $user->getId(), $curatorWritesHere), $waitingPhotos, $reviewedPhotos) : [];
         $otherPendingSince = $ownPending || $reviewing
             ? null
             : $this->contributions->otherPendingSince((int) $item->getId(), $user instanceof User ? $user : null);

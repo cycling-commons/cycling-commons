@@ -267,7 +267,7 @@ h1.disp{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4vw,2.5r
 .wz-bearing{max-width:42rem;margin:.9rem 0 0}
 .wz-bearing-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--clay)}
 .wz-bearing-help{margin:.3rem 0 .5rem;font-size:.88rem}
-.wz-bearing-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.wz-bearing-list{margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .wz-bearing-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.4rem .5rem;border:1px solid var(--line, rgba(0,0,0,.15));border-radius:6px}
 .wz-bearing-row.on{border-color:#D92D20}
 .wz-bearing-row img{width:56px;height:56px;object-fit:cover;border-radius:4px;cursor:pointer;flex:none}
