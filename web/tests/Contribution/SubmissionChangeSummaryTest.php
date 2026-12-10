@@ -138,6 +138,17 @@ final class SubmissionChangeSummaryTest extends TestCase
         self::assertSame('Wegkwaliteit', $rows[0]['label']);
     }
 
+    /** A kind is shown by its name under its category, never by its code. */
+    public function testAKindIsNamedUnderItsCategory(): void
+    {
+        $rows = $this->summary()->rows($this->submission('P', [
+            'type' => ['was' => 'nature', 'now' => 'viewpoint'],
+        ]));
+
+        self::assertSame('item_type.scenic-views.label → Natural feature', $rows[0]['was']);
+        self::assertSame('item_type.scenic-views.label → Viewpoint', $rows[0]['now']);
+    }
+
     /** A desk row carries the stored blob, not the entity: the same rows come out. */
     public function testRowsFromAStoredBlobMatchTheEntity(): void
     {

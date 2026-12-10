@@ -53,6 +53,7 @@ final readonly class SubmissionChangeSummary
     public function rowsFor(string $letter, array $changes, ?string $target): array
     {
         $labels = $this->labels($letter);
+        $choices = $this->choiceNames($letter);
         $rows = [];
         // A region's figures in the page's order, whatever order JSONB keeps
         // them in; the sort is stable, so every other row keeps its place.
@@ -86,8 +87,8 @@ final readonly class SubmissionChangeSummary
                     null !== $storyLang => $this->translator->trans('place_text.story_change_label', ['%lang%' => strtoupper($storyLang)]),
                     default => (string) $field,
                 },
-                'was' => null === $was || '' === $was ? null : ChangeValue::format((string) $field, $was),
-                'now' => ChangeValue::format((string) $field, $now),
+                'was' => null === $was || '' === $was ? null : (\is_scalar($was) && isset($choices[$field][(string) $was]) ? $choices[$field][(string) $was] : ChangeValue::format((string) $field, $was)),
+                'now' => \is_scalar($now) && isset($choices[$field][(string) $now]) ? $choices[$field][(string) $now] : ChangeValue::format((string) $field, $now),
             ];
             // A value as it was is no change: a new place taken from OpenStreetMap repeats the road type OSM gave it
             // (owner 2026-10-26: "Road type: Local road -> Local road").
@@ -151,6 +152,30 @@ final readonly class SubmissionChangeSummary
         }
 
         return $labels;
+    }
+
+    /**
+     * A keyed choice's code → the name the form shows for it; a kind under its category ("Scenic views → Viewpoint").
+     *
+     * @return array<string, array<string, string>>
+     */
+    private function choiceNames(string $letter): array
+    {
+        $type = $this->typeFor($letter);
+        if (null === $type) {
+            return [];
+        }
+
+        $names = [];
+        foreach ($this->registry->for($type)->all() as $field) {
+            foreach ($field->choiceLabels as $code => $label) {
+                $name = $this->translator->trans($label);
+                $names[$field->name][(string) $code] = 'type' === $field->name
+                    ? $this->translator->trans($type->labelKey()).' → '.$name : $name;
+            }
+        }
+
+        return $names;
     }
 
     private function typeFor(string $letter): ?ItemType
