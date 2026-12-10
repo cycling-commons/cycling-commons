@@ -125,6 +125,11 @@ rider signed in.
 - **Revoked** by `POST /oauth/revoke` (RFC 7009), by the rider in Settings,
   Security, Scout apps (one row per sign-in: app, first sign-in date, last use date,
   Sign out), on a password change, on a password reset, and on account removal.
+- **The stored Allow** (`oauth_consent`) lets a later sign-in of the same app
+  skip the Allow page. Sign out in Settings deletes it for that app, and a
+  password change or reset deletes it for every app, so the next sign-in
+  shows the Allow page (and the photo licence box) again. The app's own sign
+  out (`POST /oauth/revoke`) keeps it.
 - `GET /v1/me` answers `{"id": "u_<opaque>", "display_name": "<displayName>"}`.
   No address: the app does not need it.
 

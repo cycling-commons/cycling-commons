@@ -293,6 +293,33 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertResponseStatusCodeSame(401);
     }
 
+    public function testRemovingTheAppInSettingsAsksAllowAgain(): void
+    {
+        $user = $this->rider('remove');
+        $oauth = static::getContainer()->get(OAuthServer::class);
+        $oauth->recordConsent((int) $user->getId(), self::CLIENT, ['photos:create', 'tags:create']);
+        $this->signIn($user);
+        $this->client->loginUser($user);
+        $authorize = '/oauth/authorize?'.http_build_query([
+            'response_type' => 'code', 'client_id' => self::CLIENT, 'redirect_uri' => self::REDIRECT, 'state' => 's',
+            'scope' => 'tags:create photos:create',
+            'code_challenge' => OAuthServer::challengeOf(self::VERIFIER), 'code_challenge_method' => 'S256',
+        ]);
+        $this->client->request('GET', $authorize);
+        self::assertResponseRedirects();
+
+        $crawler = $this->client->request('GET', '/account/settings?tab=security');
+        $this->client->submit($crawler->filter('form[action$="/sign-out"]')->form());
+        self::assertSame([], $oauth->grantsFor((int) $user->getId()));
+        $this->client->request('GET', $authorize);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('form button[value="allow"]');
+
+        $oauth->recordConsent((int) $user->getId(), self::CLIENT, ['photos:create', 'tags:create']);
+        $oauth->revokeAllFor((int) $user->getId());
+        self::assertFalse($oauth->consentCovers((int) $user->getId(), self::CLIENT, ['tags:create']));
+    }
+
     public function testBehindAStagingPasswordTheTokenRidesInItsOwnHeader(): void
     {
         $token = (string) $this->signIn($this->rider('basic'))['access_token'];

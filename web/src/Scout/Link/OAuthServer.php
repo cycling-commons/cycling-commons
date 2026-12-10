@@ -205,19 +205,34 @@ final readonly class OAuthServer
         return array_map(static fn (array $r): array => ['id' => (int) $r['id'], 'client_id' => $r['client_id'], 'created_at' => $r['created_at'], 'last_used_at' => $r['last_used_at']], $rows);
     }
 
-    /** @return bool whether the rider had that live sign-in */
+    /**
+     * The rider removes one app in Settings: its sign-in ends and the next
+     * sign-in asks Allow again.
+     *
+     * @return bool whether the rider had that live sign-in
+     */
     public function revokeGrant(int $userId, int $grantId): bool
     {
-        return $this->db->executeStatement(
-            'UPDATE oauth_grant SET revoked_at = :at WHERE id = :id AND user_id = :u AND revoked_at IS NULL',
-            ['at' => $this->now(), 'id' => $grantId, 'u' => $userId],
-        ) > 0;
+        return $this->db->transactional(function () use ($userId, $grantId): bool {
+            $clientId = $this->db->fetchOne(
+                'UPDATE oauth_grant SET revoked_at = :at WHERE id = :id AND user_id = :u AND revoked_at IS NULL RETURNING client_id',
+                ['at' => $this->now(), 'id' => $grantId, 'u' => $userId],
+            );
+            if (false === $clientId) {
+                return false;
+            }
+            $this->db->executeStatement('DELETE FROM oauth_consent WHERE user_id = :u AND client_id = :c', ['u' => $userId, 'c' => $clientId]);
+            $this->db->executeStatement('DELETE FROM oauth_code WHERE user_id = :u AND client_id = :c', ['u' => $userId, 'c' => $clientId]);
+
+            return true;
+        });
     }
 
-    /** Every sign-in of the rider ends: a password change, a reset, a removal. */
+    /** Every sign-in of the rider ends and every app asks Allow again: a password change, a reset, a removal. */
     public function revokeAllFor(int $userId): int
     {
         $this->db->executeStatement('DELETE FROM oauth_code WHERE user_id = :u', ['u' => $userId]);
+        $this->db->executeStatement('DELETE FROM oauth_consent WHERE user_id = :u', ['u' => $userId]);
 
         return (int) $this->db->executeStatement(
             'UPDATE oauth_grant SET revoked_at = :at WHERE user_id = :u AND revoked_at IS NULL',
