@@ -1,0 +1,96 @@
+web/src/Media/EditablePhotos.php
+  s_ea5494125b2e55::t_e87e0a924f85fa 19-20
+  s_ea5494125b2e55::t_a58e309b7706e2 1-18,21-101
+web/translations/messages.de.yaml
+  s_ea5494125b2e55::t_378c4c75c59f72 2326,2360,2363-2364,2366-2367
+  s_ea5494125b2e55::t_f3a38217d205da 2361-2362,2365
+  s_ea5494125b2e55::t_a3d8c19547f127 5577
+web/src/Media/PhotoProcessor.php
+  s_ea5494125b2e55::t_adce2113faadc8 94,123,194-210
+  s_ea5494125b2e55::t_09a4bd8a5133f6 211-212
+web/src/Media/MessageHandler/ScanAndReleaseUploadHandler.php
+  s_ea5494125b2e55::t_6bf80fd8916c21 139-142
+web/src/Content/ReleaseNotes.php
+  s_ea5494125b2e55::t_a3d8c19547f127 69,75
+web/src/Controller/ContributeController.php
+  s_ea5494125b2e55::t_24cf6e118be98f 625
+  s_ea5494125b2e55::t_957b5c190e3eca 31,459,619-623,626-629,656-658
+  s_ea5494125b2e55::t_9c05462134dd63 624
+  s_ea5494125b2e55::t_39269b7f1ebab7 452-453
+web/translations/messages.es.yaml
+  s_ea5494125b2e55::t_a3d8c19547f127 5604
+  s_ea5494125b2e55::t_378c4c75c59f72 1329,1363,1366-1367,1369-1370
+  s_ea5494125b2e55::t_f3a38217d205da 1364-1365,1368
+web/templates/contribute/improve.html.twig
+  s_ea5494125b2e55::t_f3a38217d205da 731
+  s_ea5494125b2e55::t_823ca547660df4 738
+  s_ea5494125b2e55::t_27b75fc0847864 740
+  s_ea5494125b2e55::t_87a38b08df79dc 299-306,506-524,725-730,732-737,739
+web/assets/contribute/media-upload.js
+  s_ea5494125b2e55::t_1e37a8b0c5e035 308,366-370
+web/assets/contribute/photo-bearing.js
+  s_ea5494125b2e55::t_f3a38217d205da 7,25,91-98,127,133,145,147-149,168-169,171-177
+  s_ea5494125b2e55::t_7fd901d2b14df2 22,58
+  s_ea5494125b2e55::t_00cd10f104615a 1-6,8-21,23-24,26-57,59-66,79-90,99-126,128-132,134-144,146,150-167,170,178-187
+  s_ea5494125b2e55::t_25a3bac5ed41cd 67-73,75,78
+  s_ea5494125b2e55::t_54c830a3d80e92 74,76-77
+web/src/Scout/Inbox/ScoutInbox.php
+  s_ea5494125b2e55::t_e87e0a924f85fa 300
+web/translations/messages.en.yaml
+  s_ea5494125b2e55::t_f3a38217d205da 1354-1355,1358
+  s_ea5494125b2e55::t_378c4c75c59f72 1319,1353,1356-1357,1359-1360
+  s_ea5494125b2e55::t_a3d8c19547f127 5594
+web/assets/contribute/improve.js
+  s_ea5494125b2e55::t_1e37a8b0c5e035 327-328
+docs/specs/photo-uploads.md
+  s_ea5494125b2e55::t_62663d0db2a35e 239-242,1765-1779,1785-1794
+  s_ea5494125b2e55::t_a2513152b47e4f 1780-1784
+  s_ea5494125b2e55::t_85a0990043922d 1795
+web/src/Controller/MediaController.php
+  s_ea5494125b2e55::t_d5f4a8efb024cd 243-306
+  s_ea5494125b2e55::t_1e37a8b0c5e035 379
+  s_ea5494125b2e55::t_f4046d1f3deeee 242
+web/translations/messages.fr.yaml
+  s_ea5494125b2e55::t_f3a38217d205da 2356-2357,2360
+  s_ea5494125b2e55::t_378c4c75c59f72 2321,2355,2358-2359,2361-2362
+  s_ea5494125b2e55::t_a3d8c19547f127 5572
+web/assets/styles/page/contribute/improve.css
+  s_ea5494125b2e55::t_f3a38217d205da 274
+  s_ea5494125b2e55::t_378c4c75c59f72 266-273,275-285
+web/tests/Media/PhotoProcessorTest.php
+  s_ea5494125b2e55::t_5631a026d372f0 38,44
+  s_ea5494125b2e55::t_b24f544251de3d 129-140
+  s_ea5494125b2e55::t_e33223d68f3b51 141
+web/tests/Media/PhotoBearingTest.php
+  s_ea5494125b2e55::t_5864faed4132be 160-174
+  s_ea5494125b2e55::t_d25d3391187486 1-159,175
+web/tests/Media/ExifFixture.php
+  s_ea5494125b2e55::t_5631a026d372f0 25,27,35-38,48,53,56-58
+web/translations/messages.nl.yaml
+  s_ea5494125b2e55::t_a3d8c19547f127 5576
+  s_ea5494125b2e55::t_378c4c75c59f72 2323,2357,2360-2361,2363-2364
+  s_ea5494125b2e55::t_f3a38217d205da 2358-2359,2362
+web/src/Media/ProcessedPhoto.php
+  s_ea5494125b2e55::t_adce2113faadc8 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bf67e3d2b0bd7fae53eab2a11bcc0b3b61a1a58f",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
