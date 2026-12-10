@@ -1,0 +1,30 @@
+web/tests/Contribution/AddPlaceFlowTest.php
+  s_ea5494125b2e55::t_a57c72a7ea7dec 108-129
+web/tests/js/media-pending.test.cjs
+  s_ea5494125b2e55::t_929d1c4eab93a6 133-141
+docs/specs/photo-uploads.md
+  s_ea5494125b2e55::t_16c9439d6ababa 395-398
+web/assets/contribute/media-upload.js
+  s_ea5494125b2e55::t_265a3252738927 592-615
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "131789763056e738a40a039df335066934e78f74",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
