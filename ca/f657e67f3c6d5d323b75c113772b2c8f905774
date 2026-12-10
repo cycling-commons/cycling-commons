@@ -1,0 +1,28 @@
+web/src/Support/SentryRequestScrubber.php
+  s_ea5494125b2e55::t_d5e3e0a8c148ca 28-29,49-51,64-67,69-70
+web/tests/Support/SentryRequestScrubberTest.php
+  s_ea5494125b2e55::t_553b1e8a473b1f 93-123
+docs/specs/privacy-notice.md
+  s_ea5494125b2e55::t_d1e6eeb99b576e 69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "caf657e67f3c6d5d323b75c113772b2c8f905774",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
