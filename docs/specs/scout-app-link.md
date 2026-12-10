@@ -296,6 +296,11 @@ photos. A photo-only draft opens as a new place at its spot: the rider picks
 what it shows (the category letter), and the title fills the name. Putting the
 photo on a place that already exists is not built yet.
 
+Each photo on a card has the site's photo description field (photo-uploads.md
+section 5e, at most 300 characters), filled with the draft's `description` and
+saved on change through `POST /media/photos/{id}/alt`. When a card is sent it
+closes and the panel says "Sent: <name>".
+
 ### 6.1 What is stored, and for how long
 
 Table `scout_draft`: `id`, `user_id`, `tag`, `detail`, `lat`, `lng`,

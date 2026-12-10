@@ -446,6 +446,13 @@ final class ScoutAppLinkTest extends WebTestCase
         $photo = $em->find(MediaUpload::class, Uuid::fromString($photoId));
         self::assertInstanceOf(MediaUpload::class, $photo);
         self::assertSame($draftId, $photo->getScoutDraftId()?->toRfc4122());
+        self::assertSame('From the towpath', $photo->getAltText());
+
+        // The inbox card gets the photo's description.
+        $this->client->loginUser($em->find(User::class, $user->getId()) ?? $user);
+        $this->client->request('GET', '/scout/inbox');
+        $page = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('"alt":"From the towpath"', $page);
 
         // The rider deletes the draft on the website: its unsent photo goes with it.
         $this->client->loginUser($em->find(User::class, $user->getId()) ?? $user);

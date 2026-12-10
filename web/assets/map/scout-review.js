@@ -926,7 +926,13 @@ async function sendOne(entry, button, li) {
     if (li) li.classList.add('done');
     if (entry.marker) entry.marker.getElement().classList.add('done');
     sendBtnState(button, 'sent');
-    msg('');
+    /* The inbox card closes on send, so the panel says what went. */
+    if (inboxMode) {
+      if (li) li.classList.remove('open');
+      msg(tpl(t('scoutInboxSent', 'Sent: {name}'), { name: entry.name.trim() }));
+    } else {
+      msg('');
+    }
   } catch (e) {
     sendBtnState(button, 'idle');
     msg(t('scoutSendFailed', 'That tag could not be sent — try again.'), true);
@@ -1206,12 +1212,14 @@ function inboxStrip(entry) {
   label.textContent = tplCount(t('scoutInboxPhotos', '{n} photo(s) from the Scout app, sent with this tag'), kept.length);
   wrap.appendChild(label);
   kept.forEach(p => {
+    const row = document.createElement('span');
+    row.className = 'scout-iphoto';
     const fig = document.createElement('span');
     fig.className = 'scout-bphoto';
     if (p.ready && p.sm) {
       const img = document.createElement('img');
       img.src = p.sm;
-      img.alt = '';
+      img.alt = p.alt || '';
       fig.appendChild(img);
     } else {
       const wait = document.createElement('span');
@@ -1234,9 +1242,44 @@ function inboxStrip(entry) {
       if (next) wrap.replaceWith(next); else wrap.remove();
     });
     fig.appendChild(x);
-    wrap.appendChild(fig);
+    row.appendChild(fig);
+    row.appendChild(photoAltField(p));
+    wrap.appendChild(row);
   });
   return wrap;
+}
+
+/* The same photo description the site's upload asks; the app's text fills it. */
+function photoAltField(p) {
+  const cfg = window.CC_MEDIA || {};
+  const strings = cfg.i18n || {};
+  const label = document.createElement('label');
+  label.className = 'scout-ialt';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.maxLength = 300;
+  input.setAttribute('aria-label', strings.altLabel || 'Describe this photo');
+  input.placeholder = strings.altPlaceholder || input.getAttribute('aria-label');
+  input.value = p.alt || '';
+  input.addEventListener('change', async () => {
+    const value = input.value;
+    label.classList.remove('saved');
+    try {
+      const tok = await fetch(cfg.tokenUrl, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' } });
+      if (!tok.ok) throw new Error('token');
+      const body = new FormData();
+      body.append('_token', (await tok.json()).token);
+      body.append('alt', value);
+      const res = await fetch(cfg.uploadUrl + '/' + encodeURIComponent(p.id) + '/alt', { method: 'POST', body, credentials: 'same-origin' });
+      if (!res.ok) throw new Error('alt');
+      p.alt = value;
+      label.classList.add('saved');
+    } catch (e) {
+      msg(t('scoutPhotoAltFailed', 'That description could not be saved. Try again.'), true);
+    }
+  });
+  label.append(input);
+  return label;
 }
 
 function appendDaysLeft(head, entry) {

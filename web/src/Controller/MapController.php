@@ -541,6 +541,8 @@ final class MapController extends AbstractController
             'scoutInboxRemoveAsk' => 'd_scout_inbox_remove_ask', 'scoutInboxRemoveFailed' => 'd_scout_inbox_remove_failed',
             'scoutInboxNeedWhat' => 'd_scout_inbox_need_what', 'scoutInboxPhotos' => 'd_scout_inbox_photos',
             'scoutInboxChecking' => 'd_scout_inbox_checking', 'scoutInboxDay' => 'd_scout_inbox_day', 'scoutInboxDays' => 'd_scout_inbox_days',
+            'scoutInboxSent' => 'd_scout_inbox_sent',
+            'scoutPhotoAltFailed' => 'd_scout_photo_alt_failed',
             'scoutBundleUnmatched' => 'd_scout_bundle_unmatched',
             'scoutAddPhoto' => 'd_scout_add_photo', 'scoutPhotoAttached' => 'd_scout_photo_attached', 'scoutPhotosAttached' => 'd_scout_photos_attached',
             'scoutRadar' => 'd_scout_radar', 'scoutRadar1' => 'd_scout_radar_1',

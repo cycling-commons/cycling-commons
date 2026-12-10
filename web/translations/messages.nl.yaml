@@ -1195,6 +1195,8 @@ map:
   d_scout_inbox_checking: "Controle"
   d_scout_inbox_day: "Nog 1 dag"
   d_scout_inbox_days: "Nog {n} dagen"
+  d_scout_inbox_sent: "Verstuurd: {name}"
+  d_scout_photo_alt_failed: "Die beschrijving kon niet worden bewaard. Probeer het opnieuw."
   coords: '◎ Wallonië · 50.32°N 5.01°E'
   search_title: 'Zoeken in Wallonië'
   search_in: 'Zoeken in {area}'

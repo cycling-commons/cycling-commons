@@ -1047,6 +1047,7 @@
   .scout-tag-head{width:100%;text-align:left;background:none;border:none;color:var(--chrome-fg-solid);
     font-family:inherit;font-size:.8rem;padding:.5rem .6rem;cursor:pointer}
   .scout-tag.done .scout-tag-head{color:var(--chrome-green)}
+  .scout-tag.done .scout-days{display:none}
   .scout-tag-body{display:none;flex-direction:column;gap:.4rem;padding:0 .6rem .6rem}
   .scout-tag.open .scout-tag-body{display:flex}
   /* A translucent background is fine for the closed control and wrong for the
@@ -1081,6 +1082,10 @@
   .scout-bphotos-l{flex:1 0 100%;font-size:.74rem;color:rgb(var(--chrome-fg) / .75)}
   .scout-bphoto{position:relative;width:52px;height:52px;border-radius:5px;overflow:hidden;background:rgba(0,0,0,.25)}
   .scout-bphoto img{width:100%;height:100%;object-fit:cover;display:block}
+  .scout-iphoto{flex:1 0 100%;display:flex;align-items:center;gap:.5rem}
+  .scout-ialt{flex:1;min-width:0;max-width:22rem}
+  .scout-ialt input{width:100%;padding:.35rem .45rem;font:inherit;font-size:.8rem;color:inherit;background:rgba(0,0,0,.2);border:1px solid rgb(var(--chrome-fg) / .25);border-radius:4px}
+  .scout-ialt.saved input{border-color:rgba(127,207,154,.6)}
   .scout-bphoto button{position:absolute;top:2px;right:2px;width:20px;height:20px;border:0;border-radius:50%;
     background:rgb(var(--chrome-glass) / .85);color:var(--chrome-fg-solid);font-size:.8rem;line-height:1;cursor:pointer}
   .scout-sendall{margin-top:.8rem;margin-bottom:.2rem;width:100%;background:var(--trail);color:#fff;border:none;

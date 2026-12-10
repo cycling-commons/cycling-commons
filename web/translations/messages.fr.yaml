@@ -1193,6 +1193,8 @@ map:
   d_scout_inbox_checking: "Vérification"
   d_scout_inbox_day: "Encore 1 jour"
   d_scout_inbox_days: "Encore {n} jours"
+  d_scout_inbox_sent: "Envoyé : {name}"
+  d_scout_photo_alt_failed: "Cette description n'a pas pu être enregistrée. Réessayez."
   coords: '◎ Wallonie · 50.32°N 5.01°E'
   search_title: 'Rechercher en Wallonie'
   search_in: 'Rechercher dans {area}'

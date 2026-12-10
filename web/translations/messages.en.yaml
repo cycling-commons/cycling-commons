@@ -1796,6 +1796,8 @@ map:
   d_scout_inbox_checking: "Checking"
   d_scout_inbox_day: "1 day left"
   d_scout_inbox_days: "{n} days left"
+  d_scout_inbox_sent: "Sent: {name}"
+  d_scout_photo_alt_failed: "That description could not be saved. Try again."
   coords: '◎ Wallonia · 50.32°N 5.01°E'
   search_title: 'Search in Wallonia'
   search_in: 'Search in {area}'
