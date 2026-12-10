@@ -1,0 +1,29 @@
+docs/specs/page-caching.md
+  s_ea5494125b2e55::t_9d3f179e66e875 101-103
+web/config/packages/security.yaml
+  s_ea5494125b2e55::t_6baf8a2b3ec379 69-71
+web/tests/Auth/TwoFactorTest.php
+  s_ea5494125b2e55::t_528712cceb350a 216-235
+  s_ea5494125b2e55::t_b42526c0208c05 236-237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c364b246ca27cfa347ea34688c0e790b9afbc4d0",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
