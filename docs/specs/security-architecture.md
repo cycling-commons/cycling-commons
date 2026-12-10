@@ -184,7 +184,7 @@ reading):
 | `child-src` | `blob:` | |
 | `object-src` | `'none'` | |
 | `base-uri` | `'self'` | |
-| `form-action` | `'self'` | |
+| `form-action` | `'self'` | The Scout app sign-in page adds its client's redirect scheme (scout-app-link.md section 3.1). |
 | `frame-ancestors` | `'self'` | |
 
 `connect-src` hosts, each tied to a feature:

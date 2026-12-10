@@ -21,6 +21,18 @@
       <input type="hidden" name="{{ name }}" value="{{ value }}">
     {% endfor %}
     <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+    {% if photo_licence %}
+      {# The photo licence, the same words and record as the uploader's question (photo-uploads.md section 3). #}
+      <fieldset class="oauth-licence">
+        <legend>{{ 'media.consent.title'|trans }}</legend>
+        <p>{{ 'media.consent.keep_ownership'|trans }}</p>
+        <label class="oauth-check"><input type="checkbox" name="photo_licence" value="1"><span>{{ 'media.consent.contract'|trans }}</span></label>
+        <p class="oauth-links">
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">{{ 'media.consent.read_licence'|trans }} ↗</a>
+          <a href="{{ path('terms') }}" target="_blank" rel="noopener">{{ 'media.consent.read_rules'|trans }} ↗</a>
+        </p>
+      </fieldset>
+    {% endif %}
     <button type="submit" name="decision" value="deny" class="oauth-btn ghost">{{ 'oauth.authorize_deny'|trans }}</button>
     <button type="submit" name="decision" value="allow" class="oauth-btn">{{ 'oauth.authorize_allow'|trans }}</button>
   </form>

@@ -5,6 +5,14 @@
 .oauth-scopes{margin:1.2rem 0 0;padding-left:1.2rem;line-height:1.7;color:var(--ink)}
 .oauth-note{margin-top:1.2rem;font-size:.9rem;color:#5a5d4d;line-height:1.55;border-left:3px solid var(--glacier);padding-left:.9rem}
 .oauth-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.8rem;flex-wrap:wrap}
+/* The photo licence sits inside the form, above the buttons, full width. */
+.oauth-licence{flex:1 0 100%;margin:0 0 .6rem;padding:1rem 1.1rem;border:1px solid rgba(20,22,14,.18);border-radius:8px;background:var(--paper-deep)}
+.oauth-licence legend{font-family:var(--serif);font-weight:600;font-size:1.05rem;padding:0 .3rem;color:var(--ink)}
+.oauth-licence p{font-size:.88rem;color:#4a4d40;line-height:1.55;margin:.2rem 0 .7rem}
+.oauth-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;line-height:1.5;color:var(--ink);cursor:pointer}
+.oauth-check input{margin-top:.25rem;flex:none;width:1.1rem;height:1.1rem}
+.oauth-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.7rem 0 0 1.7rem}
+.oauth-links a{color:#964526;text-decoration:underline;text-underline-offset:2px}
 .oauth-btn{font-family:var(--sans);font-weight:700;font-size:.95rem;padding:.7rem 1.3rem;border-radius:4px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
 .oauth-btn.ghost{background:transparent;color:var(--ink)}
 .oauth-btn:focus-visible{outline:2px solid var(--glacier);outline-offset:2px}

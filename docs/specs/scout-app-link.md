@@ -78,6 +78,18 @@ page, with its throttling and the two-factor step (account-and-auth.md sections
 the answer is kept per account and client, so a later sign-in on the same
 account asks nothing.
 
+- **The photo licence on the same page.** When the app asks for
+  `photos:create` and the rider has no current photo licence (photo-uploads.md
+  section 3), the page shows the licence with its tick box above Allow: the same
+  words, licence and rules links, and the same `consent_record` as the
+  uploader's question. Ticked, Allow records it, so the app's first photo goes
+  through. Not ticked, the sign-in still completes, and a photo answers
+  `photo_consent_required` (section 4.3).
+- **Form-action.** The page's Content-Security-Policy adds the client's
+  redirect scheme to `form-action` (`'self' org.cyclingcommons.scout.staging:`),
+  because the browser checks form-action on the redirect after Allow. Every
+  other page keeps `form-action 'self'`.
+
 ### 3.2 Clients
 
 Pre-issued, no dynamic registration. Each client has exactly its redirect URIs,

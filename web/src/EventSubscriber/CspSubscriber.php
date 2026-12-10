@@ -20,6 +20,9 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 final class CspSubscriber implements EventSubscriberInterface
 {
+    /** Extra form-action schemes a page may need, as `scheme:` (docs/specs/scout-app-link.md §3.1). */
+    public const string FORM_ACTION_ATTRIBUTE = '_csp_form_action';
+
     public function __construct(
         private readonly CspNonce $nonce,
         // env COVERAGE_CSP_HOST; empty omits it (docs/specs/coverage-provider.md §4).
@@ -87,6 +90,14 @@ final class CspSubscriber implements EventSubscriberInterface
             $imgSrc[] = $this->mediaCspHost;
         }
 
+        // The app sign-in form ends in a redirect to the app's own scheme, which form-action also checks.
+        $formAction = ["'self'"];
+        foreach ((array) $request->attributes->get(self::FORM_ACTION_ATTRIBUTE, []) as $scheme) {
+            if (\is_string($scheme) && 1 === preg_match('/^[a-z][a-z0-9+.-]*:$/', $scheme)) {
+                $formAction[] = $scheme;
+            }
+        }
+
         $response->headers->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
             $scriptSrc,
@@ -103,7 +114,7 @@ final class CspSubscriber implements EventSubscriberInterface
             'child-src blob:',
             "object-src 'none'",
             "base-uri 'self'",
-            "form-action 'self'",
+            'form-action '.implode(' ', $formAction),
             "frame-ancestors 'self'",
         ]));
     }

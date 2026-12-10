@@ -7,6 +7,8 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\User;
+use App\EventSubscriber\CspSubscriber;
+use App\Media\ConsentService;
 use App\Scout\Link\OAuthClients;
 use App\Scout\Link\OAuthServer;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -37,6 +39,7 @@ final class OAuthController extends AbstractController
     public function __construct(
         private readonly OAuthClients $clients,
         private readonly OAuthServer $oauth,
+        private readonly ConsentService $photoConsent,
     ) {
     }
 
@@ -87,6 +90,10 @@ final class OAuthController extends AbstractController
                 return $back(['error' => 'access_denied']);
             }
             $this->oauth->recordConsent($userId, $clientId, $scopes);
+            // The photo licence, ticked on this page, so the app's first upload goes through (§3.1).
+            if ('1' === $request->request->getString('photo_licence') && $this->asksPhotoLicence($user, $scopes)) {
+                $this->photoConsent->record($user);
+            }
         } elseif (!$this->oauth->consentCovers($userId, $clientId, $scopes)) {
             $response = $this->render('oauth/authorize.html.twig', [
                 'app_name' => $this->clients->name($clientId),
@@ -101,15 +108,23 @@ final class OAuthController extends AbstractController
                     'code_challenge_method' => 'S256',
                 ],
                 'csrf_id' => self::CSRF_ID,
+                'photo_licence' => $this->asksPhotoLicence($user, $scopes),
             ]);
             // The page is a decision: never framed, never cached.
             $response->headers->set('X-Frame-Options', 'DENY');
             $response->headers->set('Cache-Control', 'no-store');
+            $request->attributes->set(CspSubscriber::FORM_ACTION_ATTRIBUTE, [parse_url($redirectUri, \PHP_URL_SCHEME).':']);
 
             return $response;
         }
 
         return $back(['code' => $this->oauth->issueCode($userId, $clientId, $scopes, $redirectUri, $challenge)]);
+    }
+
+    /** @param list<string> $scopes */
+    private function asksPhotoLicence(User $user, array $scopes): bool
+    {
+        return \in_array(OAuthClients::SCOPE_PHOTOS, $scopes, true) && null === $this->photoConsent->current($user);
     }
 
     #[Route('/oauth/token', name: 'oauth_token', methods: ['POST'])]

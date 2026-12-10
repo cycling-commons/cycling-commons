@@ -189,6 +189,55 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertStringStartsWith(self::REDIRECT.'?code=', (string) $this->client->getResponse()->headers->get('Location'));
     }
 
+    public function testTheSignInPageLetsItsFormLandInTheApp(): void
+    {
+        // Chrome checks form-action on the redirect after Allow: the app's scheme must be in it.
+        $this->client->loginUser($this->rider('csp'));
+        $this->client->request('GET', '/oauth/authorize', [
+            'response_type' => 'code', 'client_id' => self::CLIENT, 'redirect_uri' => self::REDIRECT, 'state' => 's',
+            'code_challenge' => OAuthServer::challengeOf(self::VERIFIER), 'code_challenge_method' => 'S256',
+        ]);
+        self::assertStringContainsString("form-action 'self' org.cyclingcommons.scout.staging:", (string) $this->client->getResponse()->headers->get('Content-Security-Policy'));
+
+        $this->client->request('GET', '/privacy');
+        self::assertStringContainsString("form-action 'self';", (string) $this->client->getResponse()->headers->get('Content-Security-Policy'));
+    }
+
+    public function testThePhotoLicenceIsAskedAtSignIn(): void
+    {
+        $user = $this->rider('licence-at-sign-in');
+        $this->client->loginUser($user);
+        $query = [
+            'response_type' => 'code', 'client_id' => self::CLIENT, 'redirect_uri' => self::REDIRECT, 'state' => 's',
+            'scope' => 'tags:create photos:create',
+            'code_challenge' => OAuthServer::challengeOf(self::VERIFIER), 'code_challenge_method' => 'S256',
+        ];
+        $crawler = $this->client->request('GET', '/oauth/authorize', $query);
+        self::assertCount(1, $crawler->filter('input[name=photo_licence]'));
+
+        $form = $crawler->filter('button[value=allow]')->form();
+        $this->client->submit($form, ['photo_licence' => '1']);
+        self::assertStringStartsWith(self::REDIRECT.'?code=', (string) $this->client->getResponse()->headers->get('Location'));
+        self::assertNotNull(static::getContainer()->get(ConsentService::class)->current($user));
+    }
+
+    public function testNoTickNoLicenceAndATagsOnlyAppIsNotAsked(): void
+    {
+        $user = $this->rider('no-tick');
+        $this->client->loginUser($user);
+        $base = [
+            'response_type' => 'code', 'client_id' => self::CLIENT, 'redirect_uri' => self::REDIRECT, 'state' => 's',
+            'code_challenge' => OAuthServer::challengeOf(self::VERIFIER), 'code_challenge_method' => 'S256',
+        ];
+        $crawler = $this->client->request('GET', '/oauth/authorize', $base + ['scope' => 'tags:create']);
+        self::assertCount(0, $crawler->filter('input[name=photo_licence]'));
+
+        $crawler = $this->client->request('GET', '/oauth/authorize', $base + ['scope' => 'tags:create photos:create']);
+        $this->client->submit($crawler->filter('button[value=allow]')->form());
+        self::assertResponseRedirects();
+        self::assertNull(static::getContainer()->get(ConsentService::class)->current($user));
+    }
+
     public function testCancelSendsAccessDenied(): void
     {
         $this->client->loginUser($this->rider('deny'));
