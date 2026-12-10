@@ -91,6 +91,7 @@ final class PhotoProcessor
             // Harvest first — everything below destroys the metadata.
             $takenAt = self::takenAt($image);
             [$gpsLat, $gpsLng] = self::coordinates($image);
+            $bearing = self::bearing($image);
 
             // Imagick 3.8: autoOrient(); autoOrientImage() does not exist.
             $image->autoOrient();
@@ -119,7 +120,7 @@ final class PhotoProcessor
             return new ProcessedPhoto(
                 $orig, $lg, $sm,
                 $image->getImageWidth(), $image->getImageHeight(),
-                $takenAt, $gpsLat, $gpsLng,
+                $takenAt, $gpsLat, $gpsLng, $bearing,
             );
         } finally {
             $image->clear();
@@ -188,6 +189,25 @@ final class PhotoProcessor
         );
 
         return (null === $lat || null === $lng) ? [null, null] : [$lat, $lng];
+    }
+
+    /**
+     * The way the camera faced, from EXIF GPSImgDirection ('27150/100'), in whole degrees 0-359.
+     *
+     * @see docs/specs/photo-uploads.md §3
+     */
+    private static function bearing(\Imagick $image): ?int
+    {
+        $raw = self::property($image, 'exif:GPSImgDirection');
+        if (null === $raw || 1 !== preg_match('#^\s*(\d+)/(\d+)\s*$#', $raw, $matches) || '0' === $matches[2]) {
+            return null;
+        }
+        $degrees = (int) $matches[1] / (int) $matches[2];
+        if ($degrees < 0 || $degrees > 360) {
+            return null;
+        }
+
+        return ((int) round($degrees)) % 360;
     }
 
     /** ImageMagick GPS as three rationals: '50/1,29/1,3000/100'. */

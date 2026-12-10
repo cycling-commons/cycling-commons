@@ -2323,6 +2323,7 @@ improve:
   step3:
     label: 'Fotos'
     current_label: 'Aktuelle(s) Foto(s)'
+    waiting_label: "Wartet mit deiner Änderung"
     current_alt: 'Foto von %name%'
     open_full: 'Foto in voller Größe öffnen'
     photo_label: 'Foto hinzufügen — optional'
@@ -2356,6 +2357,14 @@ improve:
     measured_max: 'max %pct% %'
     rider_point: '⬗ steilste Stelle'
     rider_point_pct: '⬗ steilste Stelle %pct% %'
+  bearing:
+    heading: "Blickrichtung (optional)"
+    help: "Fügst du ein Foto hinzu? Schiebe den Regler, bis der rote Kegel auf der Karte in die Blickrichtung des Fotos zeigt."
+    none: "Nicht gesetzt"
+    clear: "Löschen"
+    next: "Dein Foto"
+    failed: "Nicht gespeichert. Versuche es erneut."
+    slider_aria: "Blickrichtung der Kamera"
   locate:
     change: 'Standort ändern'
     confirm:
@@ -5565,6 +5574,7 @@ changelog:
   v0913_curator_roads: "<b>Straßen auf der Prüfkarte.</b> Vorher und Nachher zeigen eine Straße so, wie die Karte sie zeichnen wird, eine freigegebene Straße bleibt sofort auf der Karte, und eine Straße auf ihrem OpenStreetMap-Weg ergänzt diesen Weg, statt ihn zu ersetzen."
   v0913_curator_fixes: "<b>Unter den kleineren Korrekturen:</b> Eine zweite Straße auf demselben Abschnitt ergänzt die erste um das, was sie mitbringt, wenn du sie freigibst, und eine Karte zeigt keinen Wert mehr, der sich nicht geändert hat."
   v0917_scout_app: "<b>Aus der Scout-App senden.</b> Melde dich mit deinem Konto in der Scout-App an. Die Markierungen und Fotos, die du damit sendest, warten in deinem Scout-Eingang hier, bis du sie vervollständigst und sendest."
+  v0917_photo_direction: "<b>Zeig, wohin dein Foto blickt.</b> Beim Hinzufügen oder Bearbeiten eines Ortes stellst du auf der Karte die Blickrichtung deines Fotos ein. Ein Ort mit so einem Foto erscheint mit diesem Foto als Markierung, mit einem Pfeil."
   v0917_privacy_links: "<b>Links in der Datenschutzerklärung führen zur richtigen Zeile.</b> Ein Link bei einer Änderung öffnet jetzt die Zeile, um die es geht, frei von der Menüleiste."
   v0916_share_cards: "<b>Jede Seite hat ihre eigene Vorschau.</b> Ein Link, den du zu einer Seite teilst, zeigt jetzt ein Bild mit dem Namen der Seite und dem, was sie dir bringt."
   v0916_icon: "<b>Ein neues Symbol.</b> Der Browser-Tab und das Symbol auf deinem Startbildschirm zeigen jetzt das Logo von Cycling Commons."

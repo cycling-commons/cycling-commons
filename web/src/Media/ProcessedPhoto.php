@@ -24,6 +24,7 @@ final readonly class ProcessedPhoto
         public ?\DateTimeImmutable $takenAt = null,
         public ?float $gpsLat = null,
         public ?float $gpsLng = null,
+        public ?int $bearing = null,
     ) {
     }
 }

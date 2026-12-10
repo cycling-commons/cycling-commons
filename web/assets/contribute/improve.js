@@ -324,6 +324,8 @@
 
   if (wmap) {
     window.__ccWizMap = wmap;  // smoke tests: project()/unproject()
+    (window.Cc = window.Cc || {}).wizardMap = wmap;
+    document.dispatchEvent(new CustomEvent('cc:wmap', { detail: wmap }));
     endDragOffMap(wmap);
     wmap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     wmap.addControl(new maplibregl.AttributionControl({ customAttribution: '© OpenStreetMap contributors · ODbL' }), 'bottom-right');

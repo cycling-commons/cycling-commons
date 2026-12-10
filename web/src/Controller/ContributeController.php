@@ -28,6 +28,7 @@ use App\Contribution\SimilarPlaces;
 use App\Coverage\CoverageRepository;
 use App\Entity\User;
 use App\Form\ImproveType;
+use App\Media\EditablePhotos;
 use App\Media\Entity\MediaUpload;
 use App\Media\PhotoLocationConfirmation;
 use App\Media\PhotoValidator;
@@ -448,12 +449,14 @@ final class ContributeController extends AbstractController
             'confirm_offered' => \in_array(ConfirmationStance::Exists, $type->confirmationStances(), true),
             'receipt' => $receipt,
             'form' => $form,
+            // No photo yet: photo-bearing.js offers one slider for the photos this form adds.
+            'bearing_photos' => [],
         ]);
     }
 
     #[Route('/improve', name: 'improve')]
     #[IsGranted('ROLE_USER')]
-    public function improve(Request $request, EntityManagerInterface $em, CoverageRepository $coverage, TranslatorInterface $translator, ItemConfirmationService $confirmations, ModerationScopeProvider $scopes): Response
+    public function improve(Request $request, EntityManagerInterface $em, CoverageRepository $coverage, TranslatorInterface $translator, ItemConfirmationService $confirmations, ModerationScopeProvider $scopes, EditablePhotos $editablePhotos): Response
     {
         // docs/specs/moderation-and-contribution.md §1.4 — non-numeric item is unbound, never a 400.
         $item = null;
@@ -613,7 +616,17 @@ final class ContributeController extends AbstractController
         // a second review of possibly the same thing (§7.3c). Whichever one a
         // rider gets, the other would read as a lie.
         $user = $this->getUser();
-        $ownPending = !$reviewing && $user instanceof User && null !== $this->contributions->openSubmissionFor((int) $item->getId(), $user);
+        $ownSubmission = !$reviewing && $user instanceof User ? $this->contributions->openSubmissionFor((int) $item->getId(), $user) : null;
+        $ownPending = null !== $ownSubmission;
+        $curatorWritesHere = $user instanceof User && $this->isGranted('ROLE_CURATOR')
+            && $scopes->allowsRegion($scopes->scopeFor($user), $item->getRegionId());
+        // The photos sent with the rider's own waiting change, and every rider photo they may give a direction.
+        $waitingPhotos = null !== $ownSubmission && null !== $ownSubmission->getId()
+            ? $editablePhotos->waiting((int) $ownSubmission->getId(), (int) $ownSubmission->getUserId()) : [];
+        $gallery = $current['photos'] ?? ($current['photo'] ?? null);
+        $gallery = \is_array($gallery) ? (isset($gallery['id']) ? [$gallery] : array_values($gallery)) : [];
+        $bearingPhotos = $user instanceof User
+            ? array_merge($editablePhotos->onPlace($gallery, (int) $user->getId(), $curatorWritesHere), $waitingPhotos) : [];
         $otherPendingSince = $ownPending || $reviewing
             ? null
             : $this->contributions->otherPendingSince((int) $item->getId(), $user instanceof User ? $user : null);
@@ -640,8 +653,9 @@ final class ContributeController extends AbstractController
             'own_photo_ids' => $this->ownPhotoIds($current),
             // A curator writes photo descriptions straight through only in
             // their own areas (photo-uploads.md §5e); elsewhere they suggest.
-            'curator_writes_here' => $user instanceof User && $this->isGranted('ROLE_CURATOR')
-                && $scopes->allowsRegion($scopes->scopeFor($user), $item->getRegionId()),
+            'curator_writes_here' => $curatorWritesHere,
+            'waiting_photos' => $waitingPhotos,
+            'bearing_photos' => $bearingPhotos,
             'pending_submission_id' => $pendingSubmissionId,
             'reviewing_waiting' => $reviewing && ItemState::Submitted === $item->getState(),
             'own_pending' => $ownPending,

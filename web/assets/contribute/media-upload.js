@@ -305,6 +305,7 @@
       items = items.filter(function (i) { return i !== item; });
       if (item.row.parentNode) item.row.parentNode.removeChild(item.row);
       syncHidden();
+      if (item.id) document.dispatchEvent(new CustomEvent('cc:photo-removed', { detail: { id: item.id } }));
     }
 
     function setProgress(item, percent) {
@@ -362,6 +363,11 @@
 
     function landed(item, data) {
       item.sm = data.sm;
+      // A checked photo can now be given a direction on the map (photo-bearing.js).
+      document.dispatchEvent(new CustomEvent('cc:photo-ready', { detail: {
+        id: item.id, sm: data.sm, lg: data.lg || data.sm, alt: item.alt || '',
+        bearing: typeof data.bearing === 'number' ? data.bearing : null
+      } }));
       item.state = 'done';
       item.row.classList.remove('checking');
       item.row.classList.add('done');

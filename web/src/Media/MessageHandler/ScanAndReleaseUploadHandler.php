@@ -136,6 +136,10 @@ final readonly class ScanAndReleaseUploadHandler
             $processed->takenAt,
         );
         $this->resolveCoordinates($upload, $processed, $message);
+        // The phone's own direction wins; the file's fills the gap.
+        if (null === $upload->getBearingDeg() && null !== $processed->bearing) {
+            $upload->setBearingDeg($processed->bearing);
+        }
 
         $this->events->append(
             $upload->getId(),

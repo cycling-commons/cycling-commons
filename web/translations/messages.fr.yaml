@@ -2318,6 +2318,7 @@ improve:
   step3:
     label: 'Photos'
     current_label: 'Photo(s) actuelle(s)'
+    waiting_label: "En attente avec votre modification"
     current_alt: 'Photo de %name%'
     open_full: 'Ouvrir la photo en taille réelle'
     photo_label: 'Ajouter une photo — optionnel'
@@ -2351,6 +2352,14 @@ improve:
     measured_max: 'max %pct% %'
     rider_point: '⬗ point le plus raide'
     rider_point_pct: '⬗ point le plus raide %pct% %'
+  bearing:
+    heading: "Direction de la photo (facultatif)"
+    help: "Vous ajoutez une photo ? Déplacez le curseur jusqu'à ce que le cône rouge sur la carte pointe dans la direction de la photo."
+    none: "Non défini"
+    clear: "Effacer"
+    next: "Votre photo"
+    failed: "Non enregistré. Réessayez."
+    slider_aria: "Direction de l’appareil"
   locate:
     change: 'Modifier l''emplacement'
     confirm:
@@ -5560,6 +5569,7 @@ changelog:
   v0913_curator_roads: "<b>Les routes sur la carte de révision.</b> Avant et Après montrent une route comme la carte la dessinera, une route approuvée reste aussitôt sur la carte, et une route sur sa voie OpenStreetMap complète cette voie au lieu de la remplacer."
   v0913_curator_fixes: "<b>Parmi les petites corrections :</b> une deuxième route sur le même tronçon ajoute ce qu'elle apporte à la première quand vous l'approuvez, et une carte n'affiche plus une valeur qui n'a pas changé."
   v0917_scout_app: "<b>Envoyer depuis l'application Scout.</b> Connectez-vous à l'application Scout avec votre compte. Les repères et photos que vous en envoyez attendent dans votre boîte Scout ici jusqu'à ce que vous les complétiez et les envoyiez."
+  v0917_photo_direction: "<b>Montrez dans quelle direction regarde votre photo.</b> En ajoutant ou en modifiant un lieu, réglez sur la carte la direction de votre photo. Un lieu avec une telle photo est épinglé par cette photo, avec une flèche."
   v0917_privacy_links: "<b>Les liens de la politique de confidentialité mènent à la bonne ligne.</b> Un lien d'un changement ouvre maintenant la ligne concernée, sous la barre de menu."
   v0916_share_cards: "<b>Chaque page a son aperçu.</b> Un lien que vous partagez vers une page affiche maintenant une image avec le nom de la page et ce qu'elle vous apporte."
   v0916_icon: "<b>Une nouvelle icône.</b> L'onglet du navigateur et l'icône sur votre écran d'accueil affichent maintenant le logo de Cycling Commons."

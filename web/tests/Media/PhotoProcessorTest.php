@@ -35,13 +35,13 @@ final class PhotoProcessorTest extends TestCase
         }
     }
 
-    private static function image(int $width, int $height, string $format = 'jpeg', bool $withExif = false): string
+    private static function image(int $width, int $height, string $format = 'jpeg', bool $withExif = false, ?int $directionHundredths = null): string
     {
         $image = new \Imagick();
         $image->newImage($width, $height, 'red');
         $image->setImageFormat($format);
         if ($withExif) {
-            $image->profileImage('exif', self::exifProfile());
+            $image->profileImage('exif', self::exifProfile($directionHundredths));
         }
         $bytes = $image->getImageBlob();
         $image->clear();
@@ -124,6 +124,19 @@ final class PhotoProcessorTest extends TestCase
         self::assertNotNull($processed->gpsLng);
         self::assertEqualsWithDelta(50.491667, $processed->gpsLat, 0.000001);
         self::assertEqualsWithDelta(5.853333, $processed->gpsLng, 0.000001);
+    }
+
+    public function testHarvestsTheCameraDirectionInWholeDegrees(): void
+    {
+        $processed = (new PhotoProcessor())->process(self::image(2000, 1500, withExif: true, directionHundredths: 27150));
+
+        self::assertSame(272, $processed->bearing);
+        self::assertEqualsWithDelta(50.491667, $processed->gpsLat ?? 0.0, 0.000001, 'the GPS still reads with the direction beside it');
+    }
+
+    public function testAPhotoWithoutADirectionHasNone(): void
+    {
+        self::assertNull((new PhotoProcessor())->process(self::image(2000, 1500, withExif: true))->bearing);
     }
 
     public function testAPhotoWithoutExifHarvestsNothingAndStillProcesses(): void

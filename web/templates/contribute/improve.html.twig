@@ -296,6 +296,14 @@
         </div>
       {% endif %}
     </div>
+    {% if bearing_photos is defined and app.user %}
+      {# One slider per rider photo the person may write to; photo-bearing.js turns the cone on the map. #}
+      <div class="wz-bearing" id="wz-bearing" hidden>
+        <div class="wz-bearing-h">{{ 'improve.bearing.heading'|trans }}</div>
+        <p class="wz-bearing-help">{{ 'improve.bearing.help'|trans }}</p>
+        <ul class="wz-bearing-list" id="wz-bearing-list"></ul>
+      </div>
+    {% endif %}
     <button type="button" id="wzChange" class="btn btn-g" hidden>◎ {{ 'improve.locate.change'|trans }}</button>
     <div class="readout">
       <span id="wz-readout">{{ 'improve.step1.readout_initial'|trans }}</span>
@@ -489,6 +497,25 @@
                          placeholder="{{ 'media.alt.placeholder'|trans }}">
                 </label>
               {% endif %}
+            </figure>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if waiting_photos|default([])|length > 0 %}
+      <div class="field">
+        <label>{{ 'improve.step3.waiting_label'|trans }}</label>
+        <div class="cur-photos" id="waiting-photos">
+          {% for p in waiting_photos %}
+            <figure class="cur-photo">
+              <a href="{{ p.lg }}" target="_blank" rel="noopener" title="{{ 'improve.step3.open_full'|trans }}">
+                <img src="{{ p.sm }}" alt="{{ p.alt|default('') ?: 'improve.step3.current_alt'|trans({'%name%': current.name|default('') ?: item_type.labelKey|trans}) }}" loading="lazy" />
+              </a>
+              <label class="cur-alt" data-photo="{{ p.id }}" data-mine="1">
+                <span class="vh">{{ 'media.alt.label'|trans }}</span>
+                <input type="text" maxlength="300" value="{{ p.alt|default('') }}" placeholder="{{ 'media.alt.placeholder'|trans }}">
+              </label>
             </figure>
           {% endfor %}
         </div>
@@ -694,6 +721,22 @@
   none: 'contribute.bikeway.none'|trans,
 }|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};</script>
 <script src="{{ asset('contribute/bike-way-check.js') }}" defer></script>
+{% endif %}
+{% if bearing_photos is defined and app.user %}
+<script nonce="{{ csp_nonce() }}">window.CC_BEARING = {{ {
+  photos: bearing_photos,
+  i18n: {
+    none: 'improve.bearing.none'|trans,
+    clear: 'improve.bearing.clear'|trans,
+    next: 'improve.bearing.next'|trans,
+    failed: 'improve.bearing.failed'|trans,
+    slider: 'improve.bearing.slider_aria'|trans,
+    facing: 'media.page.facing'|trans,
+    n: 'media.page.compass_n'|trans, ne: 'media.page.compass_ne'|trans, e: 'media.page.compass_e'|trans, se: 'media.page.compass_se'|trans,
+    s: 'media.page.compass_s'|trans, sw: 'media.page.compass_sw'|trans, w: 'media.page.compass_w'|trans, nw: 'media.page.compass_nw'|trans,
+  },
+}|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};</script>
+<script src="{{ asset('contribute/photo-bearing.js') }}" defer></script>
 {% endif %}
 {% if pin_photos_item|default(null) %}
 {# A curator's edit applies at once, so the warning tells them what to do

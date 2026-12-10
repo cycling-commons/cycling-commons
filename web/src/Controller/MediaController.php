@@ -240,6 +240,71 @@ final class MediaController extends AbstractController
     }
 
     /**
+     * Set or clear the way the camera faced, in whole degrees 0-359.
+     *
+     * Who may write it is the description's rule: the uploader, or a curator
+     * in their own areas. Like the description it lives on the upload row and
+     * on the item's published gallery entry, so both are written.
+     *
+     * @see docs/specs/photo-uploads.md §5e
+     */
+    #[Route('/media/photos/{id}/bearing', name: 'media_photos_bearing', methods: ['POST'])]
+    public function bearing(string $id, Request $request): JsonResponse
+    {
+        $user = $this->requireUser();
+        $this->requireCsrf($request);
+
+        $upload = Uuid::isValid($id) ? $this->em->find(MediaUpload::class, Uuid::fromString($id)) : null;
+        if (null === $upload || ($upload->getUserId() !== (int) $user->getId() && !$this->curatorWritesHere($user, $upload))) {
+            return $this->json(['error' => 'not_found'], Response::HTTP_NOT_FOUND);
+        }
+
+        $raw = trim((string) $request->request->get('bearing', ''));
+        if ('' !== $raw && (1 !== preg_match('/^\d{1,3}$/', $raw) || (int) $raw > 360)) {
+            return $this->json(['error' => 'bearing_invalid'], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        $upload->setBearingDeg('' === $raw ? null : (float) $raw);
+        $this->syncGalleryBearing($upload, $upload->getBearingDeg());
+        $this->em->flush();
+
+        return $this->json(['bearing' => $upload->getBearingDeg()]);
+    }
+
+    /** Carry a changed direction into the item's published gallery entry, as syncGalleryAlt() does. */
+    private function syncGalleryBearing(MediaUpload $upload, ?int $bearing): void
+    {
+        $item = $this->gallery->holderOf($upload);
+        if (null === $item) {
+            return;
+        }
+
+        $attributes = $item->getAttributes();
+        $photos = $attributes['photos'] ?? null;
+        if (!\is_array($photos)) {
+            return;
+        }
+
+        $changed = false;
+        foreach ($photos as $index => $photo) {
+            if (!\is_array($photo) || !$this->decisions->isEntryFor($photo, $upload)) {
+                continue;
+            }
+            if (null === $bearing) {
+                unset($photos[$index]['bearing']);
+            } else {
+                $photos[$index]['bearing'] = $bearing;
+            }
+            $changed = true;
+        }
+
+        if ($changed) {
+            $attributes['photos'] = array_values($photos);
+            $item->setAttributes($attributes);
+        }
+    }
+
+    /**
      * A curator whose areas hold the photo's place. A photo on no place yet
      * has no region, which every scope holds (ModerationScopeProvider).
      */
@@ -311,6 +376,7 @@ final class MediaController extends AbstractController
         if ($upload->hasPublishedObjects()) {
             $state['sm'] = $this->storage->url($upload->getStorageBucket(), $upload->getPathPrefix(), 'sm');
             $state['lg'] = $this->storage->url($upload->getStorageBucket(), $upload->getPathPrefix(), 'lg');
+            $state['bearing'] = $upload->getBearingDeg();
         } elseif (MediaStatus::Rejected === $upload->getStatus()) {
             $state['error'] = 'photo_rejected';
         }

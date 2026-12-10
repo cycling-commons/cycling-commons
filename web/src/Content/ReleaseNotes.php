@@ -66,11 +66,13 @@ final class ReleaseNotes
             'sections' => [
                 'public' => [
                     'changelog.v0917_scout_app',
+                    'changelog.v0917_photo_direction',
                     'changelog.v0917_privacy_links',
                 ],
             ],
             'kinds' => [
                 'changelog.v0917_scout_app' => 'new',
+                'changelog.v0917_photo_direction' => 'new',
                 'changelog.v0917_privacy_links' => 'fixed',
             ],
         ],

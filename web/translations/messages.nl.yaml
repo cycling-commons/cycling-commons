@@ -2320,6 +2320,7 @@ improve:
   step3:
     label: 'Foto''s'
     current_label: 'Huidige foto(''s)'
+    waiting_label: "Wacht met je wijziging"
     current_alt: 'Foto van %name%'
     open_full: 'Open de foto op volledig formaat'
     photo_label: 'Foto toevoegen — optioneel'
@@ -2353,6 +2354,14 @@ improve:
     measured_max: 'max %pct% %'
     rider_point: '⬗ steilste punt'
     rider_point_pct: '⬗ steilste punt %pct% %'
+  bearing:
+    heading: "Kijkrichting (niet verplicht)"
+    help: "Voeg je een foto toe? Schuif tot de rode kegel op de kaart wijst waar de foto naar kijkt."
+    none: "Niet ingesteld"
+    clear: "Wissen"
+    next: "Jouw foto"
+    failed: "Niet opgeslagen. Probeer opnieuw."
+    slider_aria: "Kijkrichting van de camera"
   locate:
     change: 'Locatie wijzigen'
     confirm:
@@ -5564,6 +5573,7 @@ changelog:
   v0913_curator_roads: "<b>Wegen op de beoordelingskaart.</b> Voor en Na tonen een weg zoals de kaart hem zal tekenen, een goedgekeurde weg blijft meteen op de kaart staan, en een weg op zijn OpenStreetMap-weg vult die weg aan in plaats van hem te vervangen."
   v0913_curator_fixes: "<b>Onder de kleinere verbeteringen:</b> een tweede weg op hetzelfde stuk voegt wat hij meebrengt toe aan de eerste als je hem goedkeurt, en een kaart toont geen waarde meer die niet veranderd is."
   v0917_scout_app: "<b>Versturen vanuit de Scout-app.</b> Log met je account in op de Scout-app. De markeringen en foto's die je ermee verstuurt, wachten in je Scout-inbox hier tot je ze afmaakt en verstuurt."
+  v0917_photo_direction: "<b>Laat zien welke kant je foto op kijkt.</b> Stel bij het toevoegen of bewerken van een plek de kijkrichting van je foto in op de kaart. Een plek met zo'n foto krijgt die foto als speld, met een pijl."
   v0917_privacy_links: "<b>Links in de privacyverklaring komen op de juiste regel uit.</b> Een link bij een wijziging opent nu de regel waar het om gaat, vrij van de menubalk."
   v0916_share_cards: "<b>Elke pagina heeft een eigen voorbeeld.</b> Een link die je naar een pagina deelt, toont nu een afbeelding met de naam van de pagina en wat die je geeft."
   v0916_icon: "<b>Een nieuw icoon.</b> Het tabblad in je browser en het icoon op je beginscherm tonen nu het logo van Cycling Commons."

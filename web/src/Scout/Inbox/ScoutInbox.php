@@ -297,7 +297,7 @@ final readonly class ScoutInbox
     /**
      * @param list<mixed> $ids
      *
-     * @return list<array{id: string, ready: bool, sm: string|null, alt: string|null, bearing: int|null}>
+     * @return list<array{id: string, ready: bool, sm: string|null, lg: string|null, alt: string|null, bearing: int|null}>
      */
     private function photoStates(int $userId, array $ids): array
     {

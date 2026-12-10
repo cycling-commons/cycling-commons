@@ -236,7 +236,10 @@ row still `pending_scan` whose quarantine object is gone is settled as
    the exception escapes, Messenger retries, the bytes stay quarantined
    (media-storage-architecture.md §3.1).
 2. **Extract** from the original bytes (spec §1.3b): `taken_at`
-   (DateTimeOriginal) and the GPS coordinates. (Camera make/model is
+   (DateTimeOriginal), the GPS coordinates, and the camera direction
+   (GPSImgDirection, rounded to whole degrees 0-359). The direction fills
+   `bearing_deg` only when the upload did not send one (the Scout app's own
+   `bearing_deg` wins). (Camera make/model is
    deliberately NOT harvested - no real use, and device model is a
    fingerprinting crumb.)
 3. Auto-orient (bake the EXIF orientation into pixels).
@@ -1758,6 +1761,37 @@ nothing else changes it.
 
 **Open: whether it travels with the CC BY-SA export.** It is a description *of*
 the photo rather than part of it, and the export work should settle it.
+
+### 5e.1 Camera direction
+
+A rider photo can carry the way the camera faced (`media_upload.bearing_deg`,
+whole degrees 0-359): from the Scout app, from the file's GPSImgDirection
+(section 3a), or set by hand. On the public map a place whose first photo has a
+direction is pinned by that photo with an arrow (scout-app-link.md section 6).
+
+**Set in the edit form's first step.** Under the map, one slider per rider
+photo the person may write to, with a "Clear" button. A red cone at the pin
+shows the direction of the photo being set and turns while the slider moves.
+The list holds the place's published rider photos (the uploader's own, or any
+in a curator's own areas), the photos waiting with the rider's own open change,
+and photos uploaded in the same form once they are checked. Commons and seeded
+photos have no upload row and get no slider.
+
+With no photo in the list yet (a new place), the block still shows one
+optional slider for "Your photo". Each photo added later in the same form that
+has no direction of its own takes that value, and is saved as soon as it is
+checked.
+
+**Its own endpoint** (`POST /media/photos/{id}/bearing`, `bearing` = 0-360 or
+empty to clear, 422 otherwise), saved on slider release. Same rule as the
+description: the uploader, or a curator in their own areas; anybody else gets
+404. It writes the upload row and the item's gallery entry (`bearing`), as the
+description does.
+
+**The photos waiting with the rider's own change** also show on the photos
+step ("Waiting with your change"), with their description field, so a rider
+who opens their waiting addition from their contributions sees the photo they
+sent (`App\Media\EditablePhotos`).
 
 ## 6d. No AI-generated images, and what the consent says
 
