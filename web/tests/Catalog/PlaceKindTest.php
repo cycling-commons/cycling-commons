@@ -35,7 +35,8 @@ final class PlaceKindTest extends TestCase
             }
         }
         self::assertSame($tags, array_values(array_unique($tags)), 'no OSM tag stands for two kinds');
-        self::assertNull(PlaceKind::osmTag('P', 'nature'), 'a nice forest road is ours only');
+        self::assertNull(PlaceKind::osmTag('P', 'nature'), 'a forest or a valley is ours only');
+        self::assertNull(PlaceKind::osmTag('P', 'road'), 'a scenic road is ours only');
     }
 
     public function testOsmTagsGiveTheKind(): void

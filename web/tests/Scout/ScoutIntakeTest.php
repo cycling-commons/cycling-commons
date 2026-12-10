@@ -609,7 +609,7 @@ final class ScoutIntakeTest extends WebTestCase
     {
         // The two Type lists and the Scout picker must not drift apart.
         $registry = static::getContainer()->get(CatalogFormRegistry::class);
-        foreach ([1, 2, 3, 4, 5] as $detail) {
+        foreach ([1, 2, 3, 4, 5, 7] as $detail) {
             $home = ScoutTag::lettersFor('scenery', $detail);
             self::assertCount(1, $home, "SCENERY pick $detail has one home");
             $options = [];
@@ -626,7 +626,9 @@ final class ScoutIntakeTest extends WebTestCase
         }
         self::assertSame(['type' => 'viewpoint'], ScoutTag::fieldsFor('scenery', 4), 'VIEW is one kind, so it is filled');
         self::assertSame([], ScoutTag::fieldsFor('scenery', 1), 'NATURE is many kinds: the rider picks');
-        self::assertSame('nature', ScoutTag::kindsFor('scenery', 1)[0], 'a nice road through a forest comes first');
+        self::assertSame('nature', ScoutTag::kindsFor('scenery', 1)[0], 'a forest or a valley comes first');
+        self::assertSame(['type' => 'road'], ScoutTag::fieldsFor('scenery', 7), 'ROAD is one kind, so it is filled');
+        self::assertSame(['P'], ScoutTag::lettersFor('scenery', 7));
         self::assertSame('architecture', ScoutTag::kindsFor('scenery', 5)[0]);
         self::assertSame([], ScoutTag::fieldsFor('scenery', 6), 'UNKNOWN fills nothing');
     }

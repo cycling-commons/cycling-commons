@@ -85,6 +85,8 @@ final class PlaceKind
             'stone' => ['natural=stone', 'Boulder', true],
             // A beautiful stretch to ride, a forest or a valley: ours only.
             'nature' => [null, 'Natural feature', false],
+            // A road worth riding for its views, quiet and nature: ours only (OSM's scenic=yes sits on a way, not a point).
+            'road' => [null, 'Scenic road', false],
         ],
         'Q' => [
             'castle' => ['historic=castle', 'Castle', true],

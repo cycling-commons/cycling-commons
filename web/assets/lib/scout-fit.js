@@ -234,7 +234,7 @@ const POI_DETAIL = { 1: 'TODAY', 2: 'DAYS', 3: 'WEEKS', 4: 'MONTHS', 5: 'UNKNOWN
 const POI_DANGER = { 1: 'Potholes', 2: 'Crossing', 3: 'Corner', 4: 'Other', 5: 'Unknown' };
 // Scenery kind, in poi_detail when poi_type === 2 (SCENERY). 0 = legacy / unspecified.
 const POI_SCENERY = { 1: 'Nature', 2: 'History', 3: 'Culture', 4: 'View',
-                      5: 'Architecture', 6: 'Unknown' };
+                      5: 'Architecture', 6: 'Unknown', 7: 'Road' };
 // Resupply kind, in poi_detail when poi_type === 9 (RESUPPLY). 0 = legacy / unspecified.
 const POI_RESUPPLY = { 1: 'Water', 2: 'Food', 3: 'Repair' };
 // Surface type, in poi_detail when poi_type === 6 (SURFACE). Smooth -> rough,

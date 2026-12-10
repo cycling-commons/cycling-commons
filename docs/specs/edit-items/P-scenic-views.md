@@ -31,7 +31,7 @@ article, where repeating the panel title would be redundant.
 | Field | Control | Provenance |
 |---|---|---|
 | Name | input | `[edit]` |
-| Type | select (`type`, shown alphabetically: Viewpoint / Peak / Waterfall / Rapids / Cliff / Cave entrance / Rock arch / Rock / Boulder / Natural feature); every OSM tag is one of them, Natural feature is ours only ([osm-data-architecture.md §5a](../osm-data-architecture.md)) | `[OSM]` |
+| Type | select (`type`, shown alphabetically: Viewpoint / Peak / Waterfall / Rapids / Cliff / Cave entrance / Rock arch / Rock / Boulder / Natural feature / Scenic road); every OSM tag is one of them, Natural feature and Scenic road are ours only ([osm-data-architecture.md §5a](../osm-data-architecture.md)) | `[OSM]` |
 | Access for bikes | select(Roadside / Short walk / Path only) | `[edit]` |
 | What can you see? | input | `[edit]` |
 | Still as mapped? | select(As mapped / Closed / Not there anymore) | `[tap]` |

@@ -42,11 +42,11 @@ final class ScoutTag
         'notice' => [1 => ['E'], 2 => ['E'], 3 => ['E'], 4 => ['E'], 5 => ['E']],
         // CLOSED FOR?  TODAY · DAYS · WEEKS · MONTHS · UNKNOWN
         'closure' => [1 => ['E'], 2 => ['E'], 3 => ['E'], 4 => ['E'], 5 => ['E']],
-        // SCENERY?  NATURE · HISTORY · CULTURE · VIEW · ARCHITECTURE · UNKNOWN
+        // SCENERY?  NATURE · HISTORY · CULTURE · VIEW · ARCHITECTURE · UNKNOWN · ROAD
         // One pick, one home (owner 2026-09-07); UNKNOWN offers both.
         'scenery' => [
             1 => ['P'], 2 => ['Q'], 3 => ['Q'],
-            4 => ['P'], 5 => ['Q'], 6 => ['P', 'Q'],
+            4 => ['P'], 5 => ['Q'], 6 => ['P', 'Q'], 7 => ['P'],
         ],
         // WHAT KIND?  WATER · FOOD · REPAIR
         'resupply' => [1 => ['B'], 2 => ['B'], 3 => ['D']],
@@ -76,6 +76,7 @@ final class ScoutTag
         // several kinds and the rider picks one in review (DETAIL_KINDS).
         'scenery' => [
             4 => ['type' => 'viewpoint'],
+            7 => ['type' => 'road'],
         ],
         // Road-closed + duration so ClosureLifetime can retire it.
         'closure' => [
@@ -94,10 +95,11 @@ final class ScoutTag
      */
     public const array DETAIL_KINDS = [
         'scenery' => [
-            1 => ['nature', 'waterfall', 'rapids', 'cliff', 'cave', 'arch', 'rock', 'stone', 'peak'],
+            1 => ['nature', 'road', 'waterfall', 'rapids', 'cliff', 'cave', 'arch', 'rock', 'stone', 'peak'],
             2 => ['heritage', 'castle', 'fort', 'ruins', 'manor', 'monastery', 'archaeological', 'monument', 'memorial'],
             3 => ['museum', 'worship', 'monument', 'memorial', 'heritage'],
             4 => ['viewpoint'],
+            7 => ['road'],
             5 => ['architecture', 'castle', 'manor', 'monastery', 'worship', 'monument'],
         ],
     ];

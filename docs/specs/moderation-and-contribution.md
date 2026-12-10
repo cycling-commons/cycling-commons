@@ -4183,15 +4183,16 @@ outstanding, in order. It reads **Send all** until the first tag has gone
 - **The sub-menu decides the letter and fills the fields.** Scout's second tap
   is the half that says what the rider meant, and it does not always land where
   the tag type alone would put it. **One pick, one home** (owner 2026-09-07):
-  every SCENERY pick lands on exactly one letter. VIEW and NATURE are P;
-  HISTORY, CULTURE and ARCHITECT are Q; UNKNOWN offers P then Q.
+  every SCENERY pick lands on exactly one letter. VIEW, NATURE and ROAD (detail
+  7) are P; HISTORY, CULTURE and ARCHITECT are Q; UNKNOWN offers P then Q.
   **A kind for every place** (owner 2026-10-07,
   [osm-data-architecture.md §5a](osm-data-architecture.md)): a P or Q tag is
   not sent without its kind (`kind_required`). VIEW is one kind, so it arrives
-  as P · viewpoint. The other picks name several kinds, and the review card
+  as P · viewpoint, and ROAD is one kind too, so it arrives as P · road (Scenic
+  road). The other picks name several kinds, and the review card
   asks the rider, who was there: a "What kind of place is it?" list with the
   pick's kinds first (`ScoutTag::DETAIL_KINDS`; NATURE offers natural feature
-  first, for a beautiful stretch such as a road through a forest, then
+  first, for a beautiful stretch such as a forest or a valley, then scenic road,
   waterfall, rapids, cliff, cave entrance, rock arch, rock, boulder and peak),
   then the rest of the letter's.
   The list follows the letter when the rider re-files the tag. "Send the rest"

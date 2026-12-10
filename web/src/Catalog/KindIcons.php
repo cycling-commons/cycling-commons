@@ -156,6 +156,8 @@ final class KindIcons
                 'stone' => ['paths' => [$disc, ['d' => 'M6.5 14.8a5.5 4.4 0 1 0 11 0a5.5 4.4 0 1 0-11 0Z', 'fill' => self::INK_ON_CATEGORY], ['d' => 'M5 17.6h14v1.3H5Z', 'fill' => self::INK_ON_CATEGORY]]],
                 // A tree: a beautiful stretch to ride, ours only.
                 'nature' => ['paths' => [$disc, ['d' => 'M12 5 16.8 11.5h-2.6l3.4 4.5H6.4l3.4-4.5H7.2Z', 'fill' => self::INK_ON_CATEGORY], ['d' => 'M11 16h2v2.6h-2Z', 'fill' => self::INK_ON_CATEGORY]]],
+                // A road winding away: a scenic road to ride, ours only.
+                'road' => ['paths' => [$disc, ['d' => 'M5.4 19C7.6 14.2 14.6 13.8 13.4 9.8 12.9 8.1 11.4 7.1 11.7 5.2h1.4c.1 1.6 2.4 2.6 3.2 4.5 1.9 4.6-5 5.6-4.9 9.3Z', 'fill' => self::INK_ON_CATEGORY], ['d' => 'M8.6 17.5l1.6-1.3.6.7-1.6 1.3Z M13.1 12.5l1-1.1.6.5-1 1.1Z', 'fill' => self::CATEGORY_FILL]]],
             ],
             ItemType::HistoryCulture->letter() => [
                 // A tower with battlements.

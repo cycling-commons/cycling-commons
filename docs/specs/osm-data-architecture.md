@@ -305,7 +305,8 @@ is optional: an own kind has no OSM tag, and a place of that kind stays ours.
 | P | arch | `natural=arch` | yes |
 | P | rock | `natural=rock` | yes |
 | P | stone | `natural=stone` | yes |
-| P | nature | none: a beautiful stretch to ride, such as a road through a forest | own kind |
+| P | nature | none: a beautiful stretch of nature, such as a forest or a valley | own kind |
+| P | road | none: a scenic road to ride, with views, little traffic and nature (`scenic=yes` sits on a way, not a point) | own kind |
 | Q | castle | `historic=castle` | yes |
 | Q | fort | `historic=fort` | yes |
 | Q | ruins | `historic=ruins` | yes |
@@ -389,7 +390,9 @@ The G, O, P and Q kinds are used the same way everywhere:
   `PlaceKind::fromWikidataLabel()`: a kind or an exact label as above, and
   Heritage site as a castle, the same reading `Version20261007140000` gives
   rows already seeded, so a re-seed keeps it.
-- **Scout:** SCENERY · VIEW is a viewpoint. NATURE, HISTORY, CULTURE and
+- **Scout:** SCENERY · VIEW is a viewpoint and SCENERY · ROAD (detail 7) a
+  scenic road, an own kind: OSM's `scenic=yes` belongs on a way, so no tag
+  names it as a point. NATURE, HISTORY, CULTURE and
   ARCHITECT name several kinds, so the ride review asks the rider which one,
   with the own kind first where there is one (NATURE: Natural feature), and a
   P or Q tag is not sent without it
