@@ -213,6 +213,28 @@ final class TwoFactorTest extends WebTestCase
         }
     }
 
+    public function testTheScriptTheCodePageLoadsIsNotWhereTheLoginLands(): void
+    {
+        $client = static::createClient();
+        $email = '2fa-boot@example.com';
+        $data = $this->createUser($email, 'hunter2secure!', withTotp: true);
+        self::assertIsString($data['secret']);
+
+        $this->submitLogin($client, $email, $data['plain']);
+        self::assertResponseRedirects('/2fa');
+        $crawler = $client->followRedirect();
+
+        // The code page's own <script src="/boot.js">, fetched while the code is still due.
+        $client->request('GET', '/boot.js');
+        self::assertResponseIsSuccessful();
+
+        $form = $crawler->selectButton('Verify')->form();
+        $form['_auth_code'] = $this->currentTotpCode($data['secret']);
+        $client->submit($form);
+        self::assertResponseRedirects();
+        self::assertStringNotContainsString('boot.js', (string) $client->getResponse()->headers->get('Location'));
+    }
+
     public function testBackupCodeCompletesTwoFactorAndIsThenInvalidated(): void
     {
         $client = static::createClient();

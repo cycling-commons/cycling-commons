@@ -98,7 +98,9 @@ references the nonce.** Where each piece lives:
 - The i18n strings, `ccT`, `CC_VERSION` and the bug panel's formatting labels
   are one file, `GET /boot.js`, one route per locale
   (`App\Controller\BootScriptController`). Constant for a locale and a build,
-  which is what a cache wants.
+  which is what a cache wants. It is `PUBLIC_ACCESS` in `security.yaml`: the
+  2FA code page loads it too, and a protected copy is the address scheb sends
+  the rider to once the code is entered.
 - The rider's date, time and unit preferences, the only per-visitor values,
   ride on `<body>` as `data-cc-*` attributes and are read back by `boot.js`.
   That keeps `boot.js` itself one shared file. A cached page can only have been

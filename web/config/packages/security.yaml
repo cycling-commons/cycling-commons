@@ -66,6 +66,9 @@ security:
         # lazy-firewall reason as /map/catalog/stamps.json below — a session read here
         # would make both uncacheable, and these are fetched by every crawler.
         - { path: '^/(robots\.txt|sitemap\.xml)$', roles: PUBLIC_ACCESS }
+        # Every page's shared script, the 2FA code page's too. Public, or scheb
+        # stores it as the page to land on once the code is entered.
+        - { path: '^(/[a-z]{2})?/boot\.js$', roles: PUBLIC_ACCESS }
         # The social profiles' short links (App\Controller\SocialLinkController),
         # for the same reason: a public 302 that a session read would turn
         # private, followed by people who mostly have no account.
