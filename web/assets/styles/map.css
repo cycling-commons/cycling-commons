@@ -1010,6 +1010,7 @@
   /* The Scout inbox (scout-app-link.md section 6): a plain link in, a plain link out. */
   .scout-inbox{margin-bottom:.4rem}
   .scout-inbox-link{display:inline-block;margin:.5rem 0 .7rem;font-size:.82rem;color:var(--trail);text-decoration:underline;text-underline-offset:2px}
+  .scout-inbox-link[hidden]{display:none}
   .scout-days{font-size:.72rem;color:rgb(var(--chrome-fg) / .65);margin-left:.35rem}
   .scout-bphoto .scout-wait{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:.62rem;text-align:center;color:rgb(var(--chrome-fg) / .7)}
   /* A fixed small square beside the title (owner 2026-08-18: half the old
@@ -1201,7 +1202,7 @@
   .modal .mrow button{font-family:var(--sans);font-weight:700;font-size:.92rem;padding:.6rem 1.2rem;border-radius:4px;cursor:pointer;border:1.5px solid transparent}
   .modal .b-ok{background:var(--trail);color:var(--ink)}
   .modal .b-ok[disabled]{opacity:.45;cursor:not-allowed}
-  .modal .b-cancel{background:none;border-color:rgba(20,22,14,.25);color:var(--ink)}
+  .modal .b-cancel{background:none;border-color:rgb(var(--chrome-glass) / .25);color:var(--ink)}
   @media (max-width:420px){.modal{padding:.75rem}.modal .box{padding:1.2rem 1.1rem;max-height:calc(100svh - 1.5rem)}.modal h3{font-size:1.15rem}}
   /* Red because it is UNRESOLVED, not because it is wrong: red is the one
      colour the map does not use for a place, so a rider can find what still
