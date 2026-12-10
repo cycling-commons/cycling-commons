@@ -90,6 +90,37 @@ final class SentryRequestScrubberTest extends TestCase
         self::assertSame(['User-Agent' => 'curl/8', 'Accept' => 'application/json'], $out['headers']);
     }
 
+    public function testNoHeaderCarriesACredential(): void
+    {
+        // Symfony turns a Basic login into php-auth-* headers, past the SDK's own list.
+        $out = SentryRequestScrubber::scrub(['headers' => [
+            'php-auth-user' => 'admin',
+            'php-auth-pw' => 'staging-password',
+            'php-auth-digest' => 'username="admin"',
+            'x-scout-token' => 'cca_abc',
+            'X-Api-Key' => 'k1',
+            'authorization' => '[Filtered]',
+            'user-agent' => 'curl/8',
+        ]], 'map');
+
+        self::assertSame([
+            'php-auth-user' => SentryRequestScrubber::FILTERED,
+            'php-auth-pw' => SentryRequestScrubber::FILTERED,
+            'php-auth-digest' => SentryRequestScrubber::FILTERED,
+            'x-scout-token' => SentryRequestScrubber::FILTERED,
+            'X-Api-Key' => SentryRequestScrubber::FILTERED,
+            'authorization' => SentryRequestScrubber::FILTERED,
+            'user-agent' => 'curl/8',
+        ], $out['headers']);
+    }
+
+    public function testNoRouteStillMasksCredentialHeaders(): void
+    {
+        $out = SentryRequestScrubber::scrub(['headers' => ['php-auth-pw' => 'staging-password']], null);
+
+        self::assertSame(['php-auth-pw' => SentryRequestScrubber::FILTERED], $out['headers']);
+    }
+
     public function testNoRouteMeansNoBody(): void
     {
         // A request that never reached routing (a 404 a scanner sent) has no

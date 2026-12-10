@@ -25,7 +25,8 @@ namespace App\Support;
  * The password reset link also loses the token in its path. No header that
  * can name the visitor's address travels: the SDK strips X-Forwarded-For and
  * X-Real-IP, this drops the other proxy headers, so an error report holds no
- * IP address (`privacy.collect_auto_errors`).
+ * IP address (`privacy.collect_auto_errors`). Every header that carries a
+ * credential is masked, the staging Basic login and the Scout app token too.
  *
  * @api
  */
@@ -45,6 +46,9 @@ final class SentryRequestScrubber
     /** A request header that can carry the visitor's address. */
     private const string ADDRESS_HEADER = '/^(forwarded|x-forwarded-.+|x-real-ip|cf-connecting-ip|true-client-ip|x-client-ip|x-cluster-client-ip|client-ip)$/i';
 
+    /** A request header that carries a credential: Symfony adds php-auth-* for a Basic login. */
+    private const string CREDENTIAL_HEADER = '/^(php-auth-.+|authorization|proxy-authorization|cookie|set-cookie|x-scout-token)$|token|secret|api-?key|password|signature/i';
+
     /** A field name that says it holds a secret. */
     private const string SECRET = '/password|passwd|^pass$|secret|token|csrf|auth_?code|^code$|totp|(^|_)otp($|_)|backup_?codes?|api_?key|signature/i';
 
@@ -57,8 +61,13 @@ final class SentryRequestScrubber
     {
         if (isset($request['headers']) && \is_array($request['headers'])) {
             foreach (array_keys($request['headers']) as $name) {
-                if (\is_string($name) && 1 === preg_match(self::ADDRESS_HEADER, $name)) {
+                if (!\is_string($name)) {
+                    continue;
+                }
+                if (1 === preg_match(self::ADDRESS_HEADER, $name)) {
                     unset($request['headers'][$name]);
+                } elseif (1 === preg_match(self::CREDENTIAL_HEADER, $name)) {
+                    $request['headers'][$name] = self::FILTERED;
                 }
             }
         }
