@@ -3245,7 +3245,7 @@ moderate:
     kicker: 'Moderatie · register'
     heading: 'Reeds afgehandelde inzendingen'
     thread: '%count% bericht(en) in deze uitwisseling'
-    said_curator: 'Gevraagd'
+    said_curator: 'Regiobeheerder'
     said_rider: 'Fietser'
     no_text: '(geen tekst)'
     everyone: 'Iedereen'
@@ -3257,6 +3257,7 @@ moderate:
     rejected: 'Afgewezen'
     trashed: 'Verwijderd'
   answered: 'Beantwoord'
+  new_reply: "Nieuw antwoord"
   corrected: 'Verbeterd'
   diff_more: "Toon nog %count%"
   diff_less: "Toon minder"
@@ -3495,6 +3496,9 @@ messages:
   open: 'Bericht openen'
   open_in_form: 'Open het in het bewerkformulier'
   kind_you: 'Jouw antwoord'
+  kind_conversation: "Gesprek met een regiobeheerder"
+  thread_curator: "Regiobeheerder"
+  thread_you: "Jij"
   you_sent: 'Door jou verstuurd'
   kind_submission_approved: 'Bijdrage goedgekeurd. Bedankt!'
   view_on_map: 'Bekijk op de kaart'

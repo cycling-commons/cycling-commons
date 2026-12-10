@@ -97,6 +97,11 @@
         {# Unread: addressed to the reader and not opened yet. Only such a row
            is closed, and only it reports being opened. #}
         {% set unread = not mine and not m.isRead %}
+        {# Every message about this change, oldest first: shown together in this one card. #}
+        {% set conv = (m.channel == 'submission' and m.kind.value in ['submission_needs_info', 'curator_message']) ? (conversations[m.refId] ?? []) : [] %}
+        {% set sub_title = m.bodyParams['%title%'] ?? submission_titles[m.refId] ?? null %}
+        {# One question and its answer already read as one card; the conversation layout is for a longer exchange. #}
+        {% set conv_many = conv|filter(c => c.kind.value != 'rider_reply')|length > 1 %}
         <li class="q-item msg-row {{ mine ? 'q-item--mine msg-mine' : (unread ? 'msg-new is-unseen') }}" id="msg-{{ m.id }}"
             {%- if unread %} data-read-url="{{ path('messages_read', {id: m.id}) }}" data-unread-class="msg-new is-unseen"{% endif %}>
           <div class="q-top">
@@ -119,7 +124,7 @@
                       <span class="vh">{{ 'messages.state_read'|trans }}</span>
                     </span>
                   {% endif -%}
-                  {{ mine ? 'messages.kind_you'|trans : ('messages.kind_' ~ m.kind.value)|trans }}
+                  {{ mine ? 'messages.kind_you'|trans : (conv_many ? 'messages.kind_conversation'|trans : ('messages.kind_' ~ m.kind.value)|trans) }}
                   {%- if unread %}{% include 'partials/_unseen.html.twig' %}{% endif %}
                 </h3>
                 <time class="q-when" datetime="{{ m.createdAt|date('c') }}">{{ m.createdAt|cc_datetime }}</time>
@@ -127,8 +132,7 @@
               {# What the rider can answer: a needs-info question on a submission,
                  or a curator's message on an open route correction, which is a
                  two-way thread (docs/specs/route-domain.md §7.1). #}
-              {% set is_question = m.kind.value == 'submission_needs_info'
-                 or (m.channel == 'correction' and m.kind.value == 'curator_message') %}
+              {% set is_question = m.kind.value in ['submission_needs_info', 'curator_message'] %}
               {# NOT `answers` — assigning to the loop variable would clobber the
                  whole map on the first row, and every later card would find its
                  answer missing. #}
@@ -137,8 +141,8 @@
                  reference like SUB-8 says nothing about which place this was. #}
               <div class="q-submitter msg-ref">
                 {{ m.refLabel }}
-                {% if m.channel == 'submission' and m.bodyParams['%title%'] is defined %}
-                  · <a class="msg-subject" href="{{ path('profile') }}#sub-{{ m.refId }}">{{ m.bodyParams['%title%'] }}</a>
+                {% if m.channel == 'submission' and sub_title %}
+                  · <a class="msg-subject" href="{{ path('profile') }}#sub-{{ m.refId }}">{{ sub_title }}</a>
                 {% endif %}
               </div>
             </div>
@@ -162,6 +166,22 @@
                required). #}
             {# Params escaped before substitution (UserMessage::getBodyParamsHtml),
                so |rich keeps only the catalog's markup: the <em> around a name. #}
+            {% if conv_many %}
+              <ol class="msg-thread">
+                {% for c in conv %}
+                  {% set by_me = c.senderId is not null and c.senderId == cc_user.id %}
+                  <li class="msg-thread-row{{ by_me ? ' msg-thread-row--you' }}">
+                    <span class="msg-thread-who">{{ (by_me ? 'messages.thread_you' : 'messages.thread_curator')|trans }}</span>
+                    <span class="msg-thread-body">
+                      {% if c.mediaId and message_photos[c.mediaId|trim] is defined %}<img class="msg-thread-photo" src="{{ message_photos[c.mediaId|trim] }}" alt="{{ 'messages.photo_alt'|trans }}" loading="lazy" width="80" height="60">{% endif %}
+                      {{ c.bodyText ?: (c.bodyKey ? c.bodyKey|trans(c.bodyParamsHtml)|rich) }}
+                    </span>
+                    <time class="q-when" datetime="{{ c.createdAt|date('c') }}">{{ c.createdAt|cc_datetime }}</time>
+                  </li>
+                {% endfor %}
+              </ol>
+            {% endif %}
+            {% if not conv_many %}
             {% if m.bodyKey and not (is_question and m.bodyText) %}{{ m.bodyKey|trans(m.bodyParamsHtml)|rich }}{% endif %}
             {# A decision that restricted what the reader added carries its
                statement of reasons (DSA Article 17), the curator's note
@@ -170,6 +190,7 @@
             {% if statement %}
               {% include 'messages/_statement.html.twig' with {s: statement} only %}
             {% elseif m.bodyText %}<p class="q-note msg-note">{{ m.bodyText }}</p>{% endif %}
+            {% endif %}
             {# WHAT the contribution was. "Your contribution X was approved"
                names a place and stops, and a rider with two edits to the same
                climb cannot tell which one this is about (owner-reported
@@ -177,7 +198,7 @@
                controller scopes the lookup by user id. Not shown on a
                needs-info card: there the curator's question is the point, and
                the diff would push it below the fold. #}
-            {% set diff = (m.channel == 'submission' and not is_question) ? (submission_changes[m.refId] ?? []) : [] %}
+            {% set diff = (m.channel == 'submission' and m.kind.value != 'submission_needs_info') ? (submission_changes[m.refId] ?? []) : [] %}
             {% if diff is not empty %}
               {# Folded by default: the card says what happened, the diff is
                  there for the rider who wants to check (owner 2026-08-25).
@@ -196,7 +217,7 @@
             {% endif %}
             {# The answer belongs under the question it answers, in the same
                card — not as a separate row above it. #}
-            {% for a in my_answers %}
+            {% for a in conv_many ? [] : my_answers %}
               <p class="q-note q-note--answer msg-answer">
                 <span class="q-note-h">{{ 'account.you_replied'|trans }}</span>
                 {{ a.bodyText }}
@@ -238,8 +259,8 @@
           {% endif %}
           {% set replyable = m.channel == 'correction'
              ? m.refId in replyable_correction_ids
-             : m.refId in replyable_submission_ids %}
-          {% if not mine and is_question and my_answers is empty and replyable %}
+             : (m.kind.value == 'curator_message' ? m.refId in replyable_note_ids : m.refId in replyable_submission_ids) %}
+          {% if not mine and is_question and replyable and (my_answers is empty or m.kind.value == 'curator_message') %}
             <form class="q-reply msg-reply" method="post" action="{{ path('messages_reply', {id: m.id}) }}">
               <input type="hidden" name="_token" value="{{ csrf_token('message-reply') }}">
               <label for="msg-reply-{{ m.id }}">{{ 'messages.reply_label'|trans }}</label>

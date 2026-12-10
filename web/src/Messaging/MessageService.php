@@ -24,6 +24,15 @@ final class MessageService
 {
     public const int PER_PAGE = 20;
 
+    /** What a curator says to a rider about a change: one conversation per submission on the messages page. */
+    public const array TALK = [UserMessageKind::CuratorMessage, UserMessageKind::SubmissionNeedsInfo];
+
+    /** SQL on alias `m`: not an older message of a change's conversation, which shows once at its newest. Binds `:talk`. */
+    private const string NOT_AN_OLDER_TALK = "NOT (m.channel = 'submission' AND m.kind IN (:talk) AND EXISTS (
+        SELECT 1 FROM user_message n
+        WHERE n.channel = m.channel AND n.ref_id = m.ref_id AND n.kind IN (:talk)
+          AND n.user_id = m.user_id AND n.trashed_at IS NULL AND n.id > m.id))";
+
     /** The channel of a statement of reasons sent on its own (DSA Article 17). */
     public const string STATEMENT_CHANNEL = 'statement';
 
@@ -185,6 +194,13 @@ final class MessageService
             ->andWhere('m.kind != :moderationReply')
             // A thread whose row is in Trash is in no inbox (moderation-and-contribution.md §6).
             ->andWhere('m.trashedAt IS NULL')
+            // A conversation about a change shows once, at its newest message (conversationsFor()).
+            ->andWhere('NOT (m.channel = :talkChannel AND m.kind IN (:talk) AND EXISTS (
+                SELECT n.id FROM '.UserMessage::class.' n
+                WHERE n.channel = m.channel AND n.refId = m.refId AND n.kind IN (:talk)
+                  AND n.userId = m.userId AND n.trashedAt IS NULL AND n.id > m.id))')
+            ->setParameter('talkChannel', 'submission')
+            ->setParameter('talk', self::TALK)
             ->setParameter('moderationReply', UserMessageKind::RiderReply)
             ->setParameter('id', $userId)
             ->orderBy('m.createdAt', 'DESC')
@@ -200,18 +216,19 @@ final class MessageService
     /** Thread-head count matching {@see self::listFor()} filters. */
     public function countFor(int $userId, ?MessageCategory $category = null, bool $unreadOnly = false): int
     {
-        $sql = 'SELECT COUNT(*) FROM user_message
-                 WHERE (user_id = :u OR sender_id = :u) AND kind <> :moderationReply AND trashed_at IS NULL';
-        $params = ['u' => $userId, 'moderationReply' => UserMessageKind::RiderReply->value];
-        $types = [];
+        $sql = 'SELECT COUNT(*) FROM user_message m
+                 WHERE (m.user_id = :u OR m.sender_id = :u) AND m.kind <> :moderationReply AND m.trashed_at IS NULL
+                   AND '.self::NOT_AN_OLDER_TALK;
+        $params = ['u' => $userId, 'moderationReply' => UserMessageKind::RiderReply->value, 'talk' => self::talkValues()];
+        $types = ['talk' => ArrayParameterType::STRING];
 
         if (null !== $category) {
-            $sql .= ' AND kind IN (:kinds)';
+            $sql .= ' AND m.kind IN (:kinds)';
             $params['kinds'] = $category->kindValues();
             $types['kinds'] = ArrayParameterType::STRING;
         }
         if ($unreadOnly) {
-            $sql .= ' AND read_at IS NULL AND user_id = :u';
+            $sql .= ' AND m.read_at IS NULL AND m.user_id = :u';
         }
 
         return (int) $this->db->fetchOne($sql, $params, $types);
@@ -226,13 +243,15 @@ final class MessageService
     {
         /** @var list<array{kind:string, n:int|string, unread:int|string}> $rows */
         $rows = $this->db->fetchAllAssociative(
-            'SELECT kind,
+            'SELECT m.kind,
                     COUNT(*) AS n,
-                    COUNT(*) FILTER (WHERE read_at IS NULL AND user_id = :u) AS unread
-               FROM user_message
-              WHERE (user_id = :u OR sender_id = :u) AND kind <> :moderationReply AND trashed_at IS NULL
-              GROUP BY kind',
-            ['u' => $userId, 'moderationReply' => UserMessageKind::RiderReply->value],
+                    COUNT(*) FILTER (WHERE m.read_at IS NULL AND m.user_id = :u) AS unread
+               FROM user_message m
+              WHERE (m.user_id = :u OR m.sender_id = :u) AND m.kind <> :moderationReply AND m.trashed_at IS NULL
+                AND '.self::NOT_AN_OLDER_TALK.'
+              GROUP BY m.kind',
+            ['u' => $userId, 'moderationReply' => UserMessageKind::RiderReply->value, 'talk' => self::talkValues()],
+            ['talk' => ArrayParameterType::STRING],
         );
 
         $shelfOf = [];
@@ -257,6 +276,50 @@ final class MessageService
         }
 
         return ['total' => $total, 'unread' => $unread, 'byCategory' => $byCategory];
+    }
+
+    /** @return list<string> */
+    private static function talkValues(): array
+    {
+        return array_map(static fn (UserMessageKind $k): string => $k->value, self::TALK);
+    }
+
+    /**
+     * Each change's whole conversation with the reader, oldest first: what curators said to them, and their answers.
+     *
+     * @param list<int> $refIds
+     *
+     * @return array<int, list<UserMessage>>
+     */
+    public function conversationsFor(int $userId, array $refIds): array
+    {
+        if ([] === $refIds) {
+            return [];
+        }
+
+        $qb = $this->em->getRepository(UserMessage::class)->createQueryBuilder('m');
+        /** @var list<UserMessage> $rows */
+        $rows = $qb
+            ->where('m.channel = :channel')
+            ->andWhere('m.trashedAt IS NULL')
+            ->andWhere($qb->expr()->in('m.refId', ':refIds'))
+            ->andWhere('(m.kind IN (:talk) AND m.userId = :id) OR (m.kind = :reply AND m.senderId = :id)')
+            ->setParameter('channel', 'submission')
+            ->setParameter('refIds', $refIds)
+            ->setParameter('talk', self::TALK)
+            ->setParameter('reply', UserMessageKind::RiderReply)
+            ->setParameter('id', $userId)
+            ->orderBy('m.createdAt', 'ASC')
+            ->addOrderBy('m.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        $out = [];
+        foreach ($rows as $m) {
+            $out[$m->getRefId()][] = $m;
+        }
+
+        return $out;
     }
 
     /**
@@ -296,9 +359,11 @@ final class MessageService
     public function unreadCount(int $userId): int
     {
         return (int) $this->db->fetchOne(
-            'SELECT COUNT(*) FROM user_message
-             WHERE user_id = :u AND read_at IS NULL AND kind <> :moderationReply AND trashed_at IS NULL',
-            ['u' => $userId, 'moderationReply' => UserMessageKind::RiderReply->value],
+            'SELECT COUNT(*) FROM user_message m
+             WHERE m.user_id = :u AND m.read_at IS NULL AND m.kind <> :moderationReply AND m.trashed_at IS NULL
+               AND '.self::NOT_AN_OLDER_TALK,
+            ['u' => $userId, 'moderationReply' => UserMessageKind::RiderReply->value, 'talk' => self::talkValues()],
+            ['talk' => ArrayParameterType::STRING],
         );
     }
 
@@ -345,10 +410,22 @@ final class MessageService
             return null;
         }
 
-        return 1 === (int) $this->db->executeStatement(
+        $opened = 1 === (int) $this->db->executeStatement(
             'UPDATE user_message SET read_at = now() WHERE id = :id AND user_id = :u AND read_at IS NULL',
             ['id' => $id, 'u' => $userId],
         );
+        // A conversation's card is opened as a whole: its older messages are read with it.
+        $this->db->executeStatement(
+            "UPDATE user_message o SET read_at = now()
+             FROM user_message h
+             WHERE h.id = :id AND h.channel = 'submission' AND h.kind IN (:talk)
+               AND o.user_id = :u AND o.read_at IS NULL AND o.channel = h.channel AND o.ref_id = h.ref_id
+               AND o.kind IN (:talk) AND o.id < h.id",
+            ['id' => $id, 'u' => $userId, 'talk' => self::talkValues()],
+            ['talk' => ArrayParameterType::STRING],
+        );
+
+        return $opened;
     }
 
     /**

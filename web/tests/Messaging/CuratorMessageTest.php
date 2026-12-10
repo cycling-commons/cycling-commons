@@ -161,6 +161,95 @@ final class CuratorMessageTest extends WebTestCase
         self::assertSame('Could you share a photo of the gate?', $m->getBodyText());
     }
 
+    /** A curator's message on an open change is a thread: the rider answers it, and the queue card shows both. */
+    public function testTheRiderAnswersACuratorMessageAndTheQueueShowsTheThread(): void
+    {
+        $client = static::createClient();
+        $curator = $this->curator();
+        $rider = $this->rider('thread');
+        $rider->setEmailVerified(true)->setEmailVerifiedAt(new \DateTimeImmutable());
+        $sub = $this->seedSubmission((int) $rider->getId());
+
+        $client->loginUser($curator);
+        $client->request('POST', '/moderate/message', [
+            'channel' => 'submission',
+            'id' => (string) $sub->getId(),
+            'body' => 'Did you take this photo yourself?',
+            '_token' => $this->messageToken($client),
+        ]);
+        self::assertResponseRedirects();
+        $question = $this->curatorMessagesFor((int) $rider->getId())[0];
+
+        $client->loginUser($rider);
+        $crawler = $client->request('GET', '/account/messages');
+        $form = $crawler->filter('form[action$="/account/messages/'.$question->getId().'/reply"]');
+        self::assertCount(1, $form, 'a curator message on an open change can be answered');
+        $client->request('POST', '/account/messages/'.$question->getId().'/reply', [
+            '_token' => (string) $form->filter('input[name="_token"]')->attr('value'),
+            'body' => 'Yes, from the dyke.',
+        ]);
+        self::assertResponseRedirects('/account/messages');
+
+        $reply = $this->em()->getRepository(UserMessage::class)->findOneBy(['kind' => UserMessageKind::RiderReply, 'senderId' => (int) $rider->getId()]);
+        self::assertInstanceOf(UserMessage::class, $reply);
+        self::assertSame((int) $curator->getId(), $reply->getUserId(), 'the answer goes to the curator who asked');
+        self::assertSame((int) $sub->getId(), $reply->getRefId());
+        $this->em()->clear();
+        self::assertSame('pending', $this->em()->find(Submission::class, $sub->getId())?->getStatus()->value, 'an answer to a message moves no status');
+
+        $client->loginUser($curator);
+        $crawler = $client->request('GET', '/moderate/submissions');
+        $thread = $crawler->filter('.q-item[data-item-id="'.$sub->getId().'"] .q-thread');
+        self::assertCount(1, $thread, 'the queue card shows the conversation');
+        self::assertStringContainsString('Did you take this photo yourself?', $thread->text());
+        self::assertStringContainsString('Yes, from the dyke.', $thread->text());
+        self::assertCount(1, $crawler->filter('.q-item[data-item-id="'.$sub->getId().'"] .q-msg--new'), 'an answer nobody reacted to yet stands out on the card');
+        self::assertCount(2, $crawler->filter('.q-item[data-item-id="'.$sub->getId().'"] .q-tag--reply'), 'tagged in the card head and on the answer');
+        self::assertCount(1, $crawler->filter('.q-item[data-item-id="'.$sub->getId().'"] summary.has-reply'));
+    }
+
+    /** Every message about one change is one card on the rider's page: its title, the messages in order, one reply box. */
+    public function testTheRiderSeesOneConversationPerChange(): void
+    {
+        $client = static::createClient();
+        $curator = $this->curator();
+        $rider = $this->rider('conv');
+        $rider->setEmailVerified(true)->setEmailVerifiedAt(new \DateTimeImmutable());
+        $sub = $this->seedSubmission((int) $rider->getId());
+
+        $client->loginUser($curator);
+        $token = $this->messageToken($client);
+        $send = fn (string $body) => $client->request('POST', '/moderate/message', ['channel' => 'submission', 'id' => (string) $sub->getId(), 'body' => $body, '_token' => $token]);
+        $send('First question about the mill.');
+        $first = $this->curatorMessagesFor((int) $rider->getId())[0];
+
+        $client->loginUser($rider);
+        $crawler = $client->request('GET', '/account/messages');
+        $client->request('POST', '/account/messages/'.$first->getId().'/reply', [
+            '_token' => (string) $crawler->filter('form[action$="/reply"] input[name="_token"]')->attr('value'),
+            'body' => 'My answer about the mill.',
+        ]);
+
+        $client->loginUser($curator);
+        $send('Second note about the mill: thanks.');
+
+        $client->loginUser($rider);
+        $crawler = $client->request('GET', '/account/messages');
+        $cards = $crawler->filter('.msg-row')->reduce(static fn ($c): bool => str_contains($c->text(), 'the mill'));
+        self::assertCount(1, $cards, 'one card holds the whole conversation');
+        $text = $cards->text();
+        self::assertStringContainsString('Curator-message submission', $text, 'the card names the change');
+        $at = static fn (string $needle): int => (int) strpos($text, $needle);
+        self::assertTrue($at('First question') < $at('My answer') && $at('My answer') < $at('Second note'), 'oldest first');
+        self::assertCount(1, $cards->filter('form[action$="/reply"]'), 'one reply box, at the end');
+
+        $read = $cards->attr('data-read-url');
+        self::assertNotNull($read);
+        $client->request('POST', $read, ['_token' => (string) $crawler->filter('#qList')->attr('data-read-token')]);
+        self::assertResponseIsSuccessful();
+        self::assertSame(0, static::getContainer()->get(\App\Messaging\MessageService::class)->unreadCount((int) $rider->getId()), 'opening the card reads the whole conversation');
+    }
+
     /**
      * Redirect-after-POST honours the desk row's Referer path for ANY locale
      * prefix (wildcard convention, owner 2026-08-17) — and only for /moderate

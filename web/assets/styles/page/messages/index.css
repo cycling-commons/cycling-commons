@@ -40,3 +40,12 @@
 .msg-readall button{background:none;border:0;padding:.3rem 0;cursor:pointer;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--clay);text-decoration:underline;text-underline-offset:2px}
 .msg-readall button:hover{color:var(--trail)}
 .msg-readall button:focus-visible{outline:2px solid var(--trail);outline-offset:2px}
+
+/* One card per change's conversation: who said it, what, and when, oldest first. */
+.msg-thread{list-style:none;margin:.2rem 0 .4rem;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.msg-thread-row{display:grid;grid-template-columns:7.5rem 1fr auto;gap:.6rem;align-items:baseline;padding:.5rem .7rem;border-left:3px solid rgba(20,22,14,.25);background:rgba(20,22,14,.04);border-radius:0 5px 5px 0}
+.msg-thread-row--you{border-left-color:var(--clay);background:rgba(181,83,46,.06)}
+.msg-thread-who{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#595c4d}
+.msg-thread-row--you .msg-thread-who{color:var(--clay)}
+.msg-thread-photo{display:block;margin:0 0 .3rem;border-radius:4px;object-fit:cover}
+@media (max-width:560px){.msg-thread-row{grid-template-columns:1fr}}

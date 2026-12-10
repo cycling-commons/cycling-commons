@@ -3241,7 +3241,7 @@ moderate:
     kicker: 'Modération · registre'
     heading: 'Contributions déjà traitées'
     thread: '%count% message(s) dans cet échange'
-    said_curator: 'Demandé'
+    said_curator: 'Curateur'
     said_rider: 'Cycliste'
     no_text: '(sans texte)'
     everyone: 'Tout le monde'
@@ -3253,6 +3253,7 @@ moderate:
     rejected: 'Refusé'
     trashed: 'Supprimé'
   answered: 'Répondu'
+  new_reply: "Nouvelle réponse"
   corrected: 'Corrigé'
   diff_more: "Afficher %count% de plus"
   diff_less: "Afficher moins"
@@ -3491,6 +3492,9 @@ messages:
   open: 'Ouvrir le message'
   open_in_form: 'L''ouvrir dans le formulaire de modification'
   kind_you: 'Votre réponse'
+  kind_conversation: "Conversation avec un curateur"
+  thread_curator: "Curateur"
+  thread_you: "Vous"
   you_sent: 'Envoyé par vous'
   kind_submission_approved: 'Contribution approuvée. Merci !'
   view_on_map: 'Voir sur la carte'

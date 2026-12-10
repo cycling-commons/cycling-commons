@@ -1,0 +1,15 @@
+{# SPDX-License-Identifier: AGPL-3.0-only #}
+{# A change's conversation, oldest first: the curators' questions and messages and the rider's answers.
+   Params: `thread` (SubmissionQueue rows), `open` (unfolded), `fresh` (mark the last message as new). #}
+<details class="q-thread"{% if open|default(false) %} open{% endif %}>
+  <summary>{{ 'moderate.history.thread'|trans({'%count%': thread|length}) }}</summary>
+  <ol class="q-msgs">
+    {% for m in thread %}
+      <li class="q-msg q-msg--{{ m.who }}{{ fresh|default(false) and loop.last ? ' q-msg--new' }}">
+        <span class="q-msg-who">{{ ('moderate.history.said_' ~ m.who)|trans }}</span>
+        <span class="q-msg-body">{{ m.body ?: 'moderate.history.no_text'|trans }}</span>
+        <span class="q-msg-when">{% if fresh|default(false) and loop.last %}<span class="q-tag q-tag--reply">{{ 'moderate.new_reply'|trans }}</span> {% endif %}{{ m.when }}</span>
+      </li>
+    {% endfor %}
+  </ol>
+</details>

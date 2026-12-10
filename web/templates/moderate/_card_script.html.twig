@@ -157,6 +157,9 @@ document.addEventListener('click', function (e) {
     host.className = 'q-panels';
     host.hidden = true;   // shown only while a panel is open, so it costs the row nothing
     acts.parentNode.insertBefore(host, acts.nextSibling);
+    // The message form opens under the card's conversation when the card has a place for it.
+    var msgHost = owner ? owner.querySelector('.q-panels--msg') : null;
+    var hosts = msgHost ? [host, msgHost] : [host];
 
     var pairs = [];
     details.forEach(function (d, i) {
@@ -184,9 +187,10 @@ document.addEventListener('click', function (e) {
       btn.setAttribute('aria-controls', id);
 
       panel.hidden = true;
-      host.appendChild(panel);
+      var home = msgHost && d.classList.contains('q-act--message') ? msgHost : host;
+      home.appendChild(panel);
       d.parentNode.replaceChild(btn, d);
-      pairs.push({ btn: btn, panel: panel });
+      pairs.push({ btn: btn, panel: panel, host: home });
     });
 
     pairs.forEach(function (p) {
@@ -197,8 +201,9 @@ document.addEventListener('click', function (e) {
           o.btn.setAttribute('aria-expanded', 'false');
           if (o.btn.dataset.labelOpen) o.btn.textContent = o.btn.dataset.labelClosed;
         });
-        host.hidden = !opening;
+        hosts.forEach(function (h) { h.hidden = true; });
         if (opening) {
+          p.host.hidden = false;
           p.panel.hidden = false;
           p.btn.setAttribute('aria-expanded', 'true');
           if (p.btn.dataset.labelOpen) p.btn.textContent = p.btn.dataset.labelOpen;

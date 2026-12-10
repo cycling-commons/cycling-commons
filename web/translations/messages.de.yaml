@@ -3246,7 +3246,7 @@ moderate:
     kicker: 'Moderation · Register'
     heading: 'Bereits erledigte Einreichungen'
     thread: '%count% Nachricht(en) in diesem Austausch'
-    said_curator: 'Gefragt'
+    said_curator: 'Kurator'
     said_rider: 'Fahrer'
     no_text: '(kein Text)'
     everyone: 'Alle'
@@ -3258,6 +3258,7 @@ moderate:
     rejected: 'Abgelehnt'
     trashed: 'Gelöscht'
   answered: 'Beantwortet'
+  new_reply: "Neue Antwort"
   corrected: 'Korrigiert'
   diff_more: "%count% weitere zeigen"
   diff_less: "Weniger zeigen"
@@ -3496,6 +3497,9 @@ messages:
   open: 'Nachricht öffnen'
   open_in_form: 'Im Bearbeitungsformular öffnen'
   kind_you: 'Deine Antwort'
+  kind_conversation: "Gespräch mit einem Kurator"
+  thread_curator: "Kurator"
+  thread_you: "Du"
   you_sent: 'Von dir gesendet'
   kind_submission_approved: 'Beitrag angenommen. Danke!'
   view_on_map: 'Auf der Karte ansehen'

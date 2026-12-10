@@ -192,18 +192,7 @@
              (§5.4). Shown instead of the single latest reply, which is a
              subset of this. #}
           {% if h.thread is not empty %}
-            <details class="q-thread">
-              <summary>{{ 'moderate.history.thread'|trans({'%count%': h.thread|length}) }}</summary>
-              <ol class="q-msgs">
-                {% for m in h.thread %}
-                  <li class="q-msg q-msg--{{ m.who }}">
-                    <span class="q-msg-who">{{ ('moderate.history.said_' ~ m.who)|trans }}</span>
-                    <span class="q-msg-body">{{ m.body ?: 'moderate.history.no_text'|trans }}</span>
-                    <span class="q-msg-when">{{ m.when }}</span>
-                  </li>
-                {% endfor %}
-              </ol>
-            </details>
+            {% include 'moderate/_thread.html.twig' with {thread: h.thread} only %}
           {% elseif h.riderReply %}
             <p class="q-note q-note--answer"><strong>{{ 'moderate.rider_reply'|trans }}:</strong> {{ h.riderReply }}</p>
           {% endif %}

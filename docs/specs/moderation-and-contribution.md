@@ -2640,6 +2640,30 @@ only the Referer's *path*, and only when it points into `/moderate` (open
 redirect guard). Imported routes (no proposer) and dangling author ids resolve
 to "no recipient".
 
+**A message on a change runs both ways.** While the submission is `pending` or
+`needs_info`, the Messages page shows a reply form on a curator's message about
+it. `POST /account/messages/{id}/reply` writes a `rider_reply` to the curator
+who sent the message and moves no status; only the answer to a needs-info
+question returns the change to `pending` (§7.3).
+
+**The desk shows the conversation.** The open queue card and the History card
+show every curator question, curator message and rider answer on the
+submission, oldest first (`SubmissionQueue::threadsFor()`,
+`moderate/_thread.html.twig`). While the rider spoke last, the open queue card
+shows a blue "New reply" tag in its head and on that answer, a dot on its ✉
+button, and the conversation unfolded. A curator's next message there clears
+it.
+With the card script, the ✉ form opens under the last message of the
+conversation (`.q-panels--msg`), so a reply follows what it answers.
+
+**The rider sees one card per conversation.** On the Messages page, the
+curator questions and curator messages on one submission show as one card,
+headed with the submission's title. Its messages run oldest first, marked
+"Curator" or "You", with one reply form at the bottom
+(`MessageService::conversationsFor()`). Only the newest message of the
+conversation counts in the list, the filter counts and the unread bulb; opening
+the card marks the older ones read too.
+
 ### 7.5 Unread bulb — M4/M5
 
 Server-rendered per page load by a Twig extension (one COUNT query) inside the

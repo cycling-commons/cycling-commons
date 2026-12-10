@@ -92,6 +92,35 @@ final class MessagesController extends AbstractController
             ))
             : [];
 
+        // One card per change's conversation: every message on it, oldest first, and the change's title.
+        $talkRefIds = array_values(array_unique(array_map(
+            static fn (UserMessage $m): int => $m->getRefId(),
+            array_filter($list, static fn (UserMessage $m): bool => 'submission' === $m->getChannel()
+                && \in_array($m->getKind(), MessageService::TALK, true)),
+        )));
+        $conversations = $messages->conversationsFor($userId, $talkRefIds);
+        $submissionTitles = [] !== $talkRefIds
+            ? array_map(strval(...), $db->fetchAllKeyValue(
+                'SELECT id, title FROM submission WHERE id IN (:ids) AND user_id = :u',
+                ['ids' => $talkRefIds, 'u' => $userId],
+                ['ids' => ArrayParameterType::INTEGER],
+            ))
+            : [];
+
+        // A curator's own message on a change runs both ways too, while the change is open.
+        $curatorNoteRefIds = array_values(array_unique(array_map(
+            static fn (UserMessage $m): int => $m->getRefId(),
+            array_filter($list, static fn (UserMessage $m): bool => 'submission' === $m->getChannel()
+                && UserMessageKind::CuratorMessage === $m->getKind()),
+        )));
+        $replyableNoteIds = [] !== $curatorNoteRefIds
+            ? array_map(intval(...), $db->fetchFirstColumn(
+                "SELECT id FROM submission WHERE id IN (:ids) AND status IN ('pending', 'needs_info')",
+                ['ids' => $curatorNoteRefIds],
+                ['ids' => ArrayParameterType::INTEGER],
+            ))
+            : [];
+
         // docs/specs/route-domain.md §7.1: a correction's thread runs both ways,
         // the rider answers the curator who wrote to them, while it is pending.
         $correctionRefIds = array_values(array_unique(array_map(
@@ -124,14 +153,19 @@ final class MessagesController extends AbstractController
             'cc_user' => $user,
             'messages' => array_values(array_filter(
                 $list,
-                static fn (UserMessage $m): bool => !isset($answers['attached'][(int) $m->getId()]),
+                // A reply inside a change's conversation shows in that conversation's card, not as a card of its own.
+                static fn (UserMessage $m): bool => !isset($answers['attached'][(int) $m->getId()])
+                    && !(UserMessageKind::RiderReply === $m->getKind() && 'submission' === $m->getChannel() && isset($conversations[$m->getRefId()])),
             )),
             'answers' => $answers['byQuestion'],
             'replyable_submission_ids' => $replyableSubmissionIds,
+            'replyable_note_ids' => $replyableNoteIds,
+            'conversations' => $conversations,
+            'submission_titles' => $submissionTitles,
             'edit_targets' => $this->editTargets($db, $needsInfoRefIds, $userId),
             'approved_targets' => $approvedLinks->for($approvedRefIds, $userId),
             'replyable_correction_ids' => $replyableCorrectionIds,
-            'message_photos' => $this->messagePhotos($list),
+            'message_photos' => $this->messagePhotos(array_merge($list, ...array_values($conversations))),
             'submission_changes' => $this->submissionChanges($list, $userId, $changes),
             'pager' => $pager,
             'pager_params' => array_filter([
@@ -285,11 +319,10 @@ final class MessagesController extends AbstractController
                 continue;
             }
             $thread = $channel.':'.$m->getRefId();
-            // What the rider answers: a needs-info question on a submission, a
-            // curator's message on a correction (docs/specs/route-domain.md §7.1).
-            $isQuestion = 'submission' === $channel
-                ? UserMessageKind::SubmissionNeedsInfo === $m->getKind()
-                : UserMessageKind::CuratorMessage === $m->getKind();
+            // What the rider answers: a needs-info question or a curator's message
+            // on a submission, a curator's message on a correction (docs/specs/route-domain.md §7.1).
+            $isQuestion = UserMessageKind::CuratorMessage === $m->getKind()
+                || ('submission' === $channel && UserMessageKind::SubmissionNeedsInfo === $m->getKind());
             if ($isQuestion) {
                 $openQuestion[$thread] = (int) $m->getId();
                 continue;
@@ -346,6 +379,29 @@ final class MessagesController extends AbstractController
             }
             try {
                 $messages->sendRiderReply($curatorId, $userId, 'correction', $suggestionId, $message->getRefLabel(), (string) $request->request->get('body', ''));
+            } catch (\InvalidArgumentException $e) {
+                $this->addFlash('danger', $e->getMessage());
+
+                return $this->redirectToRoute('messages');
+            }
+            $this->addFlash('success', 'messages.reply_sent');
+
+            return $this->redirectToRoute('messages');
+        }
+
+        // A curator's message on a change: the answer goes to that curator, the change stays where it is.
+        if ('submission' === $message->getChannel() && UserMessageKind::CuratorMessage === $message->getKind()) {
+            $submission = $em->find(Submission::class, $message->getRefId());
+            $curatorId = $message->getSenderId();
+            if (null === $submission || null === $curatorId
+                || !\in_array($submission->getStatus(), [SubmissionStatus::Pending, SubmissionStatus::NeedsInfo], true)
+                || false === $db->fetchOne('SELECT 1 FROM users WHERE id = :id', ['id' => $curatorId])) {
+                $this->addFlash('danger', 'messages.reply_too_late');
+
+                return $this->redirectToRoute('messages');
+            }
+            try {
+                $messages->sendRiderReply($curatorId, $userId, 'submission', (int) $submission->getId(), SubmissionRef::of($submission), (string) $request->request->get('body', ''));
             } catch (\InvalidArgumentException $e) {
                 $this->addFlash('danger', $e->getMessage());
 

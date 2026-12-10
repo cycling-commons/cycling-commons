@@ -63,7 +63,10 @@
            message in the curator's PERSONAL inbox; moderation work belongs on
            the desk, so the signal has to be here where it can be scanned
            (owner, 2026-08-03). The answer itself is further down the card. #}
-        {% if item.riderReply %}<span class="q-tag q-tag--answered">{{ 'moderate.answered'|trans }}</span>{% endif %}
+        {# The rider spoke last: an answer nobody on the desk has reacted to yet. #}
+        {% set new_reply = item.thread|default([]) is not empty and (item.thread|last).who == 'rider' %}
+        {% if new_reply %}<span class="q-tag q-tag--reply">{{ 'moderate.new_reply'|trans }}</span>
+        {% elseif item.riderReply %}<span class="q-tag q-tag--answered">{{ 'moderate.answered'|trans }}</span>{% endif %}
         {# A text a curator already corrected: the words on the card are no
            longer exactly the rider's (the submission keeps what they sent). #}
         {% if item.corrected|default(false) %}<span class="q-tag q-tag--quiet q-tag--corrected">{{ 'moderate.corrected'|trans }}</span>{% endif %}
@@ -200,8 +203,8 @@
       {% endif %}
 
       <details class="q-act q-act--message">
-        <summary class="btn-act btn-secondary btn-icon" title="{{ 'moderate.msg.summary'|trans }}"
-                 aria-label="{{ 'moderate.msg.summary'|trans }}">✉</summary>
+        <summary class="btn-act btn-secondary btn-icon{{ new_reply|default(false) ? ' has-reply' }}" title="{{ 'moderate.msg.summary'|trans }}{{ new_reply|default(false) ? ' · ' ~ 'moderate.new_reply'|trans }}"
+                 aria-label="{{ 'moderate.msg.summary'|trans }}{{ new_reply|default(false) ? ' · ' ~ 'moderate.new_reply'|trans }}">✉</summary>
         <div class="q-act-panel">
           <form method="post" action="{{ path('moderate_message') }}">
             <input type="hidden" name="_token" value="{{ csrf_token('moderate-message') }}">
@@ -360,7 +363,12 @@
       {% endfor %}
     </div>
   {% endif %}
-  {% if item.riderReply %}
+  {% if item.thread|default([]) is not empty %}
+    {# Unfolded while the rider spoke last: that answer is what the curator comes back for. #}
+    {% include 'moderate/_thread.html.twig' with {thread: item.thread, open: new_reply, fresh: new_reply} only %}
+  {% elseif item.riderReply %}
     <p class="q-rider-reply"><strong>{{ 'moderate.rider_reply'|trans }}:</strong> {{ item.riderReply }}</p>
   {% endif %}
+  {# Where the card script puts the message form: under the last message, so a reply follows the conversation. #}
+  <div class="q-panels q-panels--msg" hidden></div>
 </div>

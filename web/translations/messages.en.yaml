@@ -3260,7 +3260,7 @@ moderate:
     kicker: 'Moderation · record'
     heading: 'Already settled submissions'
     thread: '%count% message(s) in this exchange'
-    said_curator: 'Asked'
+    said_curator: 'Curator'
     said_rider: 'Rider'
     no_text: '(no text)'
     everyone: 'Everyone'
@@ -3272,6 +3272,7 @@ moderate:
     rejected: 'Rejected'
     trashed: 'Trashed'
   answered: 'Answered'
+  new_reply: "New reply"
   corrected: 'Corrected'
   diff_more: "Show %count% more"
   diff_less: "Show less"
@@ -3510,6 +3511,9 @@ messages:
   open: 'Open message'
   open_in_form: 'Open it in the edit form'
   kind_you: 'Your reply'
+  kind_conversation: "Conversation with a curator"
+  thread_curator: "Curator"
+  thread_you: "You"
   you_sent: 'Sent by you'
   kind_submission_approved: 'Contribution approved. Thank you!'
   view_on_map: 'View it on the map'

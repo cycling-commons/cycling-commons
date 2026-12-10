@@ -27,6 +27,10 @@
   .q-tag--new{background:#FF5A1F}.q-tag--edit{background:#8FB6A8}.q-tag--hazard{background:#C8923A}.q-tag--photo{background:#B5532E;color:var(--paper)}
   /* Answered: the rider came back and this card is waiting on the curator. */
   .q-tag--answered{background:var(--spruce-lift);color:var(--paper)}
+  .q-tag--reply{background:#1D4ED8;color:#fff}
+  .btn-act.has-reply{position:relative}
+  .btn-act.has-reply::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#1D4ED8;border:2px solid var(--paper)}
+  .q-msg--new{background:rgba(29,78,216,.08);border-radius:4px}
   /* Rider-side kinds, same chip: a route proposal, a catalog category, a country. */
   .q-tag--route{background:var(--trail)}
   .q-tag--kind{background:var(--spruce);color:var(--paper)}
