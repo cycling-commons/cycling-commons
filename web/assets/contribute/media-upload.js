@@ -589,6 +589,30 @@
       });
     });
 
+    /* A refused submit renders the form again with the photo ids still in the
+       hidden field: show those photos again rather than drop them on the next change. */
+    (function restore() {
+      var ids = [];
+      var alts = {};
+      try { ids = JSON.parse(hidden.value || '[]'); } catch (e) { ids = []; }
+      try { alts = JSON.parse((hiddenAlts && hiddenAlts.value) || '{}') || {}; } catch (e) { alts = {}; }
+      if (!Array.isArray(ids)) return;
+      ids.forEach(function (id) {
+        if (typeof id !== 'string' || !id || items.some(function (i) { return i.id === id; })) return;
+        var item = addRow('');
+        item.id = id;
+        item.alt = typeof alts[id] === 'string' ? alts[id] : '';
+        var altWrap = item.row.querySelector('.uq-alt');
+        if (altWrap) { altWrap.hidden = false; altWrap.querySelector('input').value = item.alt; }
+        item.state = 'checking';
+        item.row.classList.add('checking');
+        var bar = item.row.querySelector('.uq-bar');
+        if (bar) bar.outerHTML = '<span class="uq-note">' + esc(t('checking', 'Checking…')) + '</span>';
+        pollState(item, Date.now());
+      });
+      if (items.length) syncHidden();
+    })();
+
     /* `accept` lets a page hand over files it already holds (a Scout bundle's
        photos); they take the same consent gate as a picked file. */
     return { count: function () { return items.length; }, accept: accept, askConsent: askConsent };

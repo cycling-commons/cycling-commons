@@ -392,6 +392,10 @@ the same contract wording and asserts the version its user ticked in-app.
   in the submission payload as `mediaIds`; intake validates each id exists,
   is `pending`, and **belongs to the submitting user**, then stamps
   `submission_id` on the rows.
+- A refused submit renders the form again with the ids and descriptions still
+  in their hidden fields. `media-upload.js` shows each of those photos again
+  on the photos step and fetches its thumbnail, so the rider does not upload
+  it twice.
 - The wizard carries no video drop zone, no `videoUrl` field and no video
   copy; step-3 copy is photos-only in every locale.
 

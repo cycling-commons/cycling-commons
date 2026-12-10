@@ -105,6 +105,28 @@ final class AddPlaceFlowTest extends WebTestCase
         self::assertSelectorExists('input#file-photo[type="file"][multiple]');
     }
 
+    public function testARefusedSubmitKeepsThePhotosInTheForm(): void
+    {
+        $client = static::createClient();
+        $this->loginFreshUser($client, 'keepphoto');
+
+        $crawler = $client->request('GET', '/improve?type=water-food&mode=add');
+        $id = '0193f1a2-7c4e-7b8a-9d10-1234567890ab';
+        $form = $crawler->selectButton('Next →')->form([
+            'improve[details][type]' => 'Public fountain',
+            'improve[lat]' => '50.426',
+            'improve[lng]' => '6.027',
+        ]);
+        $form['improve[mediaIds]']->setValue('["'.$id.'"]');
+        $form['improve[mediaAlts]']->setValue('{"'.$id.'":"Fountain by the church"}');
+        $client->submit($form);
+
+        self::assertResponseStatusCodeSame(422);
+        $page = $client->getCrawler();
+        self::assertSame('["'.$id.'"]', $page->filter('input[name="improve[mediaIds]"]')->attr('value'), 'the photo stays with the form');
+        self::assertStringContainsString('Fountain by the church', (string) $page->filter('input[name="improve[mediaAlts]"]')->attr('value'));
+    }
+
     public function testValidPostPersistsNewItemSubmission(): void
     {
         $client = static::createClient();

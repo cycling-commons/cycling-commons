@@ -130,3 +130,12 @@ test('a description edit sends the token the upload fetched', () => {
   const outside = code.replace(/ensureToken\(\)\.then\(function \(token\) \{[\s\S]*?\n        \}\)/, '');
   assert.doesNotMatch(outside, /\btoken\b/, 'no bare `token` outside the callback that receives it');
 });
+
+test('a refused submit shows the photos it still carries again', () => {
+  const restore = js.match(/\(function restore\(\) \{([\s\S]*?)\n    \}\)\(\);/);
+  assert.ok(restore, 'restore() not found: a form rendered again after an error would show no photos');
+  assert.match(restore[1], /JSON\.parse\(hidden\.value/, 'it reads the ids the server rendered back');
+  assert.match(restore[1], /item\.id = id;/, 'each id becomes a row that keeps it');
+  assert.match(restore[1], /pollState\(item, Date\.now\(\)\)/, 'and asks the server for its thumbnail');
+  assert.ok(js.indexOf('(function restore()') > js.indexOf('function pollState('), 'after the helpers it calls');
+});
