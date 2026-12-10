@@ -1,0 +1,96 @@
+web/templates/moderate/_thread.html.twig
+  s_ea5494125b2e55::t_4a7255f2fa5c73 3,8,11
+  s_ea5494125b2e55::t_5403de29d7c97f 1-2,4-7,9-10,12-15
+web/translations/messages.fr.yaml
+  s_ea5494125b2e55::t_4a7255f2fa5c73 3244,3256
+  s_ea5494125b2e55::t_ea9d6eff539c67 3495-3497
+web/templates/moderate/_card_script.html.twig
+  s_ea5494125b2e55::t_872c226470674a 160-162,190-191,193,204,206
+web/src/Moderation/SubmissionQueue.php
+  s_ea5494125b2e55::t_5403de29d7c97f 59,239,454,472,586,640-642,675
+web/templates/moderate/history.html.twig
+  s_ea5494125b2e55::t_5403de29d7c97f 195
+web/templates/messages/index.html.twig
+  s_ea5494125b2e55::t_3efb37a51882c9 100-102
+  s_ea5494125b2e55::t_5403de29d7c97f 135,201,262
+  s_ea5494125b2e55::t_d725e6b9a8889e 103-104,127,169,184,220
+  s_ea5494125b2e55::t_0b564594859639 144-145,170-183,193,263
+web/src/Support/SentryNoise.php
+  s_ceb2656e9b9c7f::t_666f3eccd80261 31-33,91-101,103
+web/translations/messages.nl.yaml
+  s_ea5494125b2e55::t_4a7255f2fa5c73 3248,3260
+  s_ea5494125b2e55::t_ea9d6eff539c67 3499-3501
+docs/specs/moderation-and-contribution.md
+  s_ea5494125b2e55::t_1061cd76d3daa3 2652-2655
+  s_ea5494125b2e55::t_cc64f1c5cf6f5f 2643-2651,2658
+  s_ea5494125b2e55::t_a822730065d981 2656-2657
+  s_ea5494125b2e55::t_086280e3f5c677 2659-2666
+web/tests/Support/SentryNoiseTest.php
+  s_ceb2656e9b9c7f::t_fab1f51de63982 119-137
+web/src/Messaging/MessageService.php
+  s_ea5494125b2e55::t_0b564594859639 27-29,197-203,220,222-223,226,231,287-322,413,417-428
+  s_ea5494125b2e55::t_d725e6b9a8889e 281-286,323
+  s_ea5494125b2e55::t_d43e3a0b0bd736 30-35,219,221,246,248-254,362-366
+  s_ea5494125b2e55::t_b83413daf78db7 324
+web/templates/moderate/_queue_item.html.twig
+  s_ea5494125b2e55::t_872c226470674a 372-373
+  s_ea5494125b2e55::t_4a7255f2fa5c73 66-69,206-207,368
+  s_ea5494125b2e55::t_5403de29d7c97f 366-367,369
+web/tests/Messaging/CuratorMessageTest.php
+  s_ea5494125b2e55::t_984ca094986726 201
+  s_ea5494125b2e55::t_4c7f67baa9563f 206-207
+  s_ea5494125b2e55::t_ec4dda2213fda0 234
+  s_ea5494125b2e55::t_54c12972abacc1 164-200,203-205,209-210
+  s_ea5494125b2e55::t_0fec5e4e73e110 208
+  s_ea5494125b2e55::t_47a416454b177f 211-233,235-252
+  s_ea5494125b2e55::t_5403de29d7c97f 202
+web/translations/messages.es.yaml
+  s_ea5494125b2e55::t_ea9d6eff539c67 3522-3524
+  s_ea5494125b2e55::t_4a7255f2fa5c73 3270,3282
+web/translations/messages.en.yaml
+  s_ea5494125b2e55::t_ea9d6eff539c67 3514-3516
+  s_ea5494125b2e55::t_4a7255f2fa5c73 3263,3275
+web/translations/messages.de.yaml
+  s_ea5494125b2e55::t_4a7255f2fa5c73 3249,3261
+  s_ea5494125b2e55::t_ea9d6eff539c67 3500-3502
+web/src/Controller/MessagesController.php
+  s_ea5494125b2e55::t_b901bd79ce1717 156-158
+  s_ea5494125b2e55::t_1a741061fdfd1e 168
+  s_ea5494125b2e55::t_0b564594859639 95-109,163-164
+  s_ea5494125b2e55::t_5403de29d7c97f 110-123,162,322-325,392-404,408-409
+  s_ea5494125b2e55::t_7df0ca40fdb2ce 405-407,410-414
+web/assets/styles/page/moderate/_card_styles.css
+  s_ea5494125b2e55::t_872c226470674a 31-32
+  s_ea5494125b2e55::t_0fec5e4e73e110 30,33
+web/assets/styles/page/messages/index.css
+  s_ea5494125b2e55::t_8cc33f98a40544 43-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5b38aecd84f5d65d7b94ddcb984bafd0681d732f",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ceb2656e9b9c7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "27d385e5-4874-4fc9-9a01-e57553bdb5e4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    },
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
