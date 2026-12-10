@@ -51,9 +51,9 @@ final class ScoutReviewPageTest extends WebTestCase
         $html = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('window.CC_SCOUT_ANSWERS', $html);
         self::assertStringContainsString('"notice":{"1":"Potholes"', $html);
-        self::assertStringContainsString('"scenery":{"4":"Viewpoint"}', $html);
+        self::assertStringContainsString('"scenery":{"4":"Viewpoint","7":"Scenic road"}', $html);
         self::assertStringContainsString('window.CC_SCOUT_KINDS', $html);
-        self::assertStringContainsString('"filled":{"scenery":{"4":"viewpoint"}}', $html);
+        self::assertStringContainsString('"filled":{"scenery":{"4":"viewpoint","7":"road"}}', $html);
     }
 
     /** The plain map lists the road pieces for the Road safety overlay (traffic-measurements.md §10), never the review's token. */
