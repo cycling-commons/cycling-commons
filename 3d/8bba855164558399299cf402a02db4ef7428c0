@@ -1,0 +1,28 @@
+web/assets/map/scout-review.js
+  s_ea5494125b2e55::t_77e3c3071ba136 1274-1275,1278
+web/assets/styles/map.css
+  s_ea5494125b2e55::t_77e3c3071ba136 1088-1090
+docs/specs/scout-app-link.md
+  s_ea5494125b2e55::t_42543c20ac2cc8 305-306
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3d8bba855164558399299cf402a02db4ef7428c0",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
