@@ -1020,6 +1020,7 @@ scout:
   inbox_title: "Boîte Scout"
   inbox_hint: "Repères et photos venus de l'application Scout. Complétez-les et envoyez-les. Un brouillon est supprimé après 14 jours."
   inbox_empty: "Votre boîte Scout est vide. Les repères et photos que vous envoyez depuis l'application Scout arrivent ici."
+  inbox_consent: "Acceptez la licence des photos, pour que l'application Scout puisse envoyer vos photos"
   inbox_open_ride: "Ouvrir plutôt un fichier de sortie"
   inbox_link: "Boîte Scout (%count%)"
   kicker: 'Scout · le CC Tagger'

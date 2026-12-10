@@ -1186,6 +1186,23 @@
   .scout-media .consent-gate{font-size:.68rem;line-height:1.4;color:rgb(var(--chrome-fg) / .72)}
   .scout-media .consent-gate a,.scout-media .consent-gate summary{color:rgb(var(--chrome-fg) / .8);font-size:.68rem}
   .scout-media .consent-gate p{margin:.2rem 0}
+  /* The photo licence question (media-upload.js), in the wizard's paper look, above the map chrome. */
+  .modal{position:fixed;inset:0;background:rgba(16,30,22,.55);z-index:4000;display:none;align-items:center;justify-content:center;padding:1.2rem}
+  .modal.open{display:flex}
+  .modal .box{background:var(--paper);color:var(--ink);border-radius:12px;max-width:460px;max-height:calc(100svh - 2.4rem);overflow:auto;padding:1.6rem 1.7rem;box-shadow:0 24px 60px -18px rgba(0,0,0,.5)}
+  .modal h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:0 0 .6rem}
+  .modal p{font-size:.9rem;color:#4a4d40;line-height:1.55;margin:0 0 .8rem}
+  .modal .rules{background:var(--paper-deep);border-radius:8px;padding:.8rem 1rem;font-size:.84rem;line-height:1.55;margin-bottom:1rem}
+  .modal label.ok-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;cursor:pointer;margin-bottom:.5rem}
+  .modal .consent-licence{margin:0 0 1.1rem;padding-left:1.55rem;font-size:.84rem}
+  .modal .consent-licence a{color:#964526;text-decoration:underline}
+  .modal .consent-err{color:#964526;font-size:.84rem;margin:0 0 .8rem}
+  .modal .mrow{display:flex;gap:.7rem;justify-content:flex-end}
+  .modal .mrow button{font-family:var(--sans);font-weight:700;font-size:.92rem;padding:.6rem 1.2rem;border-radius:4px;cursor:pointer;border:1.5px solid transparent}
+  .modal .b-ok{background:var(--trail);color:var(--ink)}
+  .modal .b-ok[disabled]{opacity:.45;cursor:not-allowed}
+  .modal .b-cancel{background:none;border-color:rgba(20,22,14,.25);color:var(--ink)}
+  @media (max-width:420px){.modal{padding:.75rem}.modal .box{padding:1.2rem 1.1rem;max-height:calc(100svh - 1.5rem)}.modal h3{font-size:1.15rem}}
   /* Red because it is UNRESOLVED, not because it is wrong: red is the one
      colour the map does not use for a place, so a rider can find what still
      needs them at a glance. Green once it has gone in. Scout markers sit above

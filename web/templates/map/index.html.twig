@@ -1388,6 +1388,8 @@ window.CC_VENDOR = {{ {
    max: 30. Each tag still lands as its own submission under
    MediaClaimService's own per-submission cap; the wizard's 6 is untouched. #}
 {% if scout_review|default(false) %}
+  {# The photo licence question opens here (media-upload.js openConsentModal). #}
+  <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modal-box"></div></div>
   {# Photo intake config, only on the review screen: /map itself uploads
      nothing, and shipping the consent bag to every map load would be weight
      for nobody. Same shape the improve wizard emits — one contract. #}

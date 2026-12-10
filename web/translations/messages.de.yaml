@@ -1025,6 +1025,7 @@ scout:
   inbox_title: "Scout-Eingang"
   inbox_hint: "Markierungen und Fotos aus der Scout-App. Vervollständige sie und sende sie. Ein Entwurf wird nach 14 Tagen gelöscht."
   inbox_empty: "Dein Scout-Eingang ist leer. Markierungen und Fotos, die du aus der Scout-App sendest, landen hier."
+  inbox_consent: "Stimme der Fotolizenz zu, damit die Scout-App deine Fotos senden kann"
   inbox_open_ride: "Lieber eine Fahrtdatei öffnen"
   inbox_link: "Scout-Eingang (%count%)"
   kicker: 'Scout · der CC Tagger'

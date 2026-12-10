@@ -1025,6 +1025,7 @@ scout:
   inbox_title: "Bandeja de Scout"
   inbox_hint: "Marcas y fotos de la aplicación Scout. Complétalas y envíalas. Un borrador se borra a los 14 días."
   inbox_empty: "Tu bandeja de Scout está vacía. Las marcas y fotos que envíes desde la aplicación Scout llegan aquí."
+  inbox_consent: "Acepta la licencia de las fotos para que la aplicación Scout pueda enviar tus fotos"
   inbox_open_ride: "Abrir mejor un archivo de salida"
   inbox_link: "Bandeja de Scout (%count%)"
   kicker: 'Scout · el CC Tagger'

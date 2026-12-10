@@ -1022,6 +1022,7 @@ scout:
   inbox_title: "Scout-inbox"
   inbox_hint: "Markeringen en foto's uit de Scout-app. Maak ze af en verstuur ze. Een concept wordt na 14 dagen verwijderd."
   inbox_empty: "Je Scout-inbox is leeg. Markeringen en foto's die je vanuit de Scout-app verstuurt, komen hier."
+  inbox_consent: "Ga akkoord met de fotolicentie, zodat de Scout-app je foto's kan sturen"
   inbox_open_ride: "Open liever een ritbestand"
   inbox_link: "Scout-inbox (%count%)"
   kicker: 'Scout · de CC Tagger'

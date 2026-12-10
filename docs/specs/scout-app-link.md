@@ -25,7 +25,7 @@ holds for the app as well.
 | Thin a stretch line to at most 3000 points | Scout app |
 | Send tags and photos to the inbox | Scout app |
 | Pick the category, name, kind, surface | Website, `/scout/inbox` |
-| Agree the photo licence | Website, once per account |
+| Agree the photo licence | Website, once per account: on the app sign-in page, or in the Scout inbox |
 | Send to the curators | Website |
 | Curate | `/moderate`, unchanged |
 
@@ -230,7 +230,7 @@ account's language.
 | 400 | `bad_request`, `bad_tag` | No retry. |
 | 401 | `invalid_token`, also in `WWW-Authenticate: Bearer error="invalid_token"` | Refresh once, then sign in again. |
 | 403 | `insufficient_scope` | No retry. |
-| 403 | `photo_consent_required` | Open `url` from the body: the rider agrees the photo licence once on the website. |
+| 403 | `photo_consent_required` | Open `url` (`/scout/inbox?consent=1`): it opens the photo licence question at once, and the inbox also shows a link to it while the rider has not agreed. Then send the same photo again with the same `Idempotency-Key`. |
 | 409 | `duplicate` | Success: the body carries the first answer's fields. |
 | 413 | `payload_too_large` | No retry. |
 | 415 | `unsupported_media_type` | No retry. |

@@ -162,6 +162,7 @@
           consentId = data.consentId;
           renderConsent(data.consentedAt);
           closeModal();
+          announceConsent();
           var held = awaitingConsent;
           awaitingConsent = [];
           if (held.length) accept(held);
@@ -171,6 +172,11 @@
           button.classList.remove('pending');
           consentError(t('consentError', 'Could not record your consent.'));
         });
+    }
+
+    /* Lets a page show or hide its own licence link (scout-app-link.md section 6). */
+    function announceConsent() {
+      document.dispatchEvent(new CustomEvent('cc:media-consent', { detail: { ok: !!consentId } }));
     }
 
     function bootstrapConsent() {
@@ -188,6 +194,7 @@
             renderConsentPrompt();
             if (askAfterBoot) openConsentModal();
           }
+          announceConsent();
         })
         .catch(function () { booted = true; renderConsentPrompt(); });
     }

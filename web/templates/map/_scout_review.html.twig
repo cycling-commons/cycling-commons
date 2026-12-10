@@ -29,6 +29,7 @@
   {% if scout_inbox is not null %}
   <div class="scout-inbox" id="scoutInbox">
     <p class="scout-hint">{{ (scout_inbox is empty ? 'scout.inbox_empty' : 'scout.inbox_hint')|trans }}</p>
+    <a class="scout-inbox-link" id="scoutInboxConsent" href="{{ path('scout_inbox', {consent: 1}) }}" hidden>{{ 'scout.inbox_consent'|trans }}</a>
     <a class="scout-inbox-link" href="{{ path('scout_review') }}">{{ 'scout.inbox_open_ride'|trans }}</a>
   </div>
   {% else %}

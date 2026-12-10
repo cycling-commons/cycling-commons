@@ -1016,6 +1016,7 @@ scout:
   inbox_title: "Scout inbox"
   inbox_hint: "Tags and photos from the Scout app. Finish each one and send it. A draft is deleted after 14 days."
   inbox_empty: "Your Scout inbox is empty. Tags and photos you send from the Scout app come here."
+  inbox_consent: "Agree to the photo licence, so the Scout app can send your photos"
   inbox_open_ride: "Open a ride file instead"
   inbox_link: "Scout inbox (%count%)"
   kicker: 'Scout · the CC Tagger'

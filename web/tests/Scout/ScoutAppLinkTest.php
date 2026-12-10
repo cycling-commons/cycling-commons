@@ -400,4 +400,15 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertStringContainsString('Bridge out', (string) $this->client->getResponse()->getContent());
         self::assertStringContainsString('window.CC_SCOUT_INBOX', (string) $this->client->getResponse()->getContent());
     }
+
+    public function testTheInboxCanAskForThePhotoLicence(): void
+    {
+        // photo_consent_required sends the rider to /scout/inbox?consent=1: the question needs its box on the page.
+        $this->client->loginUser($this->rider('licence'));
+        $crawler = $this->client->request('GET', '/scout/inbox', ['consent' => 1]);
+
+        self::assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter('#modal.modal #modal-box'));
+        self::assertCount(1, $crawler->filter('#scoutInboxConsent[hidden]'));
+    }
 }

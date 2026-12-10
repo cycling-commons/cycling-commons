@@ -1588,6 +1588,11 @@ export function initScoutReview() {
     inboxMode = true;
     const start = () => showInbox(window.CC_SCOUT_INBOX);
     if (map.isStyleLoaded()) start(); else map.once('load', start);
+    const consentLink = el('scoutInboxConsent');
+    if (consentLink && uploader && uploader.askConsent) {
+      document.addEventListener('cc:media-consent', e => { consentLink.hidden = !!(e.detail && e.detail.ok); });
+      consentLink.addEventListener('click', ev => { ev.preventDefault(); uploader.askConsent(); });
+    }
     if (/[?&]consent=1(&|$)/.test(window.location.search) && uploader && uploader.askConsent) uploader.askConsent();
   }
   initScoutBulk({ onStart: () => { clearRide(); msg(''); } });
