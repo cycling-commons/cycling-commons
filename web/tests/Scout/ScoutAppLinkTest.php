@@ -149,6 +149,18 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertFalse($this->client->getResponse()->headers->has('Location'));
     }
 
+    public function testTheIPhoneAppIsKnownWithItsOwnName(): void
+    {
+        $this->client->loginUser($this->rider('ios'));
+        $this->client->request('GET', '/oauth/authorize', [
+            'response_type' => 'code', 'client_id' => 'scout-ios-staging', 'redirect_uri' => self::REDIRECT, 'state' => 's',
+            'code_challenge' => OAuthServer::challengeOf(self::VERIFIER), 'code_challenge_method' => 'S256',
+        ]);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Scout for iPhone (staging)');
+    }
+
     public function testTheRiderAllowsTheAppAndItSignsIn(): void
     {
         $user = $this->rider('flow');

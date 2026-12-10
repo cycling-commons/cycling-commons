@@ -99,9 +99,11 @@ matched exactly.
 |---|---|---|
 | `scout-android` | prod | `org.cyclingcommons.scout://oauth/callback` |
 | `scout-android-staging` | staging | `org.cyclingcommons.scout.staging://oauth/callback` |
+| `scout-ios` | prod | `org.cyclingcommons.scout://oauth/callback` |
+| `scout-ios-staging` | staging | `org.cyclingcommons.scout.staging://oauth/callback` |
 
-An iPhone client is added the same way when that app exists. A fork of the app
-gets its own `client_id`, never these.
+The iPhone app shares the Android app's redirect scheme, so one phone never holds
+both. A fork of the app gets its own `client_id`, never these.
 
 ### 3.3 Scopes and tokens
 

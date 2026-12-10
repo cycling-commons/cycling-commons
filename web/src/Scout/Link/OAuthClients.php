@@ -36,6 +36,14 @@ final readonly class OAuthClients
             'name' => 'Scout for Android (staging)',
             'redirect_uris' => ['org.cyclingcommons.scout.staging://oauth/callback'],
         ],
+        'scout-ios' => [
+            'name' => 'Scout for iPhone',
+            'redirect_uris' => ['org.cyclingcommons.scout://oauth/callback'],
+        ],
+        'scout-ios-staging' => [
+            'name' => 'Scout for iPhone (staging)',
+            'redirect_uris' => ['org.cyclingcommons.scout.staging://oauth/callback'],
+        ],
     ];
 
     /** @var list<string> */
