@@ -116,6 +116,25 @@ final class SentryNoiseTest extends KernelTestCase
         self::assertFalse($noise->isNoise(new NotFoundHttpException()));
     }
 
+    /** @return iterable<string, array{string, string}> */
+    public static function refererIsTheMissingPage(): iterable
+    {
+        yield 'http, as scanners send it' => ['/actuator/heapdump', 'http://cyclingcommons.org/actuator/heapdump'];
+        yield 'https' => ['/llms.txt', 'https://cyclingcommons.org/llms.txt'];
+        yield 'with a query' => ['/x96a8ceb388c6dce7?a=1', 'http://cyclingcommons.org/x96a8ceb388c6dce7?a=1'];
+    }
+
+    /** No page links to itself: scanners write the URL they ask for as the Referer. */
+    #[DataProvider('refererIsTheMissingPage')]
+    public function testANotFoundNamingItselfAsReferrerIsNoise(string $uri, string $referer): void
+    {
+        $request = Request::create($uri);
+        $request->headers->set('host', 'cyclingcommons.org');
+        $request->headers->set('referer', $referer);
+
+        self::assertTrue($this->noise($request)->isNoise(new NotFoundHttpException()));
+    }
+
     public function testAVisitorNotSignedInIsNoise(): void
     {
         self::assertTrue($this->noise(self::request('cyclingcommons.org'))->isNoise(new AccessDeniedException()));

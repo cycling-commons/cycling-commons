@@ -28,7 +28,9 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
  *    TRUSTED_HOSTS does not list, as `api.cyclingcommons.org` did, or a
  *    TRUSTED_HOSTS edit that locks real visitors out.
  *  - A 404. Dropped unless the Referer is a page on the same host: then one
- *    of our own pages links to something that is not there.
+ *    of our own pages links to something that is not there. A Referer that
+ *    is the missing URL itself (http or https) is dropped too: no page links
+ *    to itself, and scanners write the URL they ask for as the Referer.
  *  - An AccessDeniedException. Dropped unless the visitor is fully signed in.
  *    The firewall answers everyone else with the login page (no session, a
  *    remember-me cookie, a 2FA step still open); a fully signed-in visitor
@@ -86,8 +88,19 @@ final readonly class SentryNoise
             return false;
         }
         $from = parse_url($referer, \PHP_URL_HOST);
+        if (!\is_string($from) || strtolower($from) !== self::rawHost($request)) {
+            return false;
+        }
 
-        return \is_string($from) && strtolower($from) === self::rawHost($request);
+        return self::withoutScheme($referer) !== self::rawHost($request).$request->getRequestUri();
+    }
+
+    private static function withoutScheme(string $url): string
+    {
+        $rest = (string) preg_replace('#^[a-z][a-z0-9+.-]*://#i', '', $url);
+        $slash = strpos($rest, '/');
+
+        return false === $slash ? strtolower($rest).'/' : strtolower(substr($rest, 0, $slash)).substr($rest, $slash);
     }
 
     /**
