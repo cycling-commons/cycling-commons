@@ -215,7 +215,7 @@
                 <select name="mediaId">
                   <option value="">{{ 'moderate.msg.no_photo'|trans }}</option>
                   {% for p in item.photos %}
-                    <option value="{{ p.id }}">{{ loop.index }}{% if p.takenAt %} &middot; {{ p.takenAt|cc_month }}{% endif %}</option>
+                    <option value="{{ p.id }}">{{ 'moderate.msg.photo_n'|trans({'%n%': loop.index}) }}{% if p.takenAt %} &middot; {{ p.takenAt|cc_month }}{% endif %}</option>
                   {% endfor %}
                 </select>
               </label>

@@ -3141,8 +3141,9 @@ moderate:
     by_user: 'Contributions d''une seule personne.'
     by_user_clear: 'Afficher tout le monde'
   msg:
-    about_photo: 'À propos d''une photo'
-    no_photo: '— la contribution elle-même'
+    about_photo: 'À propos de'
+    no_photo: 'Toute la contribution'
+    photo_n: 'Photo %n%'
     summary: 'Envoyer un message au cycliste'
     placeholder: 'Votre message — demandez plus d''informations ou ajoutez une note personnelle…'
     send: 'Envoyer le message'

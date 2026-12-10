@@ -3167,8 +3167,9 @@ moderate:
     by_user: 'Solo las propuestas de una persona.'
     by_user_clear: 'Mostrar a todos'
   msg:
-    about_photo: 'Sobre una foto'
-    no_photo: '— el envío en sí'
+    about_photo: 'Sobre'
+    no_photo: 'Todo el envío'
+    photo_n: 'Foto %n%'
     summary: 'Escribir al ciclista'
     placeholder: 'Tu mensaje — pide más información o añade una nota personal…'
     send: 'Enviar el mensaje'

@@ -3146,8 +3146,9 @@ moderate:
     by_user: 'Nur die Einreichungen einer Person.'
     by_user_clear: 'Alle anzeigen'
   msg:
-    about_photo: 'Zu einem Foto'
-    no_photo: '— der Beitrag selbst'
+    about_photo: 'Betrifft'
+    no_photo: 'Den ganzen Beitrag'
+    photo_n: 'Foto %n%'
     summary: 'Nachricht an den Fahrer'
     placeholder: 'Deine Nachricht — frage nach weiteren Informationen oder füge eine persönliche Notiz hinzu…'
     send: 'Nachricht senden'

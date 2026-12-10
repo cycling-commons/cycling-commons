@@ -3145,8 +3145,9 @@ moderate:
     by_user: 'Alleen de inzendingen van één bijdrager.'
     by_user_clear: 'Toon iedereen'
   msg:
-    about_photo: 'Over een foto'
-    no_photo: '— de bijdrage zelf'
+    about_photo: 'Over'
+    no_photo: 'De hele bijdrage'
+    photo_n: 'Foto %n%'
     summary: 'Stuur de fietser een bericht'
     placeholder: 'Je bericht — vraag om meer informatie of voeg een persoonlijke notitie toe…'
     send: 'Bericht versturen'

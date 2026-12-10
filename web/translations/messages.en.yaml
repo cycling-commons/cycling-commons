@@ -3160,8 +3160,9 @@ moderate:
     by_user: 'Showing one contributor''s submissions only.'
     by_user_clear: 'Show everyone'
   msg:
-    about_photo: 'About a photo'
-    no_photo: '— the submission itself'
+    about_photo: 'About'
+    no_photo: 'The whole submission'
+    photo_n: 'Photo %n%'
     summary: 'Message the rider'
     placeholder: 'Your message — request more information, or add a personal note…'
     send: 'Send message'
