@@ -155,22 +155,30 @@ function msg(text, isError) {
   box.textContent = text;
   box.hidden = !text;
   box.classList.toggle('err', !!isError);
+  box.classList.remove('ok');
 }
 
 /* After a send: thanks, and where the rider can still add to it. */
 function sentMsg(name) {
   const box = el('scoutMsg');
   if (!box) return;
-  msg(tpl(t('scoutInboxSent', 'Thanks! {name} went to the curators. It shows on the map once a curator has checked it.'), { name }));
+  msg('');
+  const head = document.createElement('b');
+  head.textContent = t('scoutSentThanks', 'Thank you!');
+  box.append(head, tpl(t('scoutInboxSent', '{name} went to the curators. It shows on the map once a curator has checked it.'), { name }));
   const url = box.dataset.contribUrl;
-  if (!url) return;
-  const more = t('scoutSentMore', 'You can add more details in {link}.').split('{link}');
-  const a = document.createElement('a');
-  a.href = url;
-  a.target = '_blank';
-  a.rel = 'noopener';
-  a.textContent = t('scoutSentMoreLink', 'your contributions');
-  box.append(document.createElement('br'), more[0] || '', a, more[1] || '');
+  if (url) {
+    const more = t('scoutSentMore', 'You can add more details in {link}.').split('{link}');
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = t('scoutSentMoreLink', 'your contributions');
+    box.append(' ', more[0] || '', a, more[1] || '');
+  }
+  box.hidden = false;
+  box.classList.add('ok');
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 /* One photo at a readable size, over the map. Esc, the button or a click beside it closes. */
