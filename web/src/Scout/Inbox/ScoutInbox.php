@@ -297,7 +297,7 @@ final readonly class ScoutInbox
     /**
      * @param list<mixed> $ids
      *
-     * @return list<array{id: string, ready: bool, sm: string|null, alt: string|null}>
+     * @return list<array{id: string, ready: bool, sm: string|null, alt: string|null, bearing: int|null}>
      */
     private function photoStates(int $userId, array $ids): array
     {
@@ -313,6 +313,7 @@ final readonly class ScoutInbox
                 'ready' => $ready,
                 'sm' => $ready ? $this->storage->url($photo->getStorageBucket(), $photo->getPathPrefix(), 'sm') : null,
                 'alt' => $photo->getAltText(),
+                'bearing' => $photo->getBearingDeg(),
             ];
         }
 

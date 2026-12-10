@@ -1197,6 +1197,7 @@ map:
   d_scout_inbox_days: "Nog {n} dagen"
   d_scout_inbox_sent: "Verstuurd: {name}"
   d_scout_photo_alt_failed: "Die beschrijving kon niet worden bewaard. Probeer het opnieuw."
+  d_scout_facing: "Camera keek naar {n}°"
   coords: '◎ Wallonië · 50.32°N 5.01°E'
   search_title: 'Zoeken in Wallonië'
   search_in: 'Zoeken in {area}'
@@ -2504,6 +2505,15 @@ media:
     unpublished_title: 'Deze foto is niet gepubliceerd'
     unpublished_body: 'Misschien wacht hij op beoordeling, of hij maakt geen deel meer uit van de Commons.'
     to_map: 'Naar de kaart'
+    facing: "Kijkt naar het %direction%"
+    compass_n: "noorden"
+    compass_ne: "noordoosten"
+    compass_e: "oosten"
+    compass_se: "zuidoosten"
+    compass_s: "zuiden"
+    compass_sw: "zuidwesten"
+    compass_w: "westen"
+    compass_nw: "noordwesten"
   alt:
     label: 'Beschrijf deze foto'
     placeholder: 'Wat zou iemand die hem niet kan zien moeten weten?'

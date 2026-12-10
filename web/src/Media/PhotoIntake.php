@@ -51,7 +51,7 @@ final readonly class PhotoIntake
      *
      * @throws PhotoRefused
      */
-    public function accept(User $user, ConsentRecord $consent, mixed $file, ?float $pinLat, ?float $pinLng): MediaUpload
+    public function accept(User $user, ConsentRecord $consent, mixed $file, ?float $pinLat, ?float $pinLng, ?float $bearingDeg = null): MediaUpload
     {
         if (!$file instanceof UploadedFile) {
             throw new PhotoRefused('missing_file');
@@ -101,6 +101,7 @@ final readonly class PhotoIntake
         );
 
         // docs/specs/media-storage-architecture.md §3 — bytes first, row second.
+        $upload->setBearingDeg($bearingDeg);
         $this->storage->writeQuarantine($upload->getQuarantineKey(), (string) file_get_contents($file->getPathname()));
         $this->em->persist($upload);
         $this->events->append($upload->getId(), (int) $user->getId(), MediaAction::Uploaded);

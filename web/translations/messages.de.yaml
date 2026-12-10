@@ -1200,6 +1200,7 @@ map:
   d_scout_inbox_days: "Noch {n} Tage"
   d_scout_inbox_sent: "Gesendet: {name}"
   d_scout_photo_alt_failed: "Diese Beschreibung konnte nicht gespeichert werden. Versuche es noch einmal."
+  d_scout_facing: "Kamera zeigte nach {n}°"
   coords: '◎ Wallonien · 50.32°N 5.01°E'
   search_title: 'In Wallonien suchen'
   search_in: 'In {area} suchen'
@@ -2507,6 +2508,15 @@ media:
     unpublished_title: 'Dieses Foto ist nicht veröffentlicht'
     unpublished_body: 'Es wartet vielleicht auf eine Prüfung, oder es gehört nicht mehr zum Commons.'
     to_map: 'Zur Karte'
+    facing: "Blickrichtung %direction%"
+    compass_n: "Norden"
+    compass_ne: "Nordosten"
+    compass_e: "Osten"
+    compass_se: "Südosten"
+    compass_s: "Süden"
+    compass_sw: "Südwesten"
+    compass_w: "Westen"
+    compass_nw: "Nordwesten"
   alt:
     label: 'Beschreibe dieses Foto'
     placeholder: 'Was müsste jemand wissen, der es nicht sehen kann?'

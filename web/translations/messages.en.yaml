@@ -1508,6 +1508,15 @@ media:
     unpublished_title: 'This photo is not published'
     unpublished_body: 'It may be awaiting review, or it may no longer be part of the Commons.'
     to_map: 'Go to the map'
+    facing: "Facing %direction%"
+    compass_n: "north"
+    compass_ne: "northeast"
+    compass_e: "east"
+    compass_se: "southeast"
+    compass_s: "south"
+    compass_sw: "southwest"
+    compass_w: "west"
+    compass_nw: "northwest"
   alt:
     label: 'Describe this photo'
     placeholder: 'What would somebody who cannot see it need to know?'
@@ -1798,6 +1807,7 @@ map:
   d_scout_inbox_days: "{n} days left"
   d_scout_inbox_sent: "Sent: {name}"
   d_scout_photo_alt_failed: "That description could not be saved. Try again."
+  d_scout_facing: "Camera faced {n}°"
   coords: '◎ Wallonia · 50.32°N 5.01°E'
   search_title: 'Search in Wallonia'
   search_in: 'Search in {area}'

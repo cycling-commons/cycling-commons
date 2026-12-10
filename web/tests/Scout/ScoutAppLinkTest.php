@@ -433,7 +433,7 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertStringContainsString('/scout/inbox?consent=1', (string) $this->json()['url']);
 
         static::getContainer()->get(ConsentService::class)->record($user);
-        $this->client->request('POST', '/v1/photos', ['lat' => '50.47', 'lon' => '5.86'], ['photo' => $this->photoFile()], $headers);
+        $this->client->request('POST', '/v1/photos', ['lat' => '50.47', 'lon' => '5.86', 'bearing_deg' => '271.6'], ['photo' => $this->photoFile()], $headers);
         self::assertResponseStatusCodeSame(202);
         $photoId = (string) $this->json()['id'];
 
@@ -446,13 +446,15 @@ final class ScoutAppLinkTest extends WebTestCase
         $photo = $em->find(MediaUpload::class, Uuid::fromString($photoId));
         self::assertInstanceOf(MediaUpload::class, $photo);
         self::assertSame($draftId, $photo->getScoutDraftId()?->toRfc4122());
+        self::assertSame(272, $photo->getBearingDeg());
         self::assertSame('From the towpath', $photo->getAltText());
 
-        // The inbox card gets the photo's description.
+        // The inbox card gets the photo's description and camera direction.
         $this->client->loginUser($em->find(User::class, $user->getId()) ?? $user);
         $this->client->request('GET', '/scout/inbox');
         $page = (string) $this->client->getResponse()->getContent();
         self::assertStringContainsString('"alt":"From the towpath"', $page);
+        self::assertStringContainsString('"bearing":272', $page);
 
         // The rider deletes the draft on the website: its unsent photo goes with it.
         $this->client->loginUser($em->find(User::class, $user->getId()) ?? $user);

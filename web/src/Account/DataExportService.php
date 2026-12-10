@@ -282,7 +282,7 @@ final class DataExportService
     {
         $uploads = $this->db->fetchAllAssociative(
             'SELECT id, continent, storage_bucket, revision, status, width, height, bytes,
-                    taken_at, gps_distance_m,
+                    taken_at, gps_distance_m, bearing_deg,
                     submission_id, item_id, route_id, route_suggestion_id, created_at, decided_at, objects_deleted_at,
                     takedown_requested_at, takedown_reason,
                     takedown_source, takedown_resolved_at, escalated_at

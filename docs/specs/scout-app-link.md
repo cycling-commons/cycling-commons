@@ -158,7 +158,7 @@ daily limit (`media_upload`, 30 a day per rider).
 |---|---|
 | `photo` | Required. JPEG, PNG, WebP or HEIC, at most 15 MB. |
 | `lat`, `lon` | Required, decimal degrees: the tag's place, or for a photo-only draft the photo's own place. A photo without a place is refused (`missing_location`), as on the site. |
-| `bearing_deg` | Optional, 0 to 360, the camera direction. |
+| `bearing_deg` | Optional, 0 to 360, the camera direction. Stored as `media_upload.bearing_deg` (whole degrees, 360 folds to 0), shown as an arrow on the inbox photo and as "Facing west" on the photo page, and in the data export. |
 | `accuracy_m` | Optional. |
 
 `Idempotency-Key: <lowercase hex SHA-256 of the photo bytes>` is required.

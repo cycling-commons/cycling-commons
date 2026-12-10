@@ -1242,11 +1242,27 @@ function inboxStrip(entry) {
       if (next) wrap.replaceWith(next); else wrap.remove();
     });
     fig.appendChild(x);
+    if (typeof p.bearing === 'number') fig.appendChild(facingBadge(p.bearing));
     row.appendChild(fig);
     row.appendChild(photoAltField(p));
     wrap.appendChild(row);
   });
   return wrap;
+}
+
+/* The camera direction the app sent: an arrow turned from north. */
+function facingBadge(deg) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('class', 'scout-facing');
+  const title = document.createElementNS(ns, 'title');
+  title.textContent = tpl(t('scoutFacing', 'Camera faced {n}\u00b0'), { n: deg });
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', 'M8 1.5 12.5 14 8 10.8 3.5 14Z');
+  path.setAttribute('transform', 'rotate(' + deg + ' 8 8)');
+  svg.append(title, path);
+  return svg;
 }
 
 /* The same photo description the site's upload asks; the app's text fills it. */

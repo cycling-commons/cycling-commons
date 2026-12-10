@@ -96,6 +96,7 @@ final class PhotoPageController extends AbstractController
                 // template to the item's name, then to the generic string.
                 // @see docs/specs/photo-uploads.md §5e
                 'alt' => $upload->getAltText(),
+                'bearing' => $upload->getBearingDeg(),
                 'credit' => $attribution->name,
                 'profileUuid' => $attribution->profileUuid,
                 'viaApp' => $attribution->viaApp,

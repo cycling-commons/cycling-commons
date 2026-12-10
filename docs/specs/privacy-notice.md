@@ -295,7 +295,8 @@ which version each account has seen is kept.
   Version 4 (9 December 2026, not significant) has one change,
   `privacy.change.v9_scout_app`: a rider may sign in to the Scout app, which
   sends tags (spot, type, note, day without time, and a surface stretch's
-  line) and photos to the rider's Scout inbox; drafts wait 14 days, app
+  line) and photos (with the camera direction when the app sends one) to the
+  rider's Scout inbox; drafts wait 14 days, app
   sign-ins end on sign-out, password change, account deletion or 30 days
   unused; the app never sends the ride; `privacy.collect_scout_app`,
   `privacy.retention_scout_app`, [scout-app-link.md](scout-app-link.md)

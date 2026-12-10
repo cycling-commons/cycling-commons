@@ -54,6 +54,11 @@
           {{ 'media.page.by_anonymous'|trans }}
         {% endif %}
         {% if photo.takenAt %} &middot; {{ photo.takenAt|cc_month }}{% endif %}
+        {% if photo.bearing is not null %}
+          {% set compass = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'][((photo.bearing * 2 + 45) // 90) % 8] %}
+          &middot; <span class="photo-facing"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.5 12.5 14 8 10.8 3.5 14Z" fill="currentColor" transform="rotate({{ photo.bearing }} 8 8)"/></svg>
+          {{ 'media.page.facing'|trans({'%direction%': ('media.page.compass_' ~ compass)|trans}) }}</span>
+        {% endif %}
       </figcaption>
     </figure>
 

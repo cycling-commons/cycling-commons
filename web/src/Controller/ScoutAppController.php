@@ -121,7 +121,7 @@ final class ScoutAppController extends AbstractController
         }
 
         try {
-            $upload = $intake->accept($user, $record, $request->files->get('photo'), self::number($request, 'lat'), self::number($request, 'lon'));
+            $upload = $intake->accept($user, $record, $request->files->get('photo'), self::number($request, 'lat'), self::number($request, 'lon'), self::number($request, 'bearing_deg'));
         } catch (PhotoRefused $refused) {
             $this->idempotency->release($userId, 'photo', $key);
 

@@ -207,6 +207,10 @@ class MediaUpload
     #[ORM\Column(name: 'alt_text', type: Types::TEXT, nullable: true)]
     private ?string $altText = null;
 
+    /** Camera direction, whole degrees from north, 0 to 359; only the Scout app sends one. @see docs/specs/scout-app-link.md §4.1 */
+    #[ORM\Column(name: 'bearing_deg', type: Types::SMALLINT, nullable: true)]
+    private ?int $bearingDeg = null;
+
     /** Curator's description before an admin looks. */
     #[ORM\Column(name: 'escalated_reason', type: Types::TEXT, nullable: true)]
     private ?string $escalatedReason = null;
@@ -656,6 +660,17 @@ class MediaUpload
     public function getAltText(): ?string
     {
         return $this->altText;
+    }
+
+    /** Any degree value folds into 0 to 359; null clears it. */
+    public function setBearingDeg(?float $degrees): void
+    {
+        $this->bearingDeg = null === $degrees ? null : ((int) round($degrees)) % 360;
+    }
+
+    public function getBearingDeg(): ?int
+    {
+        return $this->bearingDeg;
     }
 
     public function getItemId(): ?int
