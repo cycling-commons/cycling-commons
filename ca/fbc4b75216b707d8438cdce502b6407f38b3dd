@@ -1,0 +1,21 @@
+web/src/Support/SentryNoise.php
+  s_ceb2656e9b9c7f::t_666f3eccd80261 31-33,91-101,103
+web/tests/Support/SentryNoiseTest.php
+  s_ceb2656e9b9c7f::t_fab1f51de63982 119-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cafbc4b75216b707d8438cdce502b6407f38b3dd",
+  "prompts": {},
+  "sessions": {
+    "s_ceb2656e9b9c7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "27d385e5-4874-4fc9-9a01-e57553bdb5e4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
