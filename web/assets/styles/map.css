@@ -1038,15 +1038,23 @@
   .scout-fact.is-loading .cc-d-spin{width:13px;height:13px;border-width:1.5px;flex:none}
   .scout-msg{margin:.7rem 0 0;font-size:.76rem;color:rgb(var(--chrome-fg) / .8)}
   .scout-msg.err{color:var(--chrome-amber)}
+  .scout-msg a{color:inherit;text-decoration:underline}
+  .scout-bphoto img[role=button]{cursor:zoom-in}
+  .scout-preview{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.6rem;padding:1.2rem;background:rgba(0,0,0,.82)}
+  .scout-preview img{max-width:min(92vw,1400px);max-height:80vh;object-fit:contain;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+  .scout-preview p{margin:0;max-width:42rem;color:#fff;font-size:.9rem;text-align:center}
+  .scout-preview-x{position:absolute;top:.8rem;right:.8rem;width:2.4rem;height:2.4rem;border:0;border-radius:4px;
+    background:rgba(255,255,255,.92);color:#111;font-size:1.4rem;line-height:1;cursor:pointer}
   .scout-count{margin:.9rem 0 .5rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
     text-transform:uppercase;color:rgb(var(--chrome-fg) / .65)}
   .scout-list ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
   .scout-tag{position:relative;border:1px solid rgb(var(--chrome-fg) / .16);border-radius:7px;overflow:hidden;
     background:var(--chrome-well)}
-  .scout-tag.done{border-color:rgba(127,207,154,.5)}
+  .scout-tag.done{border-color:rgb(var(--chrome-fg) / .1)}
   .scout-tag-head{width:100%;text-align:left;background:none;border:none;color:var(--chrome-fg-solid);
     font-family:inherit;font-size:.8rem;padding:.5rem .6rem;cursor:pointer}
-  .scout-tag.done .scout-tag-head{color:var(--chrome-green)}
+  .scout-tag.done .scout-tag-head{color:rgb(var(--chrome-fg) / .7)}
   .scout-tag.done .scout-days{display:none}
   .scout-tag-body{display:none;flex-direction:column;gap:.4rem;padding:0 .6rem .6rem}
   .scout-tag.open .scout-tag-body{display:flex}
@@ -1220,19 +1228,19 @@
   .scout-pin{width:1.35rem;height:1.35rem;border-radius:50%;background:#D92D20;color:#fff;
     display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;
     border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;z-index:3}
-  .scout-pin.done{background:#2E8B57}
+  .scout-pin.done{background:#64748B}
   .scout-pin.photo{position:relative;width:2.6rem;height:2.6rem;padding:0;background:#D92D20;border-width:3px}
-  .scout-pin.photo.done{border-color:#2E8B57}
+  .scout-pin.photo.done{border-color:#64748B}
   .scout-pin.photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
   .scout-pin-n{position:absolute;right:-.45rem;bottom:-.45rem;box-sizing:border-box;min-width:1.15rem;height:1.15rem;padding:0 .2rem;border-radius:.6rem;
     background:#D92D20;border:1.5px solid #fff;font-family:system-ui,sans-serif;font-weight:700;font-size:.66rem;
     line-height:calc(1.15rem - 3px);text-align:center;font-variant-numeric:tabular-nums}
-  .scout-pin.photo.done .scout-pin-n{background:#2E8B57}
+  .scout-pin.photo.done .scout-pin-n{background:#64748B}
   .scout-pin-dir{position:absolute;inset:-.85rem;pointer-events:none}
   .scout-pin-dir::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
     border-left:.4rem solid transparent;border-right:.4rem solid transparent;border-bottom:.65rem solid #D92D20;
     filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
-  .scout-pin.photo.done .scout-pin-dir::before{border-bottom-color:#2E8B57}
+  .scout-pin.photo.done .scout-pin-dir::before{border-bottom-color:#64748B}
   /* Wave a tag away: it leaves the review, the ride file keeps it. */
   .scout-remove{position:absolute;top:.3rem;right:.35rem;z-index:2;width:1.3rem;height:1.3rem;
     border:0;border-radius:50%;background:transparent;color:rgb(var(--chrome-fg) / .72);
@@ -1243,7 +1251,7 @@
      "from here to here". Sent turns both the usual done-green. */
   .scout-pin.seg-start{background:#1E8E4F}
   .scout-pin.seg-end{background:#D92D20}
-  .scout-pin.seg-start.done,.scout-pin.seg-end.done{background:#2E8B57;opacity:.75}
+  .scout-pin.seg-start.done,.scout-pin.seg-end.done{background:#64748B;opacity:.75}
   /* A surface tap with no type: grey, never sent. A click opens the stretch
      it sits inside; in end-pick mode it sets that stretch's end. */
   .scout-pin.bare{background:#7A7F74;z-index:4}

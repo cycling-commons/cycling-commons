@@ -312,6 +312,7 @@ final readonly class ScoutInbox
                 'id' => $photo->getId()->toRfc4122(),
                 'ready' => $ready,
                 'sm' => $ready ? $this->storage->url($photo->getStorageBucket(), $photo->getPathPrefix(), 'sm') : null,
+                'lg' => $ready ? $this->storage->url($photo->getStorageBucket(), $photo->getPathPrefix(), 'lg') : null,
                 'alt' => $photo->getAltText(),
                 'bearing' => $photo->getBearingDeg(),
             ];

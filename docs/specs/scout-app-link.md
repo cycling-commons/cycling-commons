@@ -305,7 +305,16 @@ photo on a place that already exists is not built yet.
 Each photo on a card has the site's photo description field (photo-uploads.md
 section 5e, at most 300 characters): a 2-line box with the placeholder
 "Describe this photo", filled with the draft's `description` and saved on change through `POST /media/photos/{id}/alt`. When a card is sent it
-closes and the panel says "Sent: <name>".
+closes and the panel thanks the rider: "<name> went to the curators. It shows
+on the map once a curator has checked it.", with a link to the rider's
+contributions (`/account/contributions`), where a pending addition can still be
+edited. A sent pin turns slate grey, not green: it still waits for a curator.
+The same message shows after a send on `/scout/review`.
+
+A click on a photo thumbnail on a card (an inbox photo or a phone photo from a
+bundle) opens it at a readable size over the map (the `lg` rendition for an
+inbox photo), with its description under it. Esc, the close button or a click
+beside the photo closes it.
 
 On the inbox map, a draft with a checked photo shows that photo as its pin: a
 round preview with a white border, the card number in a small badge, and a red

@@ -53,7 +53,7 @@
     <button type="button" class="scout-step" id="scoutStepTraffic">2 · {{ 'scout.review_step_traffic'|trans }}</button>
   </nav>
 
-  <p class="scout-msg" id="scoutMsg" role="status" hidden></p>
+  <p class="scout-msg" id="scoutMsg" role="status" data-contrib-url="{{ path('profile') }}" hidden></p>
   {# What the ride carries beyond its tags: an overtake count, tags with no fix,
      surface stretches. Facts about THIS file, none of them sent anywhere. #}
   <div class="scout-facts" id="scoutFacts" hidden></div>

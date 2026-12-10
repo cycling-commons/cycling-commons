@@ -157,6 +157,66 @@ function msg(text, isError) {
   box.classList.toggle('err', !!isError);
 }
 
+/* After a send: thanks, and where the rider can still add to it. */
+function sentMsg(name) {
+  const box = el('scoutMsg');
+  if (!box) return;
+  msg(tpl(t('scoutInboxSent', 'Thanks! {name} went to the curators. It shows on the map once a curator has checked it.'), { name }));
+  const url = box.dataset.contribUrl;
+  if (!url) return;
+  const more = t('scoutSentMore', 'You can add more details in {link}.').split('{link}');
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = t('scoutSentMoreLink', 'your contributions');
+  box.append(document.createElement('br'), more[0] || '', a, more[1] || '');
+}
+
+/* One photo at a readable size, over the map. Esc, the button or a click beside it closes. */
+function photoPreview(src, alt, opener) {
+  const layer = document.createElement('div');
+  layer.className = 'scout-preview';
+  layer.setAttribute('role', 'dialog');
+  layer.setAttribute('aria-modal', 'true');
+  layer.setAttribute('aria-label', alt || t('scoutPhotoPreview', 'Photo'));
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt || '';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'scout-preview-x';
+  close.textContent = '\u00d7';
+  close.setAttribute('aria-label', t('scoutPhotoPreviewClose', 'Close'));
+  const done = () => {
+    document.removeEventListener('keydown', onKey, true);
+    layer.remove();
+    if (opener && opener.isConnected) opener.focus();
+  };
+  const onKey = ev => { if (ev.key === 'Escape') { ev.stopPropagation(); done(); } };
+  close.addEventListener('click', done);
+  layer.addEventListener('click', ev => { if (ev.target === layer) done(); });
+  document.addEventListener('keydown', onKey, true);
+  layer.append(img, close);
+  if (alt) {
+    const cap = document.createElement('p');
+    cap.textContent = alt;
+    layer.appendChild(cap);
+  }
+  document.body.appendChild(layer);
+  close.focus();
+}
+
+/* A thumbnail that opens the preview. */
+function previewThumb(img, src) {
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.title = t('scoutPhotoLarger', 'Show this photo larger');
+  const open = () => photoPreview(src, img.alt, img);
+  img.addEventListener('click', open);
+  img.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
+}
+
 /* Keep scout layers on top — later style layers (catalog, surface, scope mask)
    would otherwise bury the ride. Guarded so styledata cannot loop. */
 function raiseScoutLayers() {
@@ -303,7 +363,7 @@ function clearRide() {
 function pinEl(entry) {
   const d = document.createElement('div');
   d.className = 'scout-pin' + (entry.approved ? ' done' : '');
-  d.title = entry.tag;
+  d.title = entry.approved ? t('scoutSentWaiting', 'Sent. A curator checks it next.') : entry.tag;
   const photo = (entry.inboxPhotos || []).find(p => p.ready && p.sm);
   if (!photo) {
     d.textContent = String(entry.n);
@@ -944,15 +1004,14 @@ async function sendOne(entry, button, li) {
     if (!res.ok) throw new Error(data.error || 'failed');
     entry.approved = true;
     if (li) li.classList.add('done');
-    if (entry.marker) entry.marker.getElement().classList.add('done');
+    if (entry.marker) {
+      entry.marker.getElement().classList.add('done');
+      entry.marker.getElement().title = t('scoutSentWaiting', 'Sent. A curator checks it next.');
+    }
     sendBtnState(button, 'sent');
     /* The inbox card closes on send, so the panel says what went. */
-    if (inboxMode) {
-      if (li) li.classList.remove('open');
-      msg(tpl(t('scoutInboxSent', 'Sent: {name}'), { name: entry.name.trim() }));
-    } else {
-      msg('');
-    }
+    if (inboxMode && li) li.classList.remove('open');
+    sentMsg(entry.name.trim());
   } catch (e) {
     sendBtnState(button, 'idle');
     msg(t('scoutSendFailed', 'That tag could not be sent — try again.'), true);
@@ -1240,6 +1299,7 @@ function inboxStrip(entry) {
       const img = document.createElement('img');
       img.src = p.sm;
       img.alt = p.alt || '';
+      previewThumb(img, p.lg || p.sm);
       fig.appendChild(img);
     } else {
       const wait = document.createElement('span');
@@ -1476,6 +1536,7 @@ function bundleStrip(entry) {
     const img = document.createElement('img');
     img.src = entry.bundleUrls.get(f);
     img.alt = '';
+    previewThumb(img, img.src);
     const x = document.createElement('button');
     x.type = 'button';
     x.textContent = '\u00d7';
