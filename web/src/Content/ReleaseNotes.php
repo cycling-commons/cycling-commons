@@ -67,13 +67,27 @@ final class ReleaseNotes
                 'public' => [
                     'changelog.v0917_scout_app',
                     'changelog.v0917_photo_direction',
+                    'changelog.v0917_scenic_road',
+                    'changelog.v0917_answer_curator',
                     'changelog.v0917_privacy_links',
+                    'changelog.v0917_photos_kept',
+                    'changelog.v0917_code_landing',
+                ],
+                'curator' => [
+                    'changelog.v0917_curator_conversation',
+                    'changelog.v0917_curator_kinds',
                 ],
             ],
             'kinds' => [
                 'changelog.v0917_scout_app' => 'new',
                 'changelog.v0917_photo_direction' => 'new',
+                'changelog.v0917_scenic_road' => 'new',
+                'changelog.v0917_answer_curator' => 'new',
                 'changelog.v0917_privacy_links' => 'fixed',
+                'changelog.v0917_photos_kept' => 'fixed',
+                'changelog.v0917_code_landing' => 'fixed',
+                'changelog.v0917_curator_conversation' => 'new',
+                'changelog.v0917_curator_kinds' => 'fixed',
             ],
         ],
         [
