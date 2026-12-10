@@ -303,8 +303,28 @@ function clearRide() {
 function pinEl(entry) {
   const d = document.createElement('div');
   d.className = 'scout-pin' + (entry.approved ? ' done' : '');
-  d.textContent = String(entry.n);
   d.title = entry.tag;
+  const photo = (entry.inboxPhotos || []).find(p => p.ready && p.sm);
+  if (!photo) {
+    d.textContent = String(entry.n);
+    return d;
+  }
+  /* An app photo is the pin itself: round preview, number badge, camera direction. */
+  d.classList.add('photo');
+  const img = document.createElement('img');
+  img.src = photo.sm;
+  img.alt = '';
+  const n = document.createElement('span');
+  n.className = 'scout-pin-n';
+  n.textContent = String(entry.n);
+  d.append(img, n);
+  if (typeof photo.bearing === 'number') {
+    const dir = document.createElement('span');
+    dir.className = 'scout-pin-dir';
+    dir.style.transform = 'rotate(' + photo.bearing + 'deg)';
+    d.title = tpl(t('scoutFacing', 'Camera faced {n}\u00b0'), { n: photo.bearing });
+    d.prepend(dir);
+  }
   return d;
 }
 

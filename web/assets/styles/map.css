@@ -1221,6 +1221,18 @@
     display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;
     border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;z-index:3}
   .scout-pin.done{background:#2E8B57}
+  .scout-pin.photo{position:relative;width:2.6rem;height:2.6rem;padding:0;background:#D92D20;border-width:3px}
+  .scout-pin.photo.done{border-color:#2E8B57}
+  .scout-pin.photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .scout-pin-n{position:absolute;right:-.45rem;bottom:-.45rem;box-sizing:border-box;min-width:1.15rem;height:1.15rem;padding:0 .2rem;border-radius:.6rem;
+    background:#D92D20;border:1.5px solid #fff;font-family:system-ui,sans-serif;font-weight:700;font-size:.66rem;
+    line-height:calc(1.15rem - 3px);text-align:center;font-variant-numeric:tabular-nums}
+  .scout-pin.photo.done .scout-pin-n{background:#2E8B57}
+  .scout-pin-dir{position:absolute;inset:-.85rem;pointer-events:none}
+  .scout-pin-dir::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    border-left:.4rem solid transparent;border-right:.4rem solid transparent;border-bottom:.65rem solid #D92D20;
+    filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+  .scout-pin.photo.done .scout-pin-dir::before{border-bottom-color:#2E8B57}
   /* Wave a tag away: it leaves the review, the ride file keeps it. */
   .scout-remove{position:absolute;top:.3rem;right:.35rem;z-index:2;width:1.3rem;height:1.3rem;
     border:0;border-radius:50%;background:transparent;color:rgb(var(--chrome-fg) / .72);

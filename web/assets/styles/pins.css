@@ -29,6 +29,14 @@
 .cc-pin span.kd{display:flex}
 .cc-pin:not(.disc) span.kd svg{width:calc(17px * var(--p));height:calc(17px * var(--p))}
 .cc-pin:not(.disc) span:not(.kd) svg{width:calc(15px * var(--p));height:calc(15px * var(--p))}
+/* A place pinned by its own photo: a round preview in the category colour, an
+   arrow on the rim pointing the way the camera faced (.cc-dir, rotated inline). */
+.cc-pin.photo{box-sizing:border-box;width:calc(38px * var(--p));height:calc(38px * var(--p));padding:0;border-radius:50%;border:calc(2.5px * var(--p)) solid var(--c)}
+.cc-pin.photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.cc-pin .cc-dir{position:absolute;inset:calc(-12px * var(--p));pointer-events:none}
+.cc-pin .cc-dir::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  border-left:calc(6px * var(--p)) solid transparent;border-right:calc(6px * var(--p)) solid transparent;border-bottom:calc(9px * var(--p)) solid var(--c);
+  filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(16,30,22,.45))}
 .cc-kind--glyph{font-family:var(--emoji,"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji","Noto Sans Symbols2",system-ui,sans-serif);font-style:normal}
 /* The two shared state badges (data-provider-hierarchy.md §6.3, top-left,
    opposite the "?"): red "!" = not usable right now, ink clock = there, but

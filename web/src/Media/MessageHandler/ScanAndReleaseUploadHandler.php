@@ -187,23 +187,13 @@ final readonly class ScanAndReleaseUploadHandler
 
     /**
      * A Scout app photo may wait 14 days in the inbox, so its coordinates go
-     * now: the distance is to the point the app sent, and a photo-only draft
-     * keeps none, because its pin is the photo's own spot.
+     * now: the distance is to the point the app sent, which a scenic view
+     * needs to show the photo (PhotoValidator).
      *
      * @see docs/specs/scout-app-link.md §4.1
      */
     private function resolveAppCoordinates(MediaUpload $upload, ProcessedPhoto $processed, ScanAndReleaseUpload $message): void
     {
-        $draftId = $upload->getScoutDraftId();
-        $photoOnly = null !== $draftId && null === $this->em->getConnection()->fetchOne(
-            'SELECT tag FROM scout_draft WHERE id = :id',
-            ['id' => $draftId->toRfc4122()],
-        );
-        if ($photoOnly) {
-            $upload->resolveGps(null, null, null);
-
-            return;
-        }
         $upload->resolveGps(GpsDistance::between($processed->gpsLat, $processed->gpsLng, $message->pinLat, $message->pinLng), $message->pinLat, $message->pinLng);
     }
 

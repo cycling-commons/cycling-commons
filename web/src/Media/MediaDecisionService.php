@@ -285,6 +285,11 @@ final class MediaDecisionService
         if (null !== $takenAt) {
             $photo['takenAt'] = $takenAt->format('Y-m');
         }
+        // The way the camera faced, 0-359: the map draws it as the photo pin's arrow.
+        $bearing = $upload->getBearingDeg();
+        if (null !== $bearing) {
+            $photo['bearing'] = $bearing;
+        }
 
         return $photo;
     }

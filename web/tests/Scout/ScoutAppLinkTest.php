@@ -9,6 +9,7 @@ namespace App\Tests\Scout;
 use App\Entity\User;
 use App\Media\ConsentService;
 use App\Media\Entity\MediaUpload;
+use App\Media\MediaDecisionService;
 use App\Media\Message\ScanAndReleaseUpload;
 use App\Scout\Inbox\ScoutInbox;
 use App\Scout\Link\OAuthServer;
@@ -479,7 +480,7 @@ final class ScoutAppLinkTest extends WebTestCase
         $user = $this->rider('appgps');
         static::getContainer()->get(ConsentService::class)->record($user);
         $token = (string) $this->signIn($user)['access_token'];
-        $this->client->request('POST', '/v1/photos', ['lat' => '50.47', 'lon' => '5.86'], ['photo' => $this->photoFile(true)],
+        $this->client->request('POST', '/v1/photos', ['lat' => '50.47', 'lon' => '5.86', 'bearing_deg' => '90'], ['photo' => $this->photoFile(true)],
             ['HTTP_AUTHORIZATION' => 'Bearer '.$token, 'HTTP_IDEMPOTENCY_KEY' => str_repeat('b', 64)]);
         self::assertResponseStatusCodeSame(202);
         $photoId = (string) $this->json()['id'];
@@ -501,14 +502,17 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertNull($photo->getGpsLng());
         self::assertGreaterThan(2000, $photo->getGpsDistanceM());
         self::assertLessThan(3000, $photo->getGpsDistanceM());
+        // An approved photo's entry carries the direction, for the map's photo pin.
+        self::assertSame(90, static::getContainer()->get(MediaDecisionService::class)->describe($photo)['bearing'] ?? null);
 
-        // A photo-only draft puts the place at the photo's spot: no distance stays.
+        // A photo-only draft keeps the distance: a scenic view needs it to show the photo.
+        $distance = $photo->getGpsDistanceM();
         $this->postDraft($token, ['lat' => 50.47, 'lon' => 5.86, 'title' => 'Wood', 'photo_ids' => [$photoId]]);
         self::assertResponseStatusCodeSame(201);
         $em->clear();
         $photo = $em->find(MediaUpload::class, Uuid::fromString($photoId));
         self::assertInstanceOf(MediaUpload::class, $photo);
-        self::assertNull($photo->getGpsDistanceM());
+        self::assertSame($distance, $photo->getGpsDistanceM());
     }
 
     public function testOldDraftsAreSweptAndAccountRemovalForgetsAll(): void

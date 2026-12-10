@@ -162,9 +162,10 @@ daily limit (`media_upload`, 30 a day per rider).
 | `accuracy_m` | Optional. |
 
 The photo's EXIF coordinates are destroyed at the photo check: the photo
-keeps only its distance to the `lat`/`lon` sent, and a photo in a photo-only
-draft keeps no distance, because its place sits at the photo's own spot
-(photo-uploads.md section 3).
+keeps only its distance to the `lat`/`lon` sent (photo-uploads.md section 3).
+A scenic view shows a rider photo only within reach of its pin
+(PhotoValidator), so a photo-only draft keeps that distance too: a photo whose
+EXIF puts it at the draft's spot counts as taken there.
 
 `Idempotency-Key: <lowercase hex SHA-256 of the photo bytes>` is required.
 Answer `202 Accepted`:
@@ -305,6 +306,17 @@ Each photo on a card has the site's photo description field (photo-uploads.md
 section 5e, at most 300 characters): a 2-line box with the placeholder
 "Describe this photo", filled with the draft's `description` and saved on change through `POST /media/photos/{id}/alt`. When a card is sent it
 closes and the panel says "Sent: <name>".
+
+On the inbox map, a draft with a checked photo shows that photo as its pin: a
+round preview with a white border, the card number in a small badge, and a red
+arrow on the rim pointing the way the camera faced (`bearing_deg`). A draft
+without a checked photo keeps the plain numbered pin.
+
+On the public map, a place whose first shown photo has a camera direction (the
+photo entry's `bearing`, written at approval from `bearing_deg`) is pinned by
+that photo: the same round preview, with the border and the arrow in the
+category colour and the usual state badges, but no number. Every other place
+keeps its category icon. The public API does not serve `bearing`.
 
 ### 6.1 What is stored, and for how long
 

@@ -262,6 +262,23 @@ export function pinClasses(props){
   if(badgeFor(rung)) out.push('q');
   return out;
 }
+// A place whose first photo knows the way the camera faced is pinned by that photo (scout-app-link.md section 6).
+export function photoPinShot(props){
+  const list = (props && (props.photos || (props.photo ? [props.photo] : []))) || [];
+  const p = list[0];
+  return p && typeof p.sm === 'string' && /^(https?:\/\/|\/(?!\/))/.test(p.sm) && Number.isInteger(p.bearing) ? p : null;
+}
+function photoPin(d, shot){
+  d.classList.add('photo');
+  const dir = document.createElement('i');
+  dir.className = 'cc-dir';
+  dir.style.transform = 'rotate(' + (shot.bearing % 360) + 'deg)';
+  const img = document.createElement('img');
+  img.src = shot.sm;
+  img.alt = '';
+  img.loading = 'lazy';
+  d.append(dir, img);
+}
 export function pinEl(layer,props){
   const d=document.createElement('div');
   // docs/specs/moderation-and-contribution.md §10.1a: not confirmed for the
@@ -275,6 +292,8 @@ export function pinEl(layer,props){
   const white = txtOn(layer.color)==='#fff';
   // The shared state badges ride on top of any category's pin (§6.4).
   const badge = stateBadgeHtml(stateOf(props));
+  const shot = photoPinShot(props);
+  if(shot){ photoPin(d, shot); d.insertAdjacentHTML('beforeend', badge); return d; }
   const place = placeKind(layer.key, props);
   // The pin is already the category disc, so the glyph alone: the kind's own disc would shrink it to a dot.
   if(place){ d.innerHTML=`<span class="kd" style="color:${white?'#fff':'#14160e'}">${kindGlyphSvg(PLACE_LETTER[layer.key], place, layer.color, 17)}</span>`+badge; return d; }

@@ -277,7 +277,7 @@ A **Scout app photo** (scout-app-link.md section 4.1) can wait 14 days in the
 rider's inbox, so the worker destroys its coordinates at the check: the
 distance is to the point the app sent, and the claim keeps it (a claim only
 measures a row that still holds coordinates). A photo in a photo-only draft
-keeps no distance at all, because that draft's pin is the photo's own spot.
+keeps it too, so a scenic view can show the photo (section 5h).
 
 Four further columns exist, each forced by a rule §6 states rather than by a
 design preference of its own:
