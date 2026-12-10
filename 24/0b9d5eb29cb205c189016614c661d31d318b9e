@@ -1,0 +1,49 @@
+web/translations/messages.nl.yaml
+  s_ea5494125b2e55::t_fc1bf8fa6b956c 1198-1199
+web/translations/messages.es.yaml
+  s_ea5494125b2e55::t_fc1bf8fa6b956c 1805-1806
+web/tests/Scout/ScoutAppLinkTest.php
+  s_ea5494125b2e55::t_0dc45a239c83be 449-452
+  s_ea5494125b2e55::t_83843d0e17ec36 453-455
+web/assets/map/scout-review.js
+  s_ea5494125b2e55::t_3b656d1527f1ce 1261-1262,1281
+  s_ea5494125b2e55::t_769249ed68f48b 929-935,1215-1216,1222,1245-1247,1252-1260,1263-1280,1282
+  s_ea5494125b2e55::t_cdf8c550b5aa53 1283-1284
+web/src/Controller/MapController.php
+  s_ea5494125b2e55::t_73e72089b78f4a 544
+  s_ea5494125b2e55::t_fc1bf8fa6b956c 545
+web/assets/styles/map.css
+  s_ea5494125b2e55::t_16c57afe7983d2 1050
+  s_ea5494125b2e55::t_769249ed68f48b 1085-1088
+web/translations/messages.en.yaml
+  s_ea5494125b2e55::t_fc1bf8fa6b956c 1799-1800
+web/translations/messages.fr.yaml
+  s_ea5494125b2e55::t_fc1bf8fa6b956c 1196-1197
+web/translations/messages.de.yaml
+  s_ea5494125b2e55::t_fc1bf8fa6b956c 1201-1202
+docs/specs/scout-app-link.md
+  s_ea5494125b2e55::t_59478cbb4e2df5 299-303
+web/src/Scout/Inbox/ScoutInbox.php
+  s_ea5494125b2e55::t_e149aeda8301c3 300,315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "240b9d5eb29cb205c189016614c661d31d318b9e",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  },
+  "sessions": {
+    "s_ea5494125b2e55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc156ab1-e15d-4311-8592-5dba977fa710",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
