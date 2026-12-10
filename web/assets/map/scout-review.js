@@ -1271,11 +1271,11 @@ function photoAltField(p) {
   const strings = cfg.i18n || {};
   const label = document.createElement('label');
   label.className = 'scout-ialt';
-  const input = document.createElement('input');
-  input.type = 'text';
+  const input = document.createElement('textarea');
+  input.rows = 2;
   input.maxLength = 300;
   input.setAttribute('aria-label', strings.altLabel || 'Describe this photo');
-  input.placeholder = strings.altPlaceholder || input.getAttribute('aria-label');
+  input.placeholder = input.getAttribute('aria-label');
   input.value = p.alt || '';
   input.addEventListener('change', async () => {
     const value = input.value;
