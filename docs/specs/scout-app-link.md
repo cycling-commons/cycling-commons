@@ -161,6 +161,11 @@ daily limit (`media_upload`, 30 a day per rider).
 | `bearing_deg` | Optional, 0 to 360, the camera direction. Stored as `media_upload.bearing_deg` (whole degrees, 360 folds to 0), shown as an arrow on the inbox photo and as "Facing west" on the photo page, and in the data export. |
 | `accuracy_m` | Optional. |
 
+The photo's EXIF coordinates are destroyed at the photo check: the photo
+keeps only its distance to the `lat`/`lon` sent, and a photo in a photo-only
+draft keeps no distance, because its place sits at the photo's own spot
+(photo-uploads.md section 3).
+
 `Idempotency-Key: <lowercase hex SHA-256 of the photo bytes>` is required.
 Answer `202 Accepted`:
 

@@ -170,6 +170,11 @@ final readonly class ScanAndReleaseUploadHandler
         }
 
         $submissionId = $upload->getSubmissionId();
+        if (null === $submissionId && $message->fromApp) {
+            $this->resolveAppCoordinates($upload, $processed, $message);
+
+            return;
+        }
         if (null === $submissionId) {
             $upload->rememberGps($processed->gpsLat, $processed->gpsLng);
 
@@ -178,6 +183,28 @@ final readonly class ScanAndReleaseUploadHandler
 
         [$pinLat, $pinLng] = $this->submissionPin($submissionId) ?? [$message->pinLat, $message->pinLng];
         $upload->resolveGps(GpsDistance::between($processed->gpsLat, $processed->gpsLng, $pinLat, $pinLng), $pinLat, $pinLng);
+    }
+
+    /**
+     * A Scout app photo may wait 14 days in the inbox, so its coordinates go
+     * now: the distance is to the point the app sent, and a photo-only draft
+     * keeps none, because its pin is the photo's own spot.
+     *
+     * @see docs/specs/scout-app-link.md §4.1
+     */
+    private function resolveAppCoordinates(MediaUpload $upload, ProcessedPhoto $processed, ScanAndReleaseUpload $message): void
+    {
+        $draftId = $upload->getScoutDraftId();
+        $photoOnly = null !== $draftId && null === $this->em->getConnection()->fetchOne(
+            'SELECT tag FROM scout_draft WHERE id = :id',
+            ['id' => $draftId->toRfc4122()],
+        );
+        if ($photoOnly) {
+            $upload->resolveGps(null, null, null);
+
+            return;
+        }
+        $upload->resolveGps(GpsDistance::between($processed->gpsLat, $processed->gpsLng, $message->pinLat, $message->pinLng), $message->pinLat, $message->pinLng);
     }
 
     /**

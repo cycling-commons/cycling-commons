@@ -156,7 +156,10 @@ final class MediaClaimService
             if (null !== $typed && '' === trim((string) $upload->getAltText())) {
                 $upload->setAltText($typed);
             }
-            $upload->resolveGps(GpsDistance::between($upload->getGpsLat(), $upload->getGpsLng(), $pinLat, $pinLng), $pinLat, $pinLng);
+            // A row without coordinates keeps what it has: a Scout app photo was measured at its check.
+            if (null !== $upload->getGpsLat() && null !== $upload->getGpsLng()) {
+                $upload->resolveGps(GpsDistance::between($upload->getGpsLat(), $upload->getGpsLng(), $pinLat, $pinLng), $pinLat, $pinLng);
+            }
             $this->events->append($upload->getId(), (int) $by->getId(), MediaAction::Claimed);
         }
     }

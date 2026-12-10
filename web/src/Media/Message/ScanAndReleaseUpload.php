@@ -19,6 +19,8 @@ final readonly class ScanAndReleaseUpload
         public string $mediaId,
         public ?float $pinLat = null,
         public ?float $pinLng = null,
+        /** Sent by the Scout app: its coordinates go at the check, not at the claim. */
+        public bool $fromApp = false,
     ) {
     }
 }

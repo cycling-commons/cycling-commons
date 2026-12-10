@@ -136,6 +136,10 @@ final readonly class ScoutInbox
             );
             foreach ($photos as $photo) {
                 $photo->holdForScoutDraft($id);
+                // A photo-only draft's pin is the photo's own spot: a distance to it says nothing.
+                if (null === $tag) {
+                    $photo->resolveGps(null, null, null);
+                }
                 if (null !== $description) {
                     $photo->setAltText($description);
                 }

@@ -273,6 +273,12 @@ them. A row **claimed while it was still quarantined** has already been through
 not filled yet - so the handler computes `gps_distance_m` itself, from the
 submission's own pin, and the coordinates never reach the database at all.
 
+A **Scout app photo** (scout-app-link.md section 4.1) can wait 14 days in the
+rider's inbox, so the worker destroys its coordinates at the check: the
+distance is to the point the app sent, and the claim keeps it (a claim only
+measures a row that still holds coordinates). A photo in a photo-only draft
+keeps no distance at all, because that draft's pin is the photo's own spot.
+
 Four further columns exist, each forced by a rule §6 states rather than by a
 design preference of its own:
 

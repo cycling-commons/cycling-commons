@@ -51,7 +51,7 @@ final readonly class PhotoIntake
      *
      * @throws PhotoRefused
      */
-    public function accept(User $user, ConsentRecord $consent, mixed $file, ?float $pinLat, ?float $pinLng, ?float $bearingDeg = null): MediaUpload
+    public function accept(User $user, ConsentRecord $consent, mixed $file, ?float $pinLat, ?float $pinLng, ?float $bearingDeg = null, bool $fromApp = false): MediaUpload
     {
         if (!$file instanceof UploadedFile) {
             throw new PhotoRefused('missing_file');
@@ -108,7 +108,7 @@ final readonly class PhotoIntake
         $this->em->flush();
 
         // After flush: dispatch before commit races a worker that cannot find the row.
-        $this->bus->dispatch(new ScanAndReleaseUpload($mediaId->toRfc4122(), $pinLat, $pinLng));
+        $this->bus->dispatch(new ScanAndReleaseUpload($mediaId->toRfc4122(), $pinLat, $pinLng, $fromApp));
 
         return $upload;
     }

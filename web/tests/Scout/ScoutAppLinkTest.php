@@ -9,9 +9,11 @@ namespace App\Tests\Scout;
 use App\Entity\User;
 use App\Media\ConsentService;
 use App\Media\Entity\MediaUpload;
+use App\Media\Message\ScanAndReleaseUpload;
 use App\Scout\Inbox\ScoutInbox;
 use App\Scout\Link\OAuthServer;
 use App\Scout\Link\ScoutLinkDeletionHook;
+use App\Tests\Media\ExifFixture;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -28,6 +30,8 @@ use Symfony\Component\Uid\Uuid;
  */
 final class ScoutAppLinkTest extends WebTestCase
 {
+    use ExifFixture;
+
     private const string CLIENT = 'scout-android-staging';
     private const string REDIRECT = 'org.cyclingcommons.scout.staging://oauth/callback';
     private const string VERIFIER = 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk-long-enough';
@@ -111,11 +115,14 @@ final class ScoutAppLinkTest extends WebTestCase
             SQL);
     }
 
-    private function photoFile(): UploadedFile
+    private function photoFile(bool $withGps = false): UploadedFile
     {
         $image = new \Imagick();
         $image->newImage(1200, 900, 'green');
         $image->setImageFormat('jpeg');
+        if ($withGps) {
+            $image->profileImage('exif', self::exifProfile());
+        }
         $path = tempnam(sys_get_temp_dir(), 'ccapp').'.jpeg';
         $image->writeImage($path);
         $image->clear();
@@ -464,6 +471,44 @@ final class ScoutAppLinkTest extends WebTestCase
         self::assertSame(0, (int) $this->db()->fetchOne('SELECT COUNT(*) FROM scout_draft WHERE id = :id', ['id' => $draftId]));
         $em->clear();
         self::assertNull($em->find(MediaUpload::class, Uuid::fromString($photoId)));
+    }
+
+    public function testAnAppPhotoKeepsOnlyItsDistanceAfterTheCheck(): void
+    {
+        $this->seedContinentChain();
+        $user = $this->rider('appgps');
+        static::getContainer()->get(ConsentService::class)->record($user);
+        $token = (string) $this->signIn($user)['access_token'];
+        $this->client->request('POST', '/v1/photos', ['lat' => '50.47', 'lon' => '5.86'], ['photo' => $this->photoFile(true)],
+            ['HTTP_AUTHORIZATION' => 'Bearer '.$token, 'HTTP_IDEMPOTENCY_KEY' => str_repeat('b', 64)]);
+        self::assertResponseStatusCodeSame(202);
+        $photoId = (string) $this->json()['id'];
+
+        $transport = static::getContainer()->get('messenger.transport.async');
+        foreach ($transport->get() as $envelope) {
+            $message = $envelope->getMessage();
+            self::assertInstanceOf(ScanAndReleaseUpload::class, $message);
+            self::assertTrue($message->fromApp);
+            static::getContainer()->get('test.media.release_handler')($message);
+            $transport->ack($envelope);
+        }
+
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->clear();
+        $photo = $em->find(MediaUpload::class, Uuid::fromString($photoId));
+        self::assertInstanceOf(MediaUpload::class, $photo);
+        self::assertNull($photo->getGpsLat(), 'the coordinates never wait in the inbox');
+        self::assertNull($photo->getGpsLng());
+        self::assertGreaterThan(2000, $photo->getGpsDistanceM());
+        self::assertLessThan(3000, $photo->getGpsDistanceM());
+
+        // A photo-only draft puts the place at the photo's spot: no distance stays.
+        $this->postDraft($token, ['lat' => 50.47, 'lon' => 5.86, 'title' => 'Wood', 'photo_ids' => [$photoId]]);
+        self::assertResponseStatusCodeSame(201);
+        $em->clear();
+        $photo = $em->find(MediaUpload::class, Uuid::fromString($photoId));
+        self::assertInstanceOf(MediaUpload::class, $photo);
+        self::assertNull($photo->getGpsDistanceM());
     }
 
     public function testOldDraftsAreSweptAndAccountRemovalForgetsAll(): void
