@@ -75,6 +75,13 @@ final class DateDisplayExtensionTest extends TestCase
         self::assertStringContainsString('août', $this->extension(DateFormat::Long, 'fr')->date(self::WHEN));
     }
 
+    public function testTheWrittenOutFormatIsDayMonthYearAndAListRowShortensTheMonth(): void
+    {
+        self::assertSame('1 August 2026', $this->extension(DateFormat::Long, 'en')->date(self::WHEN));
+        self::assertSame('1 Aug 2026', $this->extension(DateFormat::Long, 'en')->date(self::WHEN, true));
+        self::assertSame('1 augustus 2026', $this->extension(DateFormat::Long, 'nl')->date(self::WHEN));
+    }
+
     /**
      * The complaint this feature exists for: a Dutch reader should not be
      * handed 2026-08-01 by default.

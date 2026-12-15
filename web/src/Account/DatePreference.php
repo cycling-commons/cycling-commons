@@ -16,7 +16,7 @@ use Symfony\Bundle\SecurityBundle\Security;
  * `js/cc-dates.js`; all three read the preference through this one answer, so
  * a rider who picks 01-08-2026 reads 01-08-2026 everywhere.
  *
- * A null pattern means "the locale decides", which is what Auto and Long are.
+ * A null pattern means "the locale decides", which is what Auto is.
  *
  * @see docs/specs/account-and-auth.md §9
  *

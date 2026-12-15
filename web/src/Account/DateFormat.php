@@ -22,23 +22,19 @@ enum DateFormat: string
     case Dmy = 'dmy';
     /** 08/01/2026 */
     case Mdy = 'mdy';
-    /** 1 August 2026 — month name in the reader's language. */
+    /** 1 August 2026: a fixed order, the month name in the reader's language. */
     case Long = 'long';
 
-    /** ICU pattern, or null when Auto/Long should use the locale. */
-    public function pattern(): ?string
+    /** ICU pattern, or null when Auto should use the locale. `$short` (a row in a list) shortens the month name: 1 Aug 2026. */
+    public function pattern(bool $short = false): ?string
     {
         return match ($this) {
-            self::Auto, self::Long => null,
+            self::Auto => null,
+            self::Long => $short ? 'd MMM y' : 'd MMMM y',
             self::Ymd => 'yyyy-MM-dd',
             self::Dmy => 'dd-MM-yyyy',
             self::Mdy => 'MM/dd/yyyy',
         };
-    }
-
-    public function localeDateStyle(): int
-    {
-        return self::Long === $this ? \IntlDateFormatter::LONG : \IntlDateFormatter::MEDIUM;
     }
 
     public function labelKey(): string

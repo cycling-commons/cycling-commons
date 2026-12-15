@@ -1680,7 +1680,9 @@ independent: plenty of people read a site in English and still expect
 the format from the interface language would give those riders no way to say
 so. `auto` is the default and means "whatever suits the language I am reading";
 the other four are explicit and mean the same thing in every locale: the
-pattern is fixed, only month **names** localise.
+pattern is fixed, only month **names** localise. `long` is `d MMMM y`:
+1 August 2026, 1 augustus 2026. A row in a list or table (`cc_date(true)`)
+shortens the month name: 1 Aug 2026.
 
 `App\Account\TimeFormat`: `auto | h24 | h12`, on `users.time_format`, is a
 **second, independent** preference, never derived from the date order

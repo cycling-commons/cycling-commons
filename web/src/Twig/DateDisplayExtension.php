@@ -55,10 +55,7 @@ final class DateDisplayExtension extends AbstractExtension
             return '';
         }
 
-        $format = $this->preference();
-        $pattern = $format->pattern();
-
-        return $this->formatter(self::dateStyle($format, $short), \IntlDateFormatter::NONE, $pattern)
+        return $this->formatter(\IntlDateFormatter::MEDIUM, \IntlDateFormatter::NONE, $this->preference()->pattern($short))
             ->format($when) ?: '';
     }
 
@@ -70,21 +67,20 @@ final class DateDisplayExtension extends AbstractExtension
             return '';
         }
 
-        $date = $this->preference();
         $time = $this->timePreference();
         // A moment in time reads in the reader's zone; a visitor reads UTC.
         $user = $this->security->getUser();
         $zone = $user instanceof User ? $user->effectiveTimeZone() : 'UTC';
-        $datePattern = $date->pattern();
+        $datePattern = $this->preference()->pattern($short);
         $timePattern = $time->pattern();
 
         if (null === $datePattern && null === $timePattern) {
-            return $this->formatter(self::dateStyle($date, $short), \IntlDateFormatter::SHORT, null, $zone)->format($when) ?: '';
+            return $this->formatter(\IntlDateFormatter::MEDIUM, \IntlDateFormatter::SHORT, null, $zone)->format($when) ?: '';
         }
 
         $datePart = null !== $datePattern
             ? $this->formatter(\IntlDateFormatter::NONE, \IntlDateFormatter::NONE, $datePattern, $zone)->format($when)
-            : $this->formatter(self::dateStyle($date, $short), \IntlDateFormatter::NONE, null, $zone)->format($when);
+            : $this->formatter(\IntlDateFormatter::MEDIUM, \IntlDateFormatter::NONE, null, $zone)->format($when);
 
         $timePart = null !== $timePattern
             ? $this->formatter(\IntlDateFormatter::NONE, \IntlDateFormatter::NONE, $timePattern, $zone)->format($when)
@@ -120,12 +116,6 @@ final class DateDisplayExtension extends AbstractExtension
         return null === $when
             ? ''
             : ($this->formatter(\IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'LLLL yyyy')->format($when) ?: '');
-    }
-
-    /** The locale style for a format; a short row never spells the month out. */
-    private static function dateStyle(DateFormat $format, bool $short): int
-    {
-        return $short ? \IntlDateFormatter::MEDIUM : $format->localeDateStyle();
     }
 
     private function preference(): DateFormat

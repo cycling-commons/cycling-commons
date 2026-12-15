@@ -61,3 +61,8 @@ test('every page hands the script the zone and, while automatic, how to report',
   assert.match(map, /timeZone: app\.user\.timeZone \?\? null/);
   assert.match(map, /csrf_token\('time-zone'\)/);
 });
+
+test('the long format is day, month name, year in every language', () => {
+  assert.equal(load({ format: 'long', time: 'h24', locale: 'en', timeZone: 'Europe/Amsterdam' }).window.ccDate(WHEN), '1 August 2026');
+  assert.equal(load({ format: 'long', time: 'h24', locale: 'nl', timeZone: 'Europe/Amsterdam' }).window.ccDate(WHEN), '1 augustus 2026');
+});

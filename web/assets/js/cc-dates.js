@@ -43,7 +43,7 @@
       case 'ymd':  return y + '-' + m + '-' + day;
       case 'dmy':  return day + '-' + m + '-' + y;
       case 'mdy':  return m + '/' + day + '/' + y;
-      case 'long': return intl(d, { year: 'numeric', month: 'long', day: 'numeric' });
+      case 'long': return p.d + ' ' + intl(d, { month: 'long' }) + ' ' + y;
       default:     return intl(d, { year: 'numeric', month: 'short', day: 'numeric' });
     }
   }
