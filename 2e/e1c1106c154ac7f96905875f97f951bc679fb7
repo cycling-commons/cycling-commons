@@ -1,0 +1,31 @@
+web/assets/js/cc-dates.js
+  s_10dffe8924b77b::t_a6209e06138543 46
+web/tests/Twig/DateDisplayExtensionTest.php
+  s_10dffe8924b77b::t_179ead9482a15c 78-84
+web/tests/js/cc-dates-zone.test.cjs
+  s_10dffe8924b77b::t_179ead9482a15c 64-68
+docs/specs/account-and-auth.md
+  s_10dffe8924b77b::t_9e15f65c13a7a3 1683-1685
+web/src/Account/DateFormat.php
+  s_10dffe8924b77b::t_a6209e06138543 25,28-29,32-33
+web/src/Account/DatePreference.php
+  s_10dffe8924b77b::t_235c6837acd717 19
+web/src/Twig/DateDisplayExtension.php
+  s_10dffe8924b77b::t_eb8df7b2f87043 58,74,78,83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ee1c1106c154ac7f96905875f97f951bc679fb7",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
