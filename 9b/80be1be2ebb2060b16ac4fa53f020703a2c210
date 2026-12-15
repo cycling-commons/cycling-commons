@@ -1,0 +1,148 @@
+web/translations/messages.fr.yaml
+  s_10dffe8924b77b::t_7989cd5ebcd9a3 1700-1701,1709
+  s_10dffe8924b77b::t_95d60f907bd55c 1702-1708
+  s_10dffe8924b77b::t_7e6b67cfe8f1c6 5113,5119,5121
+  s_10dffe8924b77b::t_54b97d7efa26e7 1710,1712
+  s_10dffe8924b77b::t_e9a100da02ac70 1711
+web/assets/map/coverage.js
+  s_10dffe8924b77b::t_bd56942f2aae8f 16,344-346
+web/translations/messages.es.yaml
+  s_10dffe8924b77b::t_7989cd5ebcd9a3 2331-2332,2340
+  s_10dffe8924b77b::t_95d60f907bd55c 2333-2339
+  s_10dffe8924b77b::t_54b97d7efa26e7 2341,2343
+  s_10dffe8924b77b::t_e9a100da02ac70 2342
+  s_10dffe8924b77b::t_7e6b67cfe8f1c6 5144,5150,5152
+web/translations/messages.en.yaml
+  s_10dffe8924b77b::t_7989cd5ebcd9a3 2324-2325,2333
+  s_10dffe8924b77b::t_95d60f907bd55c 2326-2332
+  s_10dffe8924b77b::t_54b97d7efa26e7 2334,2336
+  s_10dffe8924b77b::t_7e6b67cfe8f1c6 5135,5141,5143
+  s_10dffe8924b77b::t_e9a100da02ac70 2335
+web/tests/js/station-parking.test.mjs
+  s_10dffe8924b77b::t_4b80f2fe71a546 10-14,18-30,33-39,42,48-50
+  s_10dffe8924b77b::t_e9a100da02ac70 15
+  s_10dffe8924b77b::t_7e332671908775 1-9,16-17,31-32,40-41,43-47,51
+web/tests/Contribution/ImproveBindingTest.php
+  s_10dffe8924b77b::t_7889c8b6f4a07f 318-329,331-345
+  s_10dffe8924b77b::t_7f1dfaf087af93 330
+docs/specs/coverage-provider.md
+  s_10dffe8924b77b::t_0c2d9d862ef142 1384-1388
+  s_10dffe8924b77b::t_ab43de0677d0a3 204,404-406
+  s_10dffe8924b77b::t_36106440e4a868 205-206,284-285,390-395,397-398,414-418,1211,1213,1223
+  s_10dffe8924b77b::t_cb4be1bc0ca229 402,407-413
+  s_10dffe8924b77b::t_3a71cad3fbc033 1212,1389
+  s_10dffe8924b77b::t_95d60f907bd55c 1214-1222
+  s_10dffe8924b77b::t_d6d589742ae87e 396,399-401,403
+  s_10dffe8924b77b::t_63a1f70c120f85 199,201
+web/src/Coverage/TrainBikeRules.php
+  s_10dffe8924b77b::t_046a3f1f5f51d9 42-63,110-118
+  s_10dffe8924b77b::t_2a90fa492f8c74 119
+docs/specs/edit-items/F-getting-there.md
+  s_10dffe8924b77b::t_ab43de0677d0a3 36-47,55
+  s_10dffe8924b77b::t_95d60f907bd55c 32-34
+  s_10dffe8924b77b::t_36106440e4a868 25,31,35
+web/assets/map/drawer.js
+  s_10dffe8924b77b::t_bd56942f2aae8f 21,288-290
+pipeline/tests/test_parse.py
+  s_10dffe8924b77b::t_e9a100da02ac70 336,338-340
+  s_10dffe8924b77b::t_f4d770c5e01565 343-352
+  s_10dffe8924b77b::t_2f154151dd1647 261-290,294-298,301,303-325
+  s_10dffe8924b77b::t_ffd585684407bd 291
+  s_10dffe8924b77b::t_ff49b24835dbf2 328-335,337
+  s_10dffe8924b77b::t_e7d58396540042 292-293,299-300,302,326-327,341-342
+web/translations/messages.nl.yaml
+  s_10dffe8924b77b::t_e9a100da02ac70 1713
+  s_10dffe8924b77b::t_7989cd5ebcd9a3 1702-1703,1711
+  s_10dffe8924b77b::t_7e6b67cfe8f1c6 5117,5123,5125
+  s_10dffe8924b77b::t_54b97d7efa26e7 1712,1714
+  s_10dffe8924b77b::t_95d60f907bd55c 1704-1710
+pipeline/coverage/extract.py
+  s_10dffe8924b77b::t_0292ac396ad802 28-31
+web/src/Form/ImproveType.php
+  s_10dffe8924b77b::t_6476a549210b03 198,233-245
+  s_10dffe8924b77b::t_45b2d25d6aea19 246-247
+web/src/Contribution/CatalogContributionService.php
+  s_10dffe8924b77b::t_6476a549210b03 412-413
+pipeline/tests/test_extract.py
+  s_10dffe8924b77b::t_c04ae3e55bde79 27
+pipeline/coverage/contract.py
+  s_10dffe8924b77b::t_e9a100da02ac70 39
+  s_10dffe8924b77b::t_3290a45672682d 409-411
+  s_10dffe8924b77b::t_118ed85480430f 37,75-88,101,218-233,250
+  s_10dffe8924b77b::t_e84502823892f3 41-42
+  s_10dffe8924b77b::t_174398e1139fcb 38,40,74
+wiki/developers/numbers.md
+  s_10dffe8924b77b::t_2a90fa492f8c74 26-27
+pipeline/osm_filters.py
+  s_10dffe8924b77b::t_3aecc83b5d7ec1 32-35
+wiki/developers/api/openstreetmap-data.md
+  s_10dffe8924b77b::t_74c0eed62b0e90 43-46
+web/src/Catalog/CatalogFormRegistry.php
+  s_10dffe8924b77b::t_191e52fcb2b4aa 184,186
+web/src/Controller/ContributeController.php
+  s_10dffe8924b77b::t_3fcaed4d331b18 222-233,235-237,338-340,373
+  s_10dffe8924b77b::t_52b755c8b03d95 19
+  s_10dffe8924b77b::t_6476a549210b03 234
+  s_10dffe8924b77b::t_aab51f26bd88d7 221
+  s_10dffe8924b77b::t_6dc554610bdce4 220
+web/assets/map/osm-tags.js
+  s_10dffe8924b77b::t_95d60f907bd55c 110,112,115-116,120-136
+  s_10dffe8924b77b::t_e9a100da02ac70 102
+  s_10dffe8924b77b::t_54b97d7efa26e7 103,109,111
+  s_10dffe8924b77b::t_87b94571b5a24c 101,104-108,113-114,117-119,137-138
+pipeline/coverage/parse.py
+  s_10dffe8924b77b::t_e84502823892f3 57-70,254-255,269-270
+  s_10dffe8924b77b::t_5289cd2c4a060c 13-16,23,32,41-52,104-116,121,125-126,133-134,137,148-152,246-251,256-262,271-302,316-318
+  s_10dffe8924b77b::t_e9a100da02ac70 54,252,265
+  s_10dffe8924b77b::t_f4d770c5e01565 119,253
+  s_10dffe8924b77b::t_2a90fa492f8c74 263-264,266-268,303-305
+  s_10dffe8924b77b::t_0bd7ce55c73255 53,55-56,71-72,117-118,120
+web/src/Coverage/CoverageRepository.php
+  s_10dffe8924b77b::t_191e52fcb2b4aa 88
+  s_10dffe8924b77b::t_81db1008028038 85
+  s_10dffe8924b77b::t_e9a100da02ac70 86-87
+pipeline/contract/coverage-contract.json
+  s_10dffe8924b77b::t_6f2f56ce1c8063 348
+  s_10dffe8924b77b::t_e3a49a579001ed 343-345
+  s_10dffe8924b77b::t_0c3bd5e2e8010c 84
+  s_10dffe8924b77b::t_e9a100da02ac70 347
+  s_10dffe8924b77b::t_7a0f661e0cc1b7 346,349
+web/src/Controller/MapController.php
+  s_10dffe8924b77b::t_95d60f907bd55c 485-489
+  s_10dffe8924b77b::t_e9a100da02ac70 490
+  s_10dffe8924b77b::t_a4c007eccede76 979
+web/tests/Contribution/MaterializeFlowTest.php
+  s_10dffe8924b77b::t_90d85fc643ed72 133-154
+web/src/Catalog/StationFormValues.php
+  s_10dffe8924b77b::t_6476a549210b03 39-40,44,53,69,73,93
+  s_10dffe8924b77b::t_0c436aef8aefb2 1-38,41-43,45-52,54-68,70-72,74-92,94-100
+web/tests/Coverage/CoveragePoiDetailTest.php
+  s_10dffe8924b77b::t_42fdbbc0fe23a9 119-141
+web/translations/messages.de.yaml
+  s_10dffe8924b77b::t_54b97d7efa26e7 1715,1717
+  s_10dffe8924b77b::t_e9a100da02ac70 1716
+  s_10dffe8924b77b::t_7e6b67cfe8f1c6 5118,5124,5126
+  s_10dffe8924b77b::t_95d60f907bd55c 1707-1713
+  s_10dffe8924b77b::t_7989cd5ebcd9a3 1705-1706,1714
+wiki/data-catalog.md
+  s_10dffe8924b77b::t_ab43de0677d0a3 327
+  s_10dffe8924b77b::t_f4c94704d28c41 332
+web/tests/Catalog/StationFormValuesTest.php
+  s_10dffe8924b77b::t_90d85fc643ed72 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b80be1be2ebb2060b16ac4fa53f020703a2c210",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
