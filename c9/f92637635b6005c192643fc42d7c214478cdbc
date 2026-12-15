@@ -1,0 +1,42 @@
+web/tests/Twig/DateDisplayExtensionTest.php
+  s_10dffe8924b77b::t_33ea98caecc213 33,47,87-93
+  s_10dffe8924b77b::t_8c728507cfe989 94-95
+web/tests/js/cc-dates-zone.test.cjs
+  s_10dffe8924b77b::t_33ea98caecc213 69-73
+docs/specs/account-and-auth.md
+  s_10dffe8924b77b::t_e52bc005984fd1 1687-1697
+web/src/Controller/Admin/RiderDatedFields.php
+  s_10dffe8924b77b::t_f62f83804d4750 30,33
+web/src/Twig/DateDisplayExtension.php
+  s_10dffe8924b77b::t_13c43a9f5c597f 45,58,74,121-135
+  s_10dffe8924b77b::t_8d64d937eb963b 136
+docs/specs/moderation-and-contribution.md
+  s_10dffe8924b77b::t_e52bc005984fd1 3042-3044
+  s_10dffe8924b77b::t_8ace63af124e94 3045
+web/src/Account/DatePreference.php
+  s_10dffe8924b77b::t_47a4141de82131 11,58-59,61-62,64
+  s_10dffe8924b77b::t_13c43a9f5c597f 20,28,46-47,49
+web/templates/moderate_countries/index.html.twig
+  s_10dffe8924b77b::t_d7b2ab3d63dc02 47,51,55-56
+web/assets/js/cc-dates.js
+  s_10dffe8924b77b::t_13c43a9f5c597f 47
+web/src/Account/DateFormat.php
+  s_10dffe8924b77b::t_05e396db6ef417 77
+  s_10dffe8924b77b::t_13c43a9f5c597f 40-59,70-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c9f92637635b6005c192643fc42d7c214478cdbc",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
