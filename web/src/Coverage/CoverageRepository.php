@@ -82,6 +82,10 @@ final class CoverageRepository
         // harvest writes and OSM never does, so the drawer can say where the
         // answer came from and show its route's facts (coverage-provider.md §3).
         'cc:bicycle_from_route', 'cc:bicycle:fee_from_route', 'cc:ferry_route',
+        // The bike parking the harvest counted round a station: places, spaces
+        // ("+" when a place gives none) and how many are covered, guarded, indoor or lockers (coverage-provider.md §3).
+        'cc:bike_parking', 'cc:bike_parking_capacity', 'cc:bike_parking_covered', 'cc:bike_parking_guarded',
+        'cc:bike_parking_indoor', 'cc:bike_parking_kinds', 'cc:bike_parking_lockers',
         // A ferry route's own facts: `route` tells a ferry from a station, and
         // the drawer words its crossing time, season and toll (`fee` and
         // `opening_hours` are above).

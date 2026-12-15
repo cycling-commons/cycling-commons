@@ -13,7 +13,7 @@ import { openDrawer, renderDrawerBody, osmDrawer, waterDrawer, revealPinAt, plan
 import { offerToRide } from './util.js';
 import { isPicking } from './picking.js';
 import { osmLayers } from './osm-pools.js';
-import { viewDirection, OSM_REF, bikeAccess, ferryFacts, tileTypeLabel, coverageSourceLayers, cyclistLabels } from './osm-tags.js';
+import { viewDirection, OSM_REF, bikeAccess, ferryFacts, tileTypeLabel, coverageSourceLayers, cyclistLabels, stationParking } from './osm-tags.js';
 import { familyConfigured, mountInView, sourceIdFor, ccOfSourceLayer, NO_VALIDATE } from './tile-sources.js';
 
 // Coverage tiles (docs/specs/coverage-provider.md §6). [rail key, lowercase letter]
@@ -341,6 +341,9 @@ export function covProps(key, tp, d){
         p.osmBikes=bikes.answer;
         if(bikes.routes){ p.osmBikesRoutes=bikes.routes; if(d.ferryRoute && d.ferryRoute.name) p.osmBikesRouteName=d.ferryRoute.name; }
       }
+      // The bike parking the harvest counted round a station (coverage-provider.md §3).
+      const parking=stationParking(tags);
+      if(parking) p.osmParking=parking;
       // OSM says nothing about bikes on trains: the rail company's rule the server picked (coverage-provider.md §5).
       if(d.trainRule && d.trainRule.id) p.trainRule=d.trainRule;
       // A ferry route's own crossing facts, or those of the one route a dock

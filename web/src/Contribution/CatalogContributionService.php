@@ -409,7 +409,8 @@ final class CatalogContributionService implements ContributionStubInterface
         $out = [];
         foreach ($attributes as $field => $now) {
             $was = $baseline[$field] ?? null;
-            $out[$field] = ['was' => \is_string($was) && '' !== $was ? $was : null, 'now' => $now];
+            $listed = \is_array($was) && [] !== $was && array_is_list($was);
+            $out[$field] = ['was' => (\is_string($was) && '' !== $was) || $listed ? $was : null, 'now' => $now];
         }
 
         return $out;

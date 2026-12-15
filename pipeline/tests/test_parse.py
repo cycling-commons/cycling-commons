@@ -258,3 +258,95 @@ def test_only_a_ferry_terminal_node_inherits(tmp_path, contract):
 """)
     (station,) = [r for r in rows if r.ref == "node/1"]
     assert station.tags == {"railway": "station"}
+
+
+# A railway station or halt counts the bike parking within 150 m (contract F
+# nearbyParking, coverage-provider.md §3). 0.001 degrees of latitude is 111 m.
+def _station_xml(station_tags, parking, ways=""):
+    """A station node 1 at 52.6450, 5.0546 and one parking node per entry, each
+    `dlat` degrees north of it with its own tags."""
+    nodes = ['<node id="1" version="1" timestamp="2026-06-01T12:00:00Z" lat="52.6450" lon="5.0546">'
+             + "".join(f'<tag k="{k}" v="{v}"/>' for k, v in station_tags.items()) + "</node>"]
+    for i, (dlat, tags) in enumerate(parking, start=10):
+        tag_xml = "".join(f'<tag k="{k}" v="{v}"/>' for k, v in {"amenity": "bicycle_parking", **tags}.items())
+        nodes.append(f'<node id="{i}" version="1" timestamp="2026-06-01T12:00:00Z" '
+                     f'lat="{52.6450 + dlat:.6f}" lon="5.0546">{tag_xml}</node>')
+    return ("<?xml version='1.0' encoding='UTF-8'?><osm version=\"0.6\" generator=\"parking test\">"
+            + "".join(nodes) + ways + "</osm>")
+
+
+def _station(tmp_path, contract, station_tags, parking, ways=""):
+    rows = _parse_xml(tmp_path, contract, _station_xml(station_tags, parking, ways))
+    (station,) = [r for r in rows if r.ref == "node/1"]
+    return station, rows
+
+
+def test_a_station_counts_the_bike_parking_within_150_m(tmp_path, contract):
+    station, rows = _station(tmp_path, contract, {"railway": "station"}, [
+        (0.0005, {"capacity": "2000", "bicycle_parking": "building"}),
+        (0.0010, {"capacity": "400", "covered": "yes"}),
+        (0.0012, {"capacity": "30"}),
+        (0.0020, {"capacity": "9999"}),
+    ])
+    assert station.tags == {"railway": "station", "cc:bike_parking": "3", "cc:bike_parking_capacity": "2430",
+                            "cc:bike_parking_covered": "2", "cc:bike_parking_indoor": "1",
+                            "cc:bike_parking_kinds": "open;covered;indoor"}
+    assert {r.ref for r in rows} == {"node/1"}   # parking is counted, never a row of its own
+
+
+def test_spaces_get_a_plus_when_a_place_does_not_say_and_none_without_any(tmp_path, contract):
+    station, _ = _station(tmp_path, contract, {"railway": "halt"}, [(0.0003, {"capacity": "50"}), (0.0004, {})])
+    assert station.tags == {"railway": "halt", "cc:bike_parking": "2", "cc:bike_parking_capacity": "50+",
+                            "cc:bike_parking_kinds": "open"}
+    station, _ = _station(tmp_path, contract, {"railway": "halt"}, [(0.0003, {"capacity": "lots"})])
+    assert station.tags == {"railway": "halt", "cc:bike_parking": "1", "cc:bike_parking_kinds": "open"}
+
+
+def test_private_parking_and_a_station_with_nothing_near_get_no_parking_tags(tmp_path, contract):
+    station, _ = _station(tmp_path, contract, {"railway": "station"}, [(0.0003, {"access": "private"})])
+    assert station.tags == {"railway": "station"}
+    station, _ = _station(tmp_path, contract, {"railway": "station"}, [(0.0030, {"capacity": "10"})])
+    assert station.tags == {"railway": "station"}
+
+
+def test_only_a_station_or_halt_counts_parking(tmp_path, contract):
+    dock, _ = _station(tmp_path, contract, {"amenity": "ferry_terminal"}, [(0.0003, {"capacity": "10"})])
+    assert dock.tags == {"amenity": "ferry_terminal"}
+
+
+def test_a_parking_area_counts_at_its_centroid(tmp_path, contract):
+    ways = ('<node id="20" version="1" timestamp="2026-06-01T12:00:00Z" lat="52.6455" lon="5.0545"/>'
+            '<node id="21" version="1" timestamp="2026-06-01T12:00:00Z" lat="52.6455" lon="5.0547"/>'
+            '<node id="22" version="1" timestamp="2026-06-01T12:00:00Z" lat="52.6457" lon="5.0546"/>'
+            '<way id="30" version="1" timestamp="2026-06-01T12:00:00Z"><nd ref="20"/><nd ref="21"/><nd ref="22"/>'
+            '<nd ref="20"/><tag k="amenity" v="bicycle_parking"/><tag k="capacity" v="3000"/>'
+            '<tag k="covered" v="yes"/></way>')
+    station, _ = _station(tmp_path, contract, {"railway": "station"}, [], ways)
+    assert station.tags == {"railway": "station", "cc:bike_parking": "1",
+                            "cc:bike_parking_capacity": "3000", "cc:bike_parking_covered": "1",
+                            "cc:bike_parking_kinds": "covered"}
+
+
+def test_guarded_storage_and_lockers_are_counted(tmp_path, contract):
+    station, _ = _station(tmp_path, contract, {"railway": "station"}, [
+        (0.0003, {"capacity": "2000", "bicycle_parking": "building", "supervised": "yes"}),
+        (0.0004, {"capacity": "20", "bicycle_parking": "wall_loops;lockers"}),
+        (0.0005, {"capacity": "10", "bicycle_parking": "lockers"}),
+        (0.0006, {"capacity": "50", "supervised": "no"}),
+        (0.0007, {"capacity": "800", "bicycle_parking": "building"}),
+    ])
+    # The guarded building is not also counted as indoor storage without a guard.
+    assert station.tags == {"railway": "station", "cc:bike_parking": "5", "cc:bike_parking_capacity": "2880",
+                            "cc:bike_parking_covered": "2", "cc:bike_parking_guarded": "1",
+                            "cc:bike_parking_indoor": "1", "cc:bike_parking_lockers": "2",
+                            "cc:bike_parking_kinds": "open;indoor;guarded;lockers"}
+
+
+def test_an_indoor_tag_counts_as_indoor_storage(tmp_path, contract):
+    # Hoorn's NS storage: two-tier racks inside, members only, no bicycle_parking=building.
+    station, _ = _station(tmp_path, contract, {"railway": "station"}, [
+        (0.0005, {"capacity": "500", "bicycle_parking": "two-tier", "covered": "yes", "indoor": "yes", "access": "members"}),
+    ])
+    assert station.tags == {"railway": "station", "cc:bike_parking": "1", "cc:bike_parking_capacity": "500",
+                            "cc:bike_parking_covered": "1", "cc:bike_parking_indoor": "1",
+                            "cc:bike_parking_kinds": "indoor"}

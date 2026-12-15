@@ -195,7 +195,7 @@ final class ImproveType extends AbstractType
                 'multiple' => true,
                 'expanded' => true,
                 'choices' => array_combine($field->choices, $field->choices),
-                'data' => \is_array($current[$field->name] ?? null) ? $current[$field->name] : [],
+                'data' => self::multiData($current[$field->name] ?? null, $field->choices),
             ]),
             FieldKind::Links => $builder->add($field->name, HiddenType::class, [
                 'label' => $field->label,
@@ -228,6 +228,21 @@ final class ImproveType extends AbstractType
                 'constraints' => CatalogFieldConstraints::for($field),
             ]),
         };
+    }
+
+    /**
+     * A multi-choice field's ticks: a stored list, or a single value saved while
+     * the field took one answer. Values the choices no longer hold are dropped.
+     *
+     * @param list<string> $choices
+     *
+     * @return list<string>
+     */
+    private static function multiData(mixed $stored, array $choices): array
+    {
+        $values = \is_array($stored) ? $stored : (\is_string($stored) && '' !== $stored ? [$stored] : []);
+
+        return array_values(array_filter($values, static fn (mixed $v): bool => \is_string($v) && \in_array($v, $choices, true)));
     }
 
     #[\Override]

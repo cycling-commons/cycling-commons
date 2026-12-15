@@ -16,6 +16,7 @@ use App\Catalog\LocationMode;
 use App\Catalog\PlaceKind;
 use App\Catalog\RoadType;
 use App\Catalog\ServiceKind;
+use App\Catalog\StationFormValues;
 use App\Catalog\SubmissionType;
 use App\Catalog\SurfaceVocabulary;
 use App\Community\ItemConfirmationService;
@@ -217,6 +218,24 @@ final class ContributeController extends AbstractController
     }
 
     /**
+     * The parking and bike answer a Getting there place's drawer showed, as form values.
+     *
+     * @param array<string, mixed> $poi a CoverageRepository::detail() payload
+     *
+     * @return array<string, string|list<string>>
+     */
+    private static function stationValues(array $poi): array
+    {
+        $tags = $poi['tags'] ?? null;
+        $rule = $poi['trainRule'] ?? null;
+
+        return StationFormValues::of(
+            \is_array($tags) ? $tags : ($tags instanceof \stdClass ? (array) $tags : []),
+            \is_array($rule) && \is_string($rule['id'] ?? null) ? $rule['id'] : null,
+        );
+    }
+
+    /**
      * The OSM values the map handed the wizard, in the form's own vocabulary.
      *
      * Read from the query rather than re-fetched: the map already has the tile
@@ -316,6 +335,9 @@ final class ContributeController extends AbstractController
                 $current[$field->name] = $value;
             }
         }
+        // A station or dock opens on the parking and bike answer its drawer showed (edit-items/F-getting-there.md).
+        $shown = ItemType::GettingThere === $type && null !== $poi ? self::stationValues($poi) : [];
+        $current += $shown;
 
         $form = $this->createForm(ImproveType::class, null, [
             'catalog_type' => $type,
@@ -348,7 +370,7 @@ final class ContributeController extends AbstractController
                        blank road (owner-reported 2026-08-31). Mapped through
                        the same vocabularies the form offers, so an OSM value we
                        cannot express is simply absent rather than guessed. */
-                    '_osm_was' => self::osmBaseline($request),
+                    '_osm_was' => self::osmBaseline($request) + $shown,
                     // The curator's OSM answer, under the service's own key so
                     // it cannot be confused with `_osm_ref`, which says this
                     // place IS that object and carries the dedupe rules.

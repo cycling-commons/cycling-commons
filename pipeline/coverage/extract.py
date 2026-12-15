@@ -25,6 +25,10 @@ def selector_expressions(contract: Contract) -> list[str]:
             expr = f"nw/{sel.tag}"   # Selector.tag is already "key=value"
             if expr not in exprs:
                 exprs.append(expr)
+    # The bike parking a station counts (parse.py) rides the same pass.
+    for spec in contract.letters.values():
+        if spec.nearby_parking and (expr := f"nw/{spec.nearby_parking.tag}") not in exprs:
+            exprs.append(expr)
     return exprs
 
 

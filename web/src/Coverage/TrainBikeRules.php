@@ -39,6 +39,28 @@ final class TrainBikeRules
         'si_sz' => ['by' => 'Slovenske železnice', 'url' => 'https://potniski.sz.si/en/useful-information/take-your-bike-on-the-train/'],
     ];
 
+    /**
+     * Rule id => [Bikes on board, Bike ticket needed?] in the Getting there
+     * form's choices. Null where the rule differs by train, so no one choice is true.
+     */
+    private const array FORM_ANSWERS = [
+        'nl_ns' => ['Restricted at peak', 'Yes'],
+        'nl_arriva' => ['Restricted at peak', 'Yes'],
+        'nl_keolis' => ['Restricted at peak', 'Yes'],
+        'be_sncb' => ['Allowed with supplement', 'Yes'],
+        'de_db' => ['Allowed with supplement', 'Yes'],
+        'fr_sncf' => [null, null],
+        'lu_cfl' => ['Allowed, free', 'No'],
+        'gb_nr' => [null, null],
+        'ie_ir' => [null, null],
+        'ch_sbb' => ['Allowed with supplement', 'Yes'],
+        'at_oebb' => ['Allowed with supplement', 'Yes'],
+        'it_trenitalia' => ['Allowed with supplement', 'Yes'],
+        'es_renfe' => [null, null],
+        'pt_cp' => ['Allowed, free', 'No'],
+        'si_sz' => ['Allowed with supplement', 'Yes'],
+    ];
+
     /** Country code => the rule of its main rail company. Liechtenstein's line is ÖBB's, Monaco's is SNCF's. */
     private const array COUNTRY = [
         'NL' => 'nl_ns', 'BE' => 'be_sncb', 'DE' => 'de_db', 'FR' => 'fr_sncf', 'MC' => 'fr_sncf', 'LU' => 'lu_cfl',
@@ -84,5 +106,15 @@ final class TrainBikeRules
         }
 
         return null === $id ? null : ['id' => $id] + self::RULES[$id];
+    }
+
+    /**
+     * A rule as [Bikes on board, Bike ticket needed?] form answers.
+     *
+     * @return array{0: string|null, 1: string|null}
+     */
+    public static function formAnswers(string $id): array
+    {
+        return self::FORM_ANSWERS[$id] ?? [null, null];
     }
 }

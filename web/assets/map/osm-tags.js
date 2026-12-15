@@ -98,6 +98,44 @@ export function bikeAccess(tags){
   return {answer, routes:Math.max(routes, 1)};
 }
 
+/* The bike parking the harvest counted round a station (docs/specs/coverage-provider.md §3):
+   {places, spaces, atLeast, covered, guarded, indoor, lockers}, or null when it counted none. `spaces`
+   is null when no place gives a number; `atLeast` when some places do not. */
+export function stationParking(tags){
+  const t = tags || {};
+  const places = Number.parseInt(String(t['cc:bike_parking'] ?? ''), 10);
+  if(!(places > 0)) return null;
+  const cap = String(t['cc:bike_parking_capacity'] ?? '').trim().match(/^(\d+)(\+?)$/);
+  const count = key => { const n = Number.parseInt(String(t[key] ?? ''), 10); return n > 0 ? Math.min(n, places) : 0; };
+  const kinds = String(t['cc:bike_parking_kinds'] ?? '').split(';').map(k => k.trim()).filter(Boolean);
+  return {places, spaces: cap ? Number(cap[1]) : null, atLeast: !!(cap && cap[2]), covered: count('cc:bike_parking_covered'),
+    guarded: count('cc:bike_parking_guarded'), indoor: count('cc:bike_parking_indoor'), lockers: count('cc:bike_parking_lockers'), kinds};
+}
+
+/* The parking row in words, secure kinds first, from D's strings:
+   "Indoor storage · also 6 rack areas, some covered · 2,816 spaces in all", or "Racks only: 3 places · 450 spaces". */
+export function stationParkingText(parking, D, lang){
+  if(!parking) return null;
+  const fill = (s, n) => String(s).replace('{n}', Number(n).toLocaleString(lang || undefined));
+  const secure = [parking.guarded && D.parkingGuarded, parking.indoor && D.parkingIndoor, parking.lockers && D.parkingLockers].filter(Boolean);
+  const racks = Math.max(0, parking.places - parking.guarded - parking.indoor - parking.lockers);
+  const kinds = parking.kinds || [];
+  const roof = kinds.includes('covered') ? (kinds.includes('open') ? D.parkingSomeCovered : D.parkingAllCovered) : null;
+  const parts = [...secure];
+  if(racks){
+    const rackWords = secure.length ? fill(racks === 1 ? D.parkingAlsoOneRack : D.parkingAlsoRacks, racks)
+      : fill(racks === 1 ? D.parkingRacksOnlyOne : D.parkingRacksOnly, racks);
+    parts.push(roof ? rackWords + ', ' + roof : rackWords);
+  }
+  if(parking.spaces != null){
+    const inAll = secure.length && racks;
+    parts.push(fill(inAll ? (parking.atLeast ? D.parkingSpacesInAllAtLeast : D.parkingSpacesInAll)
+      : (parking.atLeast ? D.parkingSpacesAtLeast : D.parkingSpaces), parking.spaces));
+  }
+  const line = parts.join(' · ');
+  return line ? line.charAt(0).toLocaleUpperCase(lang || undefined) + line.slice(1) : null;
+}
+
 /* Where an inherited answer came from, in words: "from the ferry {name}" for
    one named route, else "via its ferry route(s)". Null for the dock's own tag.
    `words` = {one, route, routes} from the drawer strings. */

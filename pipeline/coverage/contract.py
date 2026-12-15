@@ -34,6 +34,12 @@ TILE_DERIVED_TAG_KEYS = frozenset({
 # can say where the answer came from. An OSM tag under that prefix is dropped.
 DERIVED_TAG_PREFIX = "cc:"
 ROUTE_INHERITED_TAG_KEYS = frozenset({"cc:bicycle:fee_from_route", "cc:bicycle_from_route", "cc:ferry_route"})
+# What a station gets from the bike parking around it (coverage-provider.md §3):
+# how many places, their spaces (a trailing "+" when some places do not say),
+# how many are covered, guarded, indoor storage without a guard, and lockers.
+PARKING_TAG_KEYS = frozenset({"cc:bike_parking", "cc:bike_parking_capacity", "cc:bike_parking_covered",
+                              "cc:bike_parking_guarded", "cc:bike_parking_indoor", "cc:bike_parking_kinds",
+                              "cc:bike_parking_lockers"})
 
 
 @dataclass(frozen=True)
@@ -66,6 +72,21 @@ class NearWay:
 
 
 @dataclass(frozen=True)
+class NearbyParking:
+    """Bike parking counted around a letter's stations (coverage-provider.md §3).
+
+    Objects tagged `tag` within `within_m` of a point matching one of
+    `stations` give that point the PARKING_TAG_KEYS.
+    """
+
+    tag: str
+    key: str
+    value: str
+    within_m: float
+    stations: list[str]
+
+
+@dataclass(frozen=True)
 class LetterSpec:
     selectors: list[Selector]
     tile_props: list[str]  # per-letter extras only; ref/n/t are implicit
@@ -77,6 +98,7 @@ class LetterSpec:
     # are all in its list: a Stolperstein or a plaque is a memorial, not a place
     # to ride to (docs/specs/coverage-provider.md §3). None: no such rule.
     exclude_tag_values: dict[str, list[str]] | None = None
+    nearby_parking: NearbyParking | None = None
 
 
 @dataclass(frozen=True)
@@ -193,6 +215,22 @@ def _exclude_tag_values(letter: str, entry: object) -> dict[str, list[str]] | No
     return {key: sorted(values) for key, values in sorted(entry.items())}
 
 
+def _nearby_parking(letter: str, entry: object) -> NearbyParking | None:
+    if entry is None:
+        return None
+    if not isinstance(entry, dict) or set(entry) != {"tag", "withinM", "stations"}:
+        raise ValueError(f"letter {letter}: nearbyParking must be {{tag, withinM, stations}}, got {entry!r}")
+    key, eq, value = str(entry["tag"]).partition("=")
+    within = entry["withinM"]
+    stations = entry["stations"]
+    if not key or not eq or not value or not isinstance(within, (int, float)) or within <= 0 \
+            or not isinstance(stations, list) or not stations \
+            or not all(isinstance(s, str) and "=" in s for s in stations):
+        raise ValueError(f"letter {letter}: malformed nearbyParking {entry!r}")
+    return NearbyParking(tag=f"{key}={value}", key=key, value=value, within_m=float(within),
+                         stations=sorted(stations))
+
+
 def load_contract(path: pathlib.Path = CONTRACT_PATH) -> Contract:
     """Parse + validate the contract file; raises ValueError on any drift."""
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -209,6 +247,7 @@ def load_contract(path: pathlib.Path = CONTRACT_PATH) -> Contract:
             near_way=_near_way(letter, spec.get("nearWay")),
             name_or_tags=_name_or_tags(letter, spec.get("nameOrTags")),
             exclude_tag_values=_exclude_tag_values(letter, spec.get("excludeTagValues")),
+            nearby_parking=_nearby_parking(letter, spec.get("nearbyParking")),
         )
         for letter, spec in raw["letters"].items()
     }
@@ -367,6 +406,9 @@ def load_contract(path: pathlib.Path = CONTRACT_PATH) -> Contract:
         raise ValueError(
             f"storedTagKeys drops inherited key(s) {missing}: parse.py writes them on a "
             "ferry dock and the F excludeTagValues rule reads them")
+    if any(spec.nearby_parking for spec in letters.values()) and (missing := sorted(PARKING_TAG_KEYS - set(stored))):
+        raise ValueError(
+            f"storedTagKeys drops parking key(s) {missing}: parse.py writes them on a station")
 
     # A required tag the cache never stores could never be present, so the rule
     # would drop every unnamed point without saying why.

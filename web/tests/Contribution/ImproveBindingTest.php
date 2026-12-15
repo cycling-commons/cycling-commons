@@ -315,6 +315,34 @@ final class ImproveBindingTest extends WebTestCase
         self::assertNull($changes['segment']['was'], 'nobody had said anything about the shape');
     }
 
+    public function testAStationsTickedParkingIsItsBaseline(): void
+    {
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $service = static::getContainer()->get(\App\Service\ContributionStubInterface::class);
+
+        $rider = (new User())->setEmail('station-baseline@test.test');
+        $rider->setPassword('x');
+        $em->persist($rider);
+        $em->flush();
+
+        $receipt = $service->submit('add', [
+            'type' => 'getting-there',
+            '_osm_ref' => 'node/999124',
+            '_osm_was' => ['bikeParking' => ['Open racks', 'Covered racks'], 'bikesOnBoard' => 'Restricted at peak'],
+            'details' => ['name' => 'Baseline Station', 'bikeParking' => ['Open racks', 'Indoor storage'], 'bikesOnBoard' => 'Restricted at peak'],
+            'extras' => [],
+            'lat' => '52.6', 'lng' => '5.1',
+        ], $rider);
+
+        $sub = $em->getRepository(Submission::class)->find((int) $receipt->submissionId);
+        self::assertNotNull($sub);
+        $changes = $sub->getChanges();
+        self::assertSame(['Open racks', 'Covered racks'], $changes['bikeParking']['was'] ?? null);
+        self::assertSame(['Open racks', 'Indoor storage'], $changes['bikeParking']['now'] ?? null);
+        self::assertSame('Restricted at peak', $changes['bikesOnBoard']['was'] ?? null);
+    }
+
     /**
      * A revision of a pending NEW item reaches the ITEM, and survives approval.
      *

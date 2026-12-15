@@ -482,6 +482,12 @@ final class MapController extends AbstractController
             'season' => 'd_season', 'ferrySeasonal' => 'd_ferry_seasonal', 'ferryAllYear' => 'd_ferry_all_year', 'serviceHours' => 'd_service_hours',
             'fare' => 'd_fare', 'ferryPaid' => 'd_ferry_paid', 'ferryFree' => 'd_ferry_free', 'ferryBadge' => 'd_ferry_badge',
             'fromFerry' => 'd_from_ferry', 'viaFerryRoute' => 'd_via_ferry_route', 'viaFerryRoutes' => 'd_via_ferry_routes',
+            'parkingRacksOnlyOne' => 'd_parking_racks_only_one', 'parkingRacksOnly' => 'd_parking_racks_only',
+            'parkingAlsoOneRack' => 'd_parking_also_one_rack', 'parkingAlsoRacks' => 'd_parking_also_racks',
+            'parkingSomeCovered' => 'd_parking_some_covered', 'parkingAllCovered' => 'd_parking_all_covered',
+            'parkingSpaces' => 'd_parking_spaces', 'parkingSpacesAtLeast' => 'd_parking_spaces_at_least',
+            'parkingSpacesInAll' => 'd_parking_spaces_in_all', 'parkingSpacesInAllAtLeast' => 'd_parking_spaces_in_all_at_least',
+            'parkingGuarded' => 'd_parking_guarded', 'parkingIndoor' => 'd_parking_indoor', 'parkingLockers' => 'd_parking_lockers',
             'trainRuleSource' => 'd_train_rule_source',
             'status' => 'd_status', 'rating' => 'd_rating', 'website' => 'd_website', 'potable' => 'd_potable',
             'verify' => 'd_verify', 'distance' => 'd_distance', 'startsAt' => 'd_starts_at',
@@ -970,6 +976,7 @@ final class MapController extends AbstractController
                 // Bikes on board row and a stored value share one label and
                 // the drawer shows one row, not two.
                 'bikesOnBoard' => $t->trans('Bikes on board'),
+                'bikeParking' => $t->trans('Bike parking at station'),
             ] + array_combine(
                 // Each rail company's bike rule, keyed by TrainBikeRules id (coverage-provider.md §5).
                 array_map(static fn (string $id): string => 'trainRule_'.$id, array_keys(TrainBikeRules::RULES)),

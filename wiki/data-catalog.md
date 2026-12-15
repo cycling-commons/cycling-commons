@@ -324,12 +324,12 @@ repeated below.
 - **Form:**
   - *bikes on board* (allowed, free · allowed with supplement · restricted at peak · not allowed)
   - *step-free access?*
-  - *bike parking at the station* (covered racks · open racks · none)
+  - *bike parking at the station*, one or more of: open racks · covered racks · indoor storage · guarded storage · lockers · none (nothing ticked means unknown)
   - *lift or ramp?*
   - *bike ticket needed?*
   - *website*
   - *a note for riders*
-- **OSM:** stations, ferry terminals, bike parking, bike-share docks. A station shows the bikes-on-train rule of its rail company, linked to the company's page
+- **OSM:** stations, ferry terminals, bike parking, bike-share docks. A station shows the bike parking within 150 m, and the bikes-on-train rule of its rail company, linked to the company's page
 - **Design:** ferries (schedule · season · cost · crossing time), tunnels and bridges (allowed? · shuttle? · alternative), ride-start parking and bike-share as kinds of their own; today everything enters through the one station-shaped form
 
 ## G. Shelter, per point

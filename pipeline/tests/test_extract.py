@@ -24,7 +24,7 @@ def test_selector_expressions_cover_contract_nodes_and_ways(contract):
     exprs = selector_expressions(contract)
     contract_tags = {
         sel.tag for spec in contract.letters.values() for sel in spec.selectors
-    }
+    } | {spec.nearby_parking.tag for spec in contract.letters.values() if spec.nearby_parking}
     # Exhaustive: every contract selector maps to exactly ONE expression — a
     # silently dropped selector fails here, not in production coverage data.
     for tag in sorted(contract_tags):

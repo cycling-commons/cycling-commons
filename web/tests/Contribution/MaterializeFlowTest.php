@@ -130,6 +130,28 @@ final class MaterializeFlowTest extends WebTestCase
         self::assertSame(['', 'camp', 'chalet', 'guest_house', 'apartment', 'hostel', 'hotel'], \array_slice($values, 0, 7));
     }
 
+    public function testAnOsmStationOpensTheWizardOnWhatItsDrawerShows(): void
+    {
+        // The parking kinds round the station tick their boxes; NS's rule answers Bikes on board and Bike ticket needed?.
+        $client = static::createClient();
+        $this->loginFreshUser($client, 'station');
+        $db = static::getContainer()->get(Connection::class);
+        self::ensureCoverageSchema($db);
+        self::insertCoveragePoi($db, [
+            'ref' => 'node/47077880', 'letter' => 'F', 'name' => 'Hoorn', 'country_code' => 'NL',
+            'tags' => ['railway' => 'station', 'train' => 'yes', 'cc:bike_parking' => '7', 'cc:bike_parking_kinds' => 'open;covered;indoor'],
+            'lat' => 52.645, 'lng' => 5.055,
+        ]);
+
+        $crawler = $client->request('GET', '/improve?ref=node/47077880&type=F&lat=52.645&lng=5.055');
+
+        self::assertResponseIsSuccessful();
+        $ticked = $crawler->filter('input[type="checkbox"][name$="[bikeParking][]"]')->each(static fn ($i) => null !== $i->attr('checked') ? (string) $i->attr('value') : null);
+        self::assertSame(['Open racks', 'Covered racks', 'Indoor storage'], array_values(array_filter($ticked)));
+        self::assertSame('Restricted at peak', $crawler->filter('select[name$="[bikesOnBoard]"] option[selected]')->attr('value'));
+        self::assertSame('Yes', $crawler->filter('select[name$="[bikeTicket]"] option[selected]')->attr('value'));
+    }
+
     public function testUnknownAndMalformedRefsFallBackToTheExplainer(): void
     {
         $client = static::createClient();

@@ -22,14 +22,29 @@ Multimodal access points — stations with bikes-on-train, the gateway to the cl
   ([coverage-provider.md §5](../coverage-provider.md)). A stored Bikes on board
   value on a curated item takes the row's place. OSM carries the tag on ferries,
   not stations: in the Netherlands extract 368 of 580 ferry routes and 28 of 884
-  ferry terminals have it, and no station does. Step-free access, bike parking,
-  lift or ramp and bike ticket have no OSM source in the harvest and stay
-  community fields.
+  ferry terminals have it, and no station does.
 - **Bikes on board from the rail company.** A station or halt (`train=yes`) with no OSM
   answer shows its country's main rail company's rule, or the rule of the
   company its `operator` tag names when that company has its own, with a link
   to the company page ([coverage-provider.md §5](../coverage-provider.md)).
   Metro, tram and funicular stops show none.
+- **Bike parking at station from OSM.** A station or halt shows the bike
+  parking within 150 m, the secure kinds first: guarded storage, indoor
+  storage or lockers, then the rack areas and whether they are covered, then
+  the spaces
+  ([coverage-provider.md §3, §5](../coverage-provider.md)). No parking that
+  close gives no row, never "None". Step-free access and lift or ramp have no
+  OSM source in the harvest and stay community fields.
+- **The form opens on what the drawer shows.** Improving an OSM station or dock
+  ticks the parking kinds found within 150 m (`cc:bike_parking_kinds`), and sets
+  Bikes on board and Bike ticket needed? from the same answer the drawer gives:
+  the place's own `bicycle` tag, else its ferry routes' answer, else the rail
+  company's rule. For NS that is "Restricted at peak" and "Yes". An answer no
+  choice holds stays empty: OSM `bicycle=yes` without `bicycle:fee`, walk your
+  bike, and the SNCF, National Rail, Irish Rail and Renfe rules, which differ
+  by train. These values are the submission's baseline, so the curator sees
+  what the rider changed (`StationFormValues`). A value stored while the
+  parking field took one answer still ticks its box.
 
 ## Edit form
 ### Fix details
@@ -37,7 +52,7 @@ Multimodal access points — stations with bikes-on-train, the gateway to the cl
 |---|---|---|
 | Bikes on board | select(Allowed with supplement / Allowed, free / Restricted at peak / Not allowed) | `[OSM]` |
 | Step-free access | select(Unknown / Yes / No) (wheelchair=) | `[OSM]` |
-| Bike parking at station | select(Unknown / Covered racks / Open racks / None) | `[OSM]` |
+| Bike parking at station | multiselect(Open racks / Covered racks / Indoor storage / Guarded storage / Lockers / None); nothing ticked is unknown | `[OSM]` |
 | Still as mapped? | select(As mapped / Closed / Not there anymore) | `[tap]` |
 | Note | textarea | `[edit]` |
 

@@ -181,9 +181,9 @@ final class CatalogFormRegistry
 
             ItemType::GettingThere => new ItemFieldSet(
                 fields: [
-                    CatalogField::select('bikesOnBoard', 'Bikes on board', ['Allowed with supplement', 'Allowed, free', 'Restricted at peak', 'Not allowed']),
+                    CatalogField::select('bikesOnBoard', 'Bikes on board', StationFormValues::ON_BOARD_CHOICES),
                     CatalogField::select('stepFree', 'Step-free access', self::UNKNOWN_YES_NO),
-                    CatalogField::select('bikeParking', 'Bike parking at station', ['Unknown', 'Covered racks', 'Open racks', 'None']),
+                    CatalogField::multiselect('bikeParking', 'Bike parking at station', StationFormValues::PARKING_CHOICES),
                     CatalogField::select('condition', 'Still as mapped?', self::CONDITION_NO_PARTS),
                     CatalogField::textarea('note', 'Note for riders', 'e.g. which platform for the climbs'),
                 ],

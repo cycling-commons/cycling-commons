@@ -29,6 +29,10 @@ def points(contract: dict) -> list[str]:
             expr = "nw/" + selector["tag"]
             if expr not in exprs:
                 exprs.append(expr)
+    for spec in contract["letters"].values():
+        parking = spec.get("nearbyParking")
+        if parking and "nw/" + parking["tag"] not in exprs:
+            exprs.append("nw/" + parking["tag"])
     return exprs
 
 

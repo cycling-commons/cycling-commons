@@ -196,14 +196,14 @@ The serve-set is six groups:
 | **Display** | 29 | `opening_hours`, `website`, `contact:website`, `url`, `phone`, `contact:phone`, `addr:city`, `addr:street`, `addr:housenumber`, `operator`, `description`, `wheelchair`, `fee`, `capacity`, `ele`, `direction`, `height`, `bicycle`, `bicycle:fee`, `bettundbike`, `bett_and_bike:ref`, `ref:bettundbike`, `award:accueilvelo`, `ref:FR:label`, `label`, `bike_friend`, `duration`, `seasonal`, `toll` | `CoverageRepository::TAG_WHITELIST`: exactly what the drawer renders (§5). `wheelchair`/`drinking_water` also feed tile props (§4) |
 | **Media/reference** | 4 | `wikidata`, `wikipedia`, `image`, `wikimedia_commons` | `image`, `wikimedia_commons` and `wikidata` are in `TAG_WHITELIST`: the drawer links the Commons photo and the Wikidata item, and the media pipeline caches a copy `PhotoValidator` accepts (`FetchCommonsPhotoHandler`, photo-uploads.md §5h). `wikipedia` is stored, not served. Cost: 19 B/row, about 89 MB planet-wide |
 | **Inherited** | 3 | `cc:bicycle_from_route`, `cc:bicycle:fee_from_route`, `cc:ferry_route` | Written by `parse.py`, never read from OSM: what a ferry dock takes from the ferry routes that end at it (§3). In `TAG_WHITELIST`; the drawer says where the answer came from (§5) |
-| **Station** | 2 | `station`, `train` | Tell a train stop from a metro or tram stop for `TrainBikeRules` (§5); stored, not served |
+| **Station** | 9 | `cc:bike_parking`, `cc:bike_parking_capacity`, `cc:bike_parking_covered`, `cc:bike_parking_guarded`, `cc:bike_parking_indoor`, `cc:bike_parking_kinds`, `cc:bike_parking_lockers`, `station`, `train` | The seven `cc:` keys are written by `parse.py`: the bike parking round a station (§3), in `TAG_WHITELIST` for the drawer's parking row (§5) and the Getting there form's ticked parking choices. `station` and `train` tell a train stop from a metro or tram stop for `TrainBikeRules` (§5); stored, not served |
 
-`TAG_WHITELIST` has **39** entries: the 29 display keys, four selectors the
+`TAG_WHITELIST` has **46** entries: the 29 display keys, four selectors the
 drawer also reads (`amenity`, `shop`, `drinking_water`, and `route`, which tells
 a ferry route from a station), three media keys (`image`, `wikimedia_commons`,
-`wikidata`) and the three inherited keys. Those are counted in their own rows,
-so these groups and `check_date` (§4, the `cd` tile prop) sum to
-11 + 2 + 29 + 4 + 3 + 2 + 1 = **52** distinct keys.
+`wikidata`), the three inherited keys and the seven station parking keys. Those
+are counted in their own rows, so these groups and `check_date` (§4, the `cd`
+tile prop) sum to 11 + 2 + 29 + 4 + 3 + 9 + 1 = **59** distinct keys.
 
 `ele`, `direction` and `height` serve the scenic-view letter (P): a place
 carries its altitude, a viewpoint the compass bearing it faces, a waterfall
@@ -281,8 +281,8 @@ displayed, so the keep-set and the display whitelist are one contract, enforced
 from both sides:
 
 - `load_contract()` rejects a `storedTagKeys` that drops a selector key, drops a
-  key `tiles.py::_EXTRA_SQL` reads, drops an inherited `cc:` key, or lists
-  `name`.
+  key `tiles.py::_EXTRA_SQL` reads, drops an inherited or station parking `cc:`
+  key, or lists `name`.
 - `pipeline/tests/test_tiles.py` pins `contract.py::TILE_DERIVED_TAG_KEYS` to the
   keys that SQL actually reads.
 - `web/tests/Catalog/CoverageContractTest.php` asserts
@@ -387,6 +387,35 @@ Per region in `COVERAGE_REGIONS`, independently:
    docks: 447 with an inherited answer, 18 with their own `bicycle` tag and 223
    with a route link only; 636 of them link one route that is in the cache and
    so show its facts.
+   **A railway station or halt counts the bike parking around it.** The F
+   letter's `nearbyParking` rule in the contract (§7) names the parking tag
+   (`amenity=bicycle_parking`), the distance (150 m) and the stations
+   (`railway=station`, `railway=halt`). The points filter keeps the parking
+   objects too, so they ride the same pass; `parse.py` collects every node and
+   way (at its centroid) with that tag, leaves out `access=private` and
+   `access=no`, and adds these keys to each station with parking that close:
+   `cc:bike_parking` (how many places), `cc:bike_parking_capacity` (the sum of
+   their `capacity`, with a trailing `+` when a place gives none, absent when
+   none does), `cc:bike_parking_covered` (how many have `covered=yes` or a
+   `bicycle_parking` of `building` or `shed`), `cc:bike_parking_guarded` (how
+   many have `supervised=yes`), `cc:bike_parking_indoor` (how many are
+   `bicycle_parking=building` or `indoor=yes` without `supervised=yes`) and
+   `cc:bike_parking_lockers` (how many list `lockers` in `bicycle_parking`).
+   Each count key is absent when its count is zero. `cc:bike_parking_kinds`
+   lists the kinds of place there, in the order `open;covered;indoor;guarded;lockers`:
+   each place has one kind, the first that fits of guarded, indoor, lockers,
+   covered and open. The Getting there form ticks its parking choices from it.
+   OSM has no tag for a card gate: an unstaffed storage riders enter with a card
+   is mapped as `bicycle_parking=building` or `indoor=yes` (Hoorn's NS storage:
+   two-tier racks, `indoor=yes`, `access=members`), so it reads as indoor
+   storage, never as guarded. Of the 398 Dutch train stations in the harvest
+   (2026-12-15): guarded storage near 12, indoor storage near 50 and lockers
+   near 93. A station with
+   no parking that close gets no keys: a gap in the map is not a station
+   without parking. Parking is counted, never loaded as a row of its own.
+   Measured on the Netherlands (2026-12-15): 548 of 625 stations have parking
+   within 150 m, 384 of them with spaces; Hoorn has 7 places, 2,816 spaces, 3
+   covered. The filter pass took 65 s and the parse 9 s.
 4. **Load — per-region atomic swap with an ownership filter and a drift
    guard.** `COPY` into a staging table, then **before** the drift count: an
    ownership filter deletes staged rows this extract does not own — nearest-region-wins,
@@ -1179,6 +1208,19 @@ Rules:
   gives no row. The row carries the F field label "Bikes on board"
   (`CatalogFormRegistry`), so a curated item's stored value takes its place and
   an empty "+ add" prompt gives way to it.
+- **A station shows the bike parking around it.** For letter F the drawer turns
+  the station parking keys (§3) into a row under the F field label "Bike
+  parking at station" (`stationParking` and `stationParkingText` in
+  `osm-tags.js`). The secure kinds come first, because a rider with a good bike
+  looks for them: "guarded storage", "indoor storage" and "lockers", each when
+  its count is above zero. The other places are racks: "also 6 rack areas"
+  after a secure kind, "Racks only: 3 places" when there is none. "some
+  covered" or "all covered" follows the racks when `cc:bike_parking_kinds` has
+  covered racks. The spaces close the row, "in all" when they count both, with
+  "at least" when the count ends in `+`. Hoorn: "Indoor storage · also 6 rack
+  areas, some covered · 2,816 spaces in all". A locker place can also be
+  guarded or indoor, so the rack count never goes below zero. A curated item's
+  stored value takes the row's place, as for Bikes on board.
 - **A station without an OSM answer shows its rail company's bike rule.** OSM
   does not tag stations with `bicycle`, so the `poi` response carries
   `trainRule`: `{id, by, url}` from `App\Coverage\TrainBikeRules`, or `null`.
@@ -1339,6 +1381,12 @@ props); the rest of this section is about the point catalogue.
   culture) carry it: `image`, `wikidata`, `wikimedia_commons`. `load_region`
   applies it to the staged rows before the near-way filter. See
   [scenic-views.md §2](scenic-views.md), rule 3.
+- A letter may carry **`nearbyParking`** (`{tag, withinM, stations}`): its
+  points that match one of `stations` count the objects with `tag` within
+  `withinM` metres (§3). F carries it: `amenity=bicycle_parking`, 150 m,
+  `railway=halt` and `railway=station`. The points filter adds `nw/<tag>`, and
+  `pipeline/osm_filters.py` prints the same line. `load_contract()` refuses the
+  file when `storedTagKeys` drops one of the station parking keys.
 - A letter may carry **`excludeTagValues`** (a map of tag key to values): a
   point does not load when that tag is set and **every** one of its
   `;`-separated values is in the list, so `memorial=plaque;statue` stays for its

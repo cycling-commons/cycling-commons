@@ -18,7 +18,7 @@ import { openLightbox } from './lightbox.js';
 import { highlightRoute, clearRouteHighlight, showSurfaceSelection, clearSurfaceSelection, releaseShownAnyway } from './render.js';
 import { clearRouteSelection } from './routes-tiles.js';
 import { clearSelectedCoverageIcon, invalidateCoverageDrawer } from './coverage.js';
-import { osmMetres, osmRefUrl, BIKES_ON_BOARD_LABEL, bikeSourceText, durationText, FERRY_FACT_LABEL } from './osm-tags.js';
+import { osmMetres, osmRefUrl, BIKES_ON_BOARD_LABEL, bikeSourceText, durationText, FERRY_FACT_LABEL, stationParkingText } from './osm-tags.js';
 import { shareQuery } from './share-links.js';
 import { addPhotoHref } from './add-photo.js';
 import { watchCommonsPhoto, photoWaitRef } from './commons-photo.js';
@@ -285,6 +285,9 @@ export function osmDrawer(layer, p, ll, src){
   const ruleWords = !bikesWords && p.trainRule && D['trainRule_'+p.trainRule.id];
   if(ruleWords && /^https:\/\//.test(p.trainRule.url)) rec.push({label:D.bikesOnBoard||'Bikes on board', html:true,
     value:escPend(ruleWords)+` · <a class="cc-d-a" href="${safeHref(p.trainRule.url)}" target="_blank" rel="noopener">${escPend(tpl(D.trainRuleSource||'{by} rules', {by:p.trainRule.by}))} ↗</a>`});
+  // The parking round a station, under the form field's own label so a stored value replaces it as one row.
+  const parkingWords = stationParkingText(p.osmParking, D, document.documentElement.lang);
+  if(parkingWords) rec.push({label:D.bikeParking||'Bike parking at station', value:parkingWords});
   if(p.ferry) rec.push(...ferryRows(p.ferry, p.web));
   // Cyclist label OSM holds on a stay (coverage-provider.md §5), under the
   // form field's own label and chips, so a stored value replaces it as one row.

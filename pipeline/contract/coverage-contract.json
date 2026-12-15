@@ -81,6 +81,7 @@
         }
       ],
       "excludeTagValues": {"bicycle": ["no"], "cc:bicycle_from_route": ["no"], "usage": ["leisure", "tourism"]},
+      "nearbyParking": {"tag": "amenity=bicycle_parking", "withinM": 150, "stations": ["railway=halt", "railway=station"]},
       "tileProps": [
         "cd"
       ]
@@ -339,6 +340,13 @@
     "capacity",
     "cc:bicycle:fee_from_route",
     "cc:bicycle_from_route",
+    "cc:bike_parking",
+    "cc:bike_parking_capacity",
+    "cc:bike_parking_covered",
+    "cc:bike_parking_guarded",
+    "cc:bike_parking_indoor",
+    "cc:bike_parking_kinds",
+    "cc:bike_parking_lockers",
     "cc:ferry_route",
     "check_date",
     "contact:phone",

@@ -116,6 +116,29 @@ final class CoveragePoiDetailTest extends WebTestCase
         self::assertSame('© OpenStreetMap contributors (ODbL)', $data['attribution']);
     }
 
+    public function testStationServesItsParkingAndItsRailCompanysBikeRule(): void
+    {
+        $client = static::createClient();
+        $db = $this->db();
+        self::ensureCoverageSchema($db);
+        self::insertCoveragePoi($db, [
+            'ref' => 'node/47077880', 'letter' => 'F', 'name' => 'Hoorn', 'lat' => 52.6451, 'lng' => 5.0546, 'country_code' => 'NL',
+            'tags' => ['railway' => 'station', 'train' => 'yes', 'cc:bike_parking' => '7',
+                'cc:bike_parking_capacity' => '2816', 'cc:bike_parking_covered' => '3'],
+        ]);
+        self::insertCoveragePoi($db, [
+            'ref' => 'node/47077881', 'letter' => 'F', 'name' => 'Metro', 'lat' => 52.37, 'lng' => 4.9, 'country_code' => 'NL',
+            'tags' => ['railway' => 'station', 'station' => 'subway'],
+        ]);
+
+        $data = $this->getJson($client, '/map/coverage/poi/node/47077880');
+        self::assertResponseIsSuccessful();
+        self::assertEquals(['cc:bike_parking' => '7', 'cc:bike_parking_capacity' => '2816', 'cc:bike_parking_covered' => '3'], $data['tags']);
+        self::assertSame(['id' => 'nl_ns', 'by' => 'NS', 'url' => 'https://www.ns.nl/en/travel-information/bikes-on-the-train.html'], $data['trainRule']);
+
+        self::assertNull($this->getJson($client, '/map/coverage/poi/node/47077881')['trainRule']);
+    }
+
     public function testFerryServesItsBikeTags(): void
     {
         $client = static::createClient();
