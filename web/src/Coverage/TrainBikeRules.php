@@ -109,6 +109,18 @@ final class TrainBikeRules
     }
 
     /**
+     * The country's main rail company's rule, or null where we have none.
+     *
+     * @return array{id: string, by: string, url: string}|null
+     */
+    public static function forCountry(string $countryCode): ?array
+    {
+        $id = self::COUNTRY[strtoupper($countryCode)] ?? null;
+
+        return null === $id ? null : ['id' => $id] + self::RULES[$id];
+    }
+
+    /**
      * A rule as [Bikes on board, Bike ticket needed?] form answers.
      *
      * @return array{0: string|null, 1: string|null}

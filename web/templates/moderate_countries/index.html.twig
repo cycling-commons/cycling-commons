@@ -1,0 +1,97 @@
+{# SPDX-License-Identifier: AGPL-3.0-only #}
+{# The Countries desk (docs/specs/moderation-and-contribution.md §5.7): which
+   countries have the base content, one row per country, its regions inside. #}
+{% extends 'base.html.twig' %}
+{% block head_styles %}
+{% include 'account/_shell_styles.html.twig' %}
+<link rel="stylesheet" href="{{ asset('styles/page/moderate_countries/index.css') }}">
+{% endblock %}
+
+{% block chrome %}{% include 'account/_shell_chrome.html.twig' with {active: 'moderate_countries'} %}{% endblock %}
+
+{# "4 of 13", then how many are written by a person and how many come from Wikipedia. #}
+{% macro texts(n, total, origins) %}
+  {%- if total == 0 -%}<span class="cv-miss">{{ 'countries_desk.missing'|trans }}</span>
+  {%- else -%}<span class="{{ n < total ? 'cv-part' : '' }}">{{ 'countries_desk.of'|trans({'%n%': n, '%total%': total}) }}</span>
+    {%- if origins is not empty %}<small>{% for o, k in origins %}{{ k }} {{ ('countries_desk.origin.' ~ o)|trans }}{{ not loop.last ? ' · ' }}{% endfor %}</small>{% endif -%}
+  {%- endif -%}
+{% endmacro %}
+
+{% block body %}
+<div class="dbody" id="main">
+  <div class="mh">
+    <div class="kicker">{{ 'countries_desk.kicker'|trans }}</div>
+    <h1>{{ 'countries_desk.title'|trans }}</h1>
+    <p class="lead">{{ 'countries_desk.lead'|trans }}</p>
+    <p class="cv-filter">
+      {% if only_gaps %}<a href="{{ path('moderate_countries') }}">{{ 'countries_desk.all'|trans }}</a> · <span class="on">{{ 'countries_desk.only_gaps'|trans }}</span>
+      {% else %}<span class="on">{{ 'countries_desk.all'|trans }}</span> · <a href="{{ path('moderate_countries', {gaps: 1}) }}">{{ 'countries_desk.only_gaps'|trans }}</a>{% endif %}
+    </p>
+  </div>
+
+  <div class="cv-list">
+    <div class="cv-grid cv-head" aria-hidden="true">
+      <span>{{ 'countries_desk.col.country'|trans }}</span>
+      <span>{{ 'countries_desk.col.places'|trans }}</span>
+      <span>{{ 'countries_desk.col.surfaces'|trans }}</span>
+      <span>{{ 'countries_desk.col.elevation'|trans }}</span>
+      <span>{{ 'countries_desk.col.train'|trans }}</span>
+      <span>{{ 'countries_desk.col.geography'|trans }}</span>
+      <span>{{ 'countries_desk.col.story'|trans }}</span>
+    </div>
+    {% for c in rows %}
+      <details class="cv-row">
+        <summary><div class="cv-grid">
+          <span class="cv-name">{{ c.name }}<span class="cv-tag {{ c.status }}">{{ ('countries_desk.status.' ~ c.status)|trans }}</span></span>
+          <span class="cv-cell" data-l="{{ 'countries_desk.col.places'|trans }}">
+            {%- if c.places > 0 %}{{ c.places|number_format }}{% if c.placesLoadedAt %}<small>{{ c.placesLoadedAt }}</small>{% endif %}
+            {%- else %}<span class="cv-miss">{{ 'countries_desk.missing'|trans }}</span>{% endif -%}
+          </span>
+          <span class="cv-cell" data-l="{{ 'countries_desk.col.surfaces'|trans }}">
+            {%- if c.surfaceWays %}{{ c.surfaceWays|number_format }}<small>{{ c.surfaceLoadedAt }}</small>
+            {%- else %}<span class="cv-miss">{{ 'countries_desk.missing'|trans }}</span>{% endif -%}
+          </span>
+          <span class="cv-cell" data-l="{{ 'countries_desk.col.elevation'|trans }}">
+            {%- if c.elevation is same as(true) %}{{ 'countries_desk.has_dem'|trans }}<small>{{ c.elevationCheckedAt }}</small>
+            {%- elseif c.elevation is same as(false) %}<span class="cv-miss">{{ 'countries_desk.no_dem'|trans }}</span><small>{{ c.elevationCheckedAt }}</small>
+            {%- else %}<span class="cv-miss">{{ 'countries_desk.not_recorded'|trans }}</span>{% endif -%}
+          </span>
+          <span class="cv-cell" data-l="{{ 'countries_desk.col.train'|trans }}">
+            {%- if c.trainRule %}<a href="{{ c.trainRule.url }}" target="_blank" rel="noopener">{{ c.trainRule.by }}</a>
+            {%- else %}<span class="cv-none">{{ 'countries_desk.none'|trans }}</span>{% endif -%}
+          </span>
+          <span class="cv-cell" data-l="{{ 'countries_desk.col.geography'|trans }}">{{ _self.texts(c.geography, c.shown, c.origins.geography) }}</span>
+          <span class="cv-cell" data-l="{{ 'countries_desk.col.story'|trans }}">{{ _self.texts(c.story, c.shown, c.origins.story) }}</span>
+        </div></summary>
+        <div class="cv-regions">
+          {% if c.regions is empty %}
+            <p class="cv-note">{{ 'countries_desk.no_regions'|trans }}</p>
+          {% else %}
+            <table>
+              <thead><tr>
+                <th scope="col">{{ 'countries_desk.region'|trans }}</th>
+                <th scope="col">{{ 'countries_desk.col.geography'|trans }}</th>
+                <th scope="col">{{ 'countries_desk.col.story'|trans }}</th>
+              </tr></thead>
+              <tbody>
+              {% for r in c.regions %}
+                <tr>
+                  <td><a href="{{ path('region_detail', {slug: r.slug}) }}">{{ r.name }}</a>{% if r.pending %} <span class="cv-tag">{{ 'countries_desk.pending'|trans }}</span>{% endif %}</td>
+                  {% for langs in [r.geography, r.story] %}
+                    <td>{% if langs is empty %}<span class="cv-miss">{{ 'countries_desk.missing'|trans }}</span>
+                      {%- else %}{% for lang, origin in langs %}<span class="cv-lang">{{ lang|upper }} <small class="cv-origin {{ origin }}">{{ ('countries_desk.origin.' ~ origin)|trans }}</small></span> {% endfor %}{% endif %}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          {% endif %}
+          {% if c.elevation is not same as(true) %}<p class="cv-note">{{ 'countries_desk.elevation_hint'|trans }} <code>php bin/console app:country:check-elevation {{ c.code }}</code></p>{% endif %}
+        </div>
+      </details>
+    {% else %}
+      <p class="cv-note">{{ 'countries_desk.empty'|trans }}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -3024,6 +3024,35 @@ why. `App\Moderation\ApprovalRevoker::revoke()`.
 
 Pinned by `ApprovalRevokeTest`.
 
+### 5.7 `/moderate/countries`: which countries have the base content (2026-12-15)
+
+One row per country in the `country` table, open to every curator, read
+only (`ModerateCountriesController`, `App\Onboarding\CountryCoverage`). The
+row shows the country's status (planned, seeded, live) and six columns:
+
+| Column | Source | Gap when |
+|---|---|---|
+| Map places | `SUM(coverage_count.n)`; the date is the newest `ok` `load` step in `coverage_run_step` for the country's extract or a part of it | 0 |
+| Road surfaces | `coverage_way_surface_country.ways` and `loaded_at` | no row or 0 ways |
+| Elevation | `country.elevation_has_dem` and `elevation_checked_at`, written by `app:country:check-elevation`: true when the instance gave heights, false when it gave none ("no heights"); an unreachable instance writes nothing. `--all` checks every seeded and live country, one line each | not true: "no heights", or "not checked" when nothing is recorded; the open row prints the command |
+| Bikes on train | `TrainBikeRules::forCountry()`, linked to the company page | never: a country without passenger trains has no rule to miss |
+| About and geography | the region page's first text: per language the Wikipedia `extract` in `region.context`, replaced by the local text in `region.context_curated` where one exists (`RegionLead`) | fewer than the shown regions |
+| History, nature and culture | regions whose `region.story` has a `text` in any language | fewer than the shown regions |
+
+The two text columns count shown regions (`pending` false), as "4 of 13". A
+country with no shown region has a gap in both. Each text also says where it
+came from: `wikipedia` (the harvested About text), `written` (a local text
+with a `userId`), `adapted` (a local text marked `derived`: carried over from
+Wikipedia) or `generated` (a local text with no person). Under each
+count the row says how many regions have each origin, counting a region once
+under its weightiest: written, then adapted, then generated, then Wikipedia
+(`CountryCoverage::originCounts()`). Opening a row lists every region,
+pending ones marked "not shown yet", with each language a text exists in and
+its origin, or "missing". "Only countries with a gap" (`?gaps=1`) keeps
+the rows with at least one gap (`CountryCoverage::gaps()`). Rows sort by the
+country's name in the page's language. A table the pipeline has not made yet
+reads as empty, never as an error.
+
 ## 6. Trash, the curators' bin (2026-10-01)
 
 Owner, 2026-10-01: "The message thread about a contribution a curator moves to

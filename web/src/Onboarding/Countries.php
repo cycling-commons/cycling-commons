@@ -217,6 +217,29 @@ final class Countries
         );
     }
 
+    /** Whether the elevation check found heights for the country, and when. */
+    public function markElevationChecked(string $cc, bool $hasDem): void
+    {
+        $this->db->executeStatement(
+            'UPDATE country SET elevation_checked_at = NOW(), elevation_has_dem = :dem WHERE code = :cc',
+            ['cc' => $cc, 'dem' => $hasDem],
+            ['dem' => \Doctrine\DBAL\ParameterType::BOOLEAN],
+        );
+    }
+
+    /**
+     * Seeded and live countries, the ones the elevation check can sample.
+     *
+     * @return list<string>
+     */
+    public function checkable(): array
+    {
+        return array_map(
+            static fn (mixed $c): string => trim((string) $c),
+            $this->db->fetchFirstColumn("SELECT code FROM country WHERE status IN ('seeded', 'live') ORDER BY code"),
+        );
+    }
+
     public function markLive(string $cc): bool
     {
         return 1 === $this->db->executeStatement(

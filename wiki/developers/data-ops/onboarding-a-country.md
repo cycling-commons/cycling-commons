@@ -146,6 +146,11 @@ php bin/console app:country:check-elevation DK
 php bin/console app:country:mark-live DK
 ```
 
+The elevation check records its answer on the country: heights found, or none. The curators'
+Countries page (`/moderate/countries`) shows it, and "not checked" where nothing is recorded.
+`php bin/console app:country:check-elevation --all` checks every seeded and live country, one line
+each.
+
 **Mark live** records that every step passed, and only on a seeded country.
 
 !!! note "A country is on the map once it is live"

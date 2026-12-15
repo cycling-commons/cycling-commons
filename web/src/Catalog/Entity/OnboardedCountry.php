@@ -57,6 +57,14 @@ class OnboardedCountry
     #[ORM\Column(type: 'datetimetz_immutable', nullable: true)]
     private ?\DateTimeImmutable $liveAt = null;
 
+    /** When app:country:check-elevation last recorded an answer. */
+    #[ORM\Column(type: 'datetimetz_immutable', nullable: true)]
+    private ?\DateTimeImmutable $elevationCheckedAt = null;
+
+    /** That answer: the instance has heights for the country, or none. */
+    #[ORM\Column(type: 'boolean', nullable: true)]
+    private ?bool $elevationHasDem = null;
+
     public function getCode(): string
     {
         return $this->code;
@@ -107,5 +115,15 @@ class OnboardedCountry
     public function getLiveAt(): ?\DateTimeImmutable
     {
         return $this->liveAt;
+    }
+
+    public function getElevationCheckedAt(): ?\DateTimeImmutable
+    {
+        return $this->elevationCheckedAt;
+    }
+
+    public function getElevationHasDem(): ?bool
+    {
+        return $this->elevationHasDem;
     }
 }

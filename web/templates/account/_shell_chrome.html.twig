@@ -3,14 +3,14 @@
    Included by every rider page under /account, 2FA setup, and every
    moderation page under /moderate, so the logged-in area is one continuous
    environment with the same account chip used in the public nav.
-   Param: `active` = dashboard | contrib | votes | saved | scout | translate | messages | settings | moderate_dashboard | moderate | moderate_routes | moderate_data | moderate_takedowns | moderate_translations | moderate_regions | moderate_providers | moderate_room | moderate_rulebook | moderate_reports | moderate_traffic | moderate_roadmap | moderate_ideas. Submission history lives under the Submissions tab as Queue/History chips, so it keeps `active: moderate`.
+   Param: `active` = dashboard | contrib | votes | saved | scout | translate | messages | settings | moderate_dashboard | moderate | moderate_routes | moderate_data | moderate_takedowns | moderate_translations | moderate_regions | moderate_countries | moderate_providers | moderate_room | moderate_rulebook | moderate_reports | moderate_traffic | moderate_roadmap | moderate_ideas. Submission history lives under the Submissions tab as Queue/History chips, so it keeps `active: moderate`.
    The curator's area names come from moderation_scope_names() on every
    moderation page, so the label block never changes between desks.
    Moderator tabs render ONLY inside the moderator section itself (curators
    reach it via the account-chip dropdown) — user pages show user tabs only,
    and on moderator pages the labelled group makes the section unmistakable. #}
 {% set active = active|default('contrib') %}
-{% set in_moderation = active in ['moderate_dashboard', 'moderate', 'moderate_routes', 'moderate_regions', 'moderate_providers', 'moderate_data', 'moderate_takedowns', 'moderate_translations', 'moderate_room', 'moderate_rulebook', 'moderate_history', 'moderate_bugs', 'moderate_reports', 'moderate_markers', 'moderate_traffic', 'moderate_ideas', 'moderate_roadmap'] %}
+{% set in_moderation = active in ['moderate_dashboard', 'moderate', 'moderate_routes', 'moderate_regions', 'moderate_countries', 'moderate_providers', 'moderate_data', 'moderate_takedowns', 'moderate_translations', 'moderate_room', 'moderate_rulebook', 'moderate_history', 'moderate_bugs', 'moderate_reports', 'moderate_markers', 'moderate_traffic', 'moderate_ideas', 'moderate_roadmap'] %}
 <header class="dtop">
   <div class="brandblock">
     <a class="brand" href="{{ path('home') }}"><img src="{{ asset('brand/logo-nav.svg') }}" alt="Cycling Commons"></a>
@@ -50,7 +50,7 @@
    queue of their own), so the strip fits a laptop screen without a sideways
    scrollbar. More is lit when one of them
    is the page on screen. #}
-{% set _more = ['moderate_data', 'moderate_roadmap', 'moderate_ideas', 'moderate_regions', 'moderate_providers', 'moderate_rulebook', 'moderate_markers', 'moderate_traffic'] %}
+{% set _more = ['moderate_data', 'moderate_roadmap', 'moderate_ideas', 'moderate_regions', 'moderate_countries', 'moderate_providers', 'moderate_rulebook', 'moderate_markers', 'moderate_traffic'] %}
 <nav class="dtabs dtabs-modmode" aria-label="{{ 'account.menu_moderation'|trans }}">
   {# Two lines: the section name, then the curator's areas under it. #}
   <span class="dtabs-modlabel" aria-hidden="true"><span>{{ 'account.menu_moderation'|trans }}</span><span class="dtabs-scope{{ _scoped ? '' : ' dtabs-scope--off' }}"{% if _scoped %} title="{{ _scope_line }}"{% endif %}>{{ _scope_line }}</span></span>
@@ -107,6 +107,8 @@
     {# Providers desk: who we take data from, and what we owe them
        (data-provider-hierarchy.md §8). Admins only. No badge: nothing
        queues here. #}
+    {# Which countries have the base content (moderation-and-contribution.md §5.7). No badge: nothing queues here. #}
+    <a href="{{ path('moderate_countries') }}" class="{{ active == 'moderate_countries' ? 'on' : '' }}">{{ 'countries_desk.title'|trans }}</a>
     {% if is_granted('ROLE_ADMIN') %}
     <a href="{{ path('moderate_providers') }}" class="{{ active == 'moderate_providers' ? 'on' : '' }}">{{ 'provider.desk.title'|trans }}</a>
     {% endif %}

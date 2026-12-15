@@ -58,6 +58,7 @@ final class CheckElevationCommandTest extends KernelTestCase
         $tester = $this->tester([812.0, 1405.5, 640.0]);
         $tester->assertCommandIsSuccessful();
         self::assertStringContainsString('http://elev.test', $tester->getDisplay());
+        self::assertSame([true, true], array_values(array_map(static fn ($v) => null !== $v && false !== $v, $this->db()->fetchAssociative("SELECT elevation_checked_at, elevation_has_dem FROM country WHERE code = 'XA'") ?: [])), 'a pass is recorded for the Countries desk');
     }
 
     public function testAllZerosFail(): void
@@ -67,6 +68,8 @@ final class CheckElevationCommandTest extends KernelTestCase
         $tester = $this->tester([0.0]);
         self::assertSame(1, $tester->getStatusCode());
         self::assertStringContainsString('25 of 25', $tester->getDisplay());
+        self::assertFalse($this->db()->fetchOne("SELECT elevation_has_dem FROM country WHERE code = 'XA'"), 'no heights is recorded as an answer too');
+        self::assertNotNull($this->db()->fetchOne("SELECT elevation_checked_at FROM country WHERE code = 'XA'"));
     }
 
     public function testNoEndpointFails(): void
