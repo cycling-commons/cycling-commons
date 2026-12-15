@@ -1,0 +1,21 @@
+pipeline/coverage/run.py
+  s_ffade2dc515b0d::t_fc7da0181ed949 17,25,96-123,189,191
+pipeline/tests/test_run.py
+  s_ffade2dc515b0d::t_f21cdec9d259be 148-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "949472d0ef8e4fca6932aa5cd4d36405d28d94b5",
+  "prompts": {},
+  "sessions": {
+    "s_ffade2dc515b0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e641ee5c-a940-48ce-8864-924a2cc50f21",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
