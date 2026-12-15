@@ -1,0 +1,23 @@
+web/assets/map/catalog-load.js
+  s_10dffe8924b77b::t_7a599854baec15 37-39
+docs/specs/map-and-search.md
+  s_10dffe8924b77b::t_22d48e5e58985f 100-107
+web/tests/js/map-overzoom-off.test.cjs
+  s_10dffe8924b77b::t_ef15df114d8dbc 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "34f5e9d7675f61c2f87fb11c5c4b5450ade43427",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
