@@ -34,7 +34,9 @@
       container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
       // Active scope bbox; Everywhere has none, so this is the Wallonia anchor.
       bounds: bb ? [[bb[0], bb[1]], [bb[2], bb[3]]] : [[2.84, 49.45], [6.41, 50.85]],
-      fitBoundsOptions: { padding: 24 }, attributionControl: false
+      fitBoundsOptions: { padding: 24 }, attributionControl: false,
+      // Off: MapLibre caches overzoomed tiles cut for the layers visible then, so a layer switched on above z14 stays empty.
+      zoomLevelsToOverscale: undefined
     };
     // MapLibre's own control labels in the site language (Locate me, map-init.js).
     if (window.CC_I18N && window.CC_I18N.mapUi) window.__ccMapOpts.locale = window.CC_I18N.mapUi;

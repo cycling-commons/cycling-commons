@@ -97,6 +97,14 @@ Implementation surfaces: `web/assets/map/map.js` (all client behaviour),
   Measured in Firefox: route lines on 806 to 53 ms, surface lines on 2,273 to
   198 ms. `map-fast-layers.test.cjs` pins the three MapLibre internals the
   wrapper relies on, so a MapLibre upgrade that changes them fails there.
+- **Overzoom tiles are not cut** (`catalog-load.js`, `zoomLevelsToOverscale:
+  undefined`). MapLibre 6 cuts a tile above a source's highest zoom out of the
+  z14 tile and caches the cut with only the source layers visible at that
+  moment. A category switched on between z15 and z16 then drew nothing until
+  the camera moved: Hoorn station stayed hidden at z15.5 after "Getting there"
+  was switched on. With the option off, MapLibre stretches the z14 tile, as
+  MapLibre 5 did. `map-overzoom-off.test.cjs` pins the option and the MapLibre
+  parts it relies on.
 - **Every module of the map's static import graph is preloaded**, read from
   AssetMapper's import graph by `cc_module_graph('map/map.js')`
   (`App\Twig\ModuleGraphExtension`, owner 2026-10-11): the entry first, then
