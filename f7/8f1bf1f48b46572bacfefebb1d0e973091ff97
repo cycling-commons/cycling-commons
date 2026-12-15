@@ -1,0 +1,86 @@
+web/translations/messages.fr.yaml
+  s_10dffe8924b77b::t_222aa18a9c2497 6292-6294,6296-6299,6303-6307,6309-6314,6316-6320
+  s_10dffe8924b77b::t_c1b39979cd35a1 6295,6300-6302,6308,6315
+  s_10dffe8924b77b::t_9be4f8e7ee61a3 6321-6325
+web/templates/moderate_countries/index.html.twig
+  s_10dffe8924b77b::t_1a6ccc5bcebd21 82
+  s_10dffe8924b77b::t_9be4f8e7ee61a3 12-13,15-17,81
+  s_10dffe8924b77b::t_6dbefaee78b49f 1-11,14,18-54,58-62,65-79,83-88,90-97
+  s_10dffe8924b77b::t_c1b39979cd35a1 55-57,63-64,80,89
+web/src/Onboarding/Countries.php
+  s_10dffe8924b77b::t_d0af8ddca61043 220-221,223-240
+  s_10dffe8924b77b::t_63e45421891363 222,241-242
+web/src/Catalog/Entity/OnboardedCountry.php
+  s_10dffe8924b77b::t_d0af8ddca61043 60,64-67,123-127
+  s_10dffe8924b77b::t_63e45421891363 61-63,119-122
+  s_10dffe8924b77b::t_2df11e63a37a50 128
+web/translations/messages.de.yaml
+  s_10dffe8924b77b::t_9be4f8e7ee61a3 6326-6330
+  s_10dffe8924b77b::t_222aa18a9c2497 6297-6299,6301-6304,6308-6312,6314-6319,6321-6325
+  s_10dffe8924b77b::t_c1b39979cd35a1 6300,6305-6307,6313,6320
+web/src/Coverage/TrainBikeRules.php
+  s_10dffe8924b77b::t_60b762f2a0d6ca 112-118,121-122
+  s_10dffe8924b77b::t_2a90fa492f8c74 119-120
+  s_10dffe8924b77b::t_b1cdaa8fe085a3 111
+web/migrations/Version20261215010000.php
+  s_10dffe8924b77b::t_762a3a70f7282a 1-12,14-19,21-26,30-35,37-38
+  s_10dffe8924b77b::t_d0af8ddca61043 13,20,27-29,36
+web/translations/messages.nl.yaml
+  s_10dffe8924b77b::t_c1b39979cd35a1 6299,6304-6306,6312,6319
+  s_10dffe8924b77b::t_9be4f8e7ee61a3 6325-6329
+  s_10dffe8924b77b::t_222aa18a9c2497 6296-6298,6300-6303,6307-6311,6313-6318,6320-6324
+wiki/developers/data-ops/onboarding-a-country.md
+  s_10dffe8924b77b::t_89dfdd265d302b 149-152
+  s_10dffe8924b77b::t_50cc22d952195f 153
+web/src/Onboarding/CountryCoverage.php
+  s_10dffe8924b77b::t_f40e50f0010402 15-17,34-35,38,41-43,63,72,80,88,99,101,106-108,129,139,148,151
+  s_10dffe8924b77b::t_c7acb07051330a 23-25,31-33,83-86,112-128,130-135,143-147,152,161-162,188-189,191-198,200
+  s_10dffe8924b77b::t_0e717e52b44603 1-14,18-22,26-30,36-37,39-40,44-47,49-50,52-56,59-62,64-71,73-79,81-82,87,89-98,100,102-105,109-111,136-138,140-142,149-150,153-160,163-168,176,178-179,186-187,190,199,201-207
+  s_10dffe8924b77b::t_50318615a00ffe 48,51,57-58,169-175,177,180-185
+web/tests/Moderation/ModerateCountriesTest.php
+  s_10dffe8924b77b::t_89dfdd265d302b 44,72,74,76,83-86
+  s_10dffe8924b77b::t_08025fcafe1e43 32-33
+  s_10dffe8924b77b::t_ce80dd20107b3e 51-56,75,77-78,87-94
+  s_10dffe8924b77b::t_fe38fd6968eae0 1-31,34-43,45-50,57-71,73,79-82,95-103
+web/templates/account/_shell_chrome.html.twig
+  s_10dffe8924b77b::t_222aa18a9c2497 6,13,53,110-111
+web/tests/Onboarding/CheckElevationCommandTest.php
+  s_10dffe8924b77b::t_89dfdd265d302b 61,71-72
+web/translations/messages.es.yaml
+  s_10dffe8924b77b::t_c1b39979cd35a1 6327,6332-6334,6340,6347
+  s_10dffe8924b77b::t_9be4f8e7ee61a3 6353-6357
+  s_10dffe8924b77b::t_222aa18a9c2497 6324-6326,6328-6331,6335-6339,6341-6346,6348-6352
+docs/specs/moderation-and-contribution.md
+  s_10dffe8924b77b::t_50cc22d952195f 3027-3030,3032-3036,3038,3040-3041,3052-3055
+  s_10dffe8924b77b::t_ce80dd20107b3e 3047-3051
+  s_10dffe8924b77b::t_89dfdd265d302b 3031,3037,3039,3042-3046
+web/src/Controller/ModerateCountriesController.php
+  s_10dffe8924b77b::t_0d999e8084b041 1-50
+web/src/Onboarding/Command/CheckElevationCommand.php
+  s_10dffe8924b77b::t_2df11e63a37a50 158
+  s_10dffe8924b77b::t_d0af8ddca61043 18-19,31,59-60,67-77,81,85-95,129-131,135,140,145-157
+web/translations/messages.en.yaml
+  s_10dffe8924b77b::t_c1b39979cd35a1 6317,6322-6324,6330,6337
+  s_10dffe8924b77b::t_9be4f8e7ee61a3 6343-6347
+  s_10dffe8924b77b::t_222aa18a9c2497 6314-6316,6318-6321,6325-6329,6331-6336,6338-6342
+web/assets/styles/page/moderate_countries/index.css
+  s_10dffe8924b77b::t_9be4f8e7ee61a3 31-33
+  s_10dffe8924b77b::t_6440d52b904538 1-5,7-30,34-36
+  s_10dffe8924b77b::t_c1b39979cd35a1 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f78f1bf1f48b46572bacfefebb1d0e973091ff97",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
