@@ -1,0 +1,88 @@
+<?php
+
+// SPDX-License-Identifier: AGPL-3.0-only
+
+declare(strict_types=1);
+
+namespace App\Coverage;
+
+/**
+ * Which rail company's bike rule a station's drawer shows (docs/specs/coverage-provider.md §5).
+ *
+ * OpenStreetMap does not say whether a bike may board a train, so a station
+ * shows the rule of its country's main rail company, or of the company its
+ * `operator` tag names when that company has its own rule. Each rule links the
+ * company page that states it; the words are `map.train_rule.<id>` in the
+ * translations. Metro, tram and funicular stops get none. Rules checked against
+ * the companies' own pages on 2026-12-15.
+ *
+ * @api
+ */
+final class TrainBikeRules
+{
+    /** @var array<string, array{by: string, url: string}> */
+    public const array RULES = [
+        'nl_ns' => ['by' => 'NS', 'url' => 'https://www.ns.nl/en/travel-information/bikes-on-the-train.html'],
+        'nl_arriva' => ['by' => 'Arriva', 'url' => 'https://www.arriva.nl/over-je-reis/met-de-fiets/'],
+        'nl_keolis' => ['by' => 'Keolis', 'url' => 'https://klantenservice.keolis.nl/hc/nl/articles/360000631558-Fiets-in-de-trein'],
+        'be_sncb' => ['by' => 'SNCB', 'url' => 'https://www.belgiantrain.be/en/tickets-and-railcards/bike-ticket'],
+        'de_db' => ['by' => 'Deutsche Bahn', 'url' => 'https://www.bahn.de/angebot/zusatzticket/fahrrad'],
+        'fr_sncf' => ['by' => 'SNCF', 'url' => 'https://www.sncf-connect.com/aide/transport-de-votre-velo'],
+        'lu_cfl' => ['by' => 'CFL', 'url' => 'https://www.cfl.lu/en-gb/customerservices/detail/services-a-bord-du-train'],
+        'gb_nr' => ['by' => 'National Rail', 'url' => 'https://www.nationalrail.co.uk/on-the-train/train-travel-with-bicycles/'],
+        'ie_ir' => ['by' => 'Irish Rail', 'url' => 'https://www.irishrail.ie/en-ie/travel-information/bicycle-information-for-rail-travel'],
+        'ch_sbb' => ['by' => 'SBB', 'url' => 'https://www.sbb.ch/en/offers/bike-day-pass'],
+        'at_oebb' => ['by' => 'ÖBB', 'url' => 'https://www.oebb.at/en/reiseplanung-services/im-zug/fahrradmitnahme'],
+        'it_trenitalia' => ['by' => 'Trenitalia', 'url' => 'https://www.trenitalia.com/en/services/travelling-with-your-bike.html'],
+        'es_renfe' => ['by' => 'Renfe', 'url' => 'https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patines'],
+        'pt_cp' => ['by' => 'CP', 'url' => 'https://www.cp.pt/info/en/w/transport-bicycles'],
+        'si_sz' => ['by' => 'Slovenske železnice', 'url' => 'https://potniski.sz.si/en/useful-information/take-your-bike-on-the-train/'],
+    ];
+
+    /** Country code => the rule of its main rail company. Liechtenstein's line is ÖBB's, Monaco's is SNCF's. */
+    private const array COUNTRY = [
+        'NL' => 'nl_ns', 'BE' => 'be_sncb', 'DE' => 'de_db', 'FR' => 'fr_sncf', 'MC' => 'fr_sncf', 'LU' => 'lu_cfl',
+        'GB' => 'gb_nr', 'IE' => 'ie_ir', 'CH' => 'ch_sbb', 'AT' => 'at_oebb', 'LI' => 'at_oebb',
+        'IT' => 'it_trenitalia', 'ES' => 'es_renfe', 'PT' => 'pt_cp', 'SI' => 'si_sz',
+    ];
+
+    /** Country code => lower-case `operator` fragment => the rule of a company with its own. */
+    private const array OPERATOR = [
+        'NL' => ['arriva' => 'nl_arriva', 'keolis' => 'nl_keolis', 'blauwnet' => 'nl_keolis'],
+    ];
+
+    /** `station=` values of stops no main-line train calls at. */
+    private const array NOT_A_TRAIN_STOP = ['subway', 'light_rail', 'monorail', 'funicular', 'tram', 'miniature'];
+
+    /**
+     * The rule for a coverage point, or null: only a railway station or halt
+     * tagged `train=yes` in a country with a rule, never a metro, tram or
+     * funicular stop. Without `train=yes` the stop's kind is unknown, so it
+     * gets no rule rather than a wrong one.
+     *
+     * @param array<string, mixed> $tags
+     *
+     * @return array{id: string, by: string, url: string}|null
+     */
+    public static function forPoint(string $letter, ?string $countryCode, array $tags): ?array
+    {
+        $railway = $tags['railway'] ?? null;
+        if ('F' !== $letter || null === $countryCode || !\in_array($railway, ['station', 'halt'], true)) {
+            return null;
+        }
+        if ('yes' !== ($tags['train'] ?? null) || \in_array($tags['station'] ?? null, self::NOT_A_TRAIN_STOP, true)) {
+            return null;
+        }
+        $cc = strtoupper($countryCode);
+        $id = self::COUNTRY[$cc] ?? null;
+        $operator = mb_strtolower(\is_string($tags['operator'] ?? null) ? $tags['operator'] : '');
+        foreach (self::OPERATOR[$cc] ?? [] as $fragment => $rule) {
+            if ('' !== $operator && str_contains($operator, $fragment)) {
+                $id = $rule;
+                break;
+            }
+        }
+
+        return null === $id ? null : ['id' => $id] + self::RULES[$id];
+    }
+}

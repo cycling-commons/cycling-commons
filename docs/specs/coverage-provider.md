@@ -187,22 +187,23 @@ anything the code reads. That is the bulk-OSM duplication
 [osm-data-architecture.md §1](osm-data-architecture.md) principle 1 forbids,
 arrived at by omission rather than by decision.
 
-The serve-set is five groups:
+The serve-set is six groups:
 
 | Group | Count | Keys | Read by |
 |---|---|---|---|
 | **Selectors** | 11 | `amenity`, `drinking_water`, `historic`, `man_made`, `natural`, `railway`, `route`, `shelter_type`, `shop`, `tourism`, `waterway` | Classification (letter, `serviceKind`, `placeKind`); `tiles.py::_label_case` re-reads them at tile-build time |
 | **Rules** | 2 | `memorial`, `usage` | `load.py` `excludeTagValues`: Q leaves out small memorials, F leaves out heritage railways (§7). `bicycle` and `cc:bicycle_from_route` are counted in their own groups: F also leaves out a `no` in either |
-| **Display** | 26 | `opening_hours`, `website`, `contact:website`, `url`, `phone`, `contact:phone`, `addr:city`, `addr:street`, `addr:housenumber`, `operator`, `description`, `wheelchair`, `fee`, `capacity`, `ele`, `direction`, `height`, `bicycle`, `bicycle:fee`, `bettundbike`, `bett_and_bike:ref`, `award:accueilvelo`, `bike_friend`, `duration`, `seasonal`, `toll` | `CoverageRepository::TAG_WHITELIST`: exactly what the drawer renders (§5). `wheelchair`/`drinking_water` also feed tile props (§4) |
+| **Display** | 29 | `opening_hours`, `website`, `contact:website`, `url`, `phone`, `contact:phone`, `addr:city`, `addr:street`, `addr:housenumber`, `operator`, `description`, `wheelchair`, `fee`, `capacity`, `ele`, `direction`, `height`, `bicycle`, `bicycle:fee`, `bettundbike`, `bett_and_bike:ref`, `ref:bettundbike`, `award:accueilvelo`, `ref:FR:label`, `label`, `bike_friend`, `duration`, `seasonal`, `toll` | `CoverageRepository::TAG_WHITELIST`: exactly what the drawer renders (§5). `wheelchair`/`drinking_water` also feed tile props (§4) |
 | **Media/reference** | 4 | `wikidata`, `wikipedia`, `image`, `wikimedia_commons` | `image`, `wikimedia_commons` and `wikidata` are in `TAG_WHITELIST`: the drawer links the Commons photo and the Wikidata item, and the media pipeline caches a copy `PhotoValidator` accepts (`FetchCommonsPhotoHandler`, photo-uploads.md §5h). `wikipedia` is stored, not served. Cost: 19 B/row, about 89 MB planet-wide |
 | **Inherited** | 3 | `cc:bicycle_from_route`, `cc:bicycle:fee_from_route`, `cc:ferry_route` | Written by `parse.py`, never read from OSM: what a ferry dock takes from the ferry routes that end at it (§3). In `TAG_WHITELIST`; the drawer says where the answer came from (§5) |
+| **Station** | 2 | `station`, `train` | Tell a train stop from a metro or tram stop for `TrainBikeRules` (§5); stored, not served |
 
-`TAG_WHITELIST` has **36** entries: the 26 display keys, four selectors the
+`TAG_WHITELIST` has **39** entries: the 29 display keys, four selectors the
 drawer also reads (`amenity`, `shop`, `drinking_water`, and `route`, which tells
 a ferry route from a station), three media keys (`image`, `wikimedia_commons`,
 `wikidata`) and the three inherited keys. Those are counted in their own rows,
 so these groups and `check_date` (§4, the `cd` tile prop) sum to
-11 + 2 + 26 + 4 + 3 + 1 = **47** distinct keys.
+11 + 2 + 29 + 4 + 3 + 2 + 1 = **52** distinct keys.
 
 `ele`, `direction` and `height` serve the scenic-view letter (P): a place
 carries its altitude, a viewpoint the compass bearing it faces, a waterfall
@@ -1178,6 +1179,26 @@ Rules:
   gives no row. The row carries the F field label "Bikes on board"
   (`CatalogFormRegistry`), so a curated item's stored value takes its place and
   an empty "+ add" prompt gives way to it.
+- **A station without an OSM answer shows its rail company's bike rule.** OSM
+  does not tag stations with `bicycle`, so the `poi` response carries
+  `trainRule`: `{id, by, url}` from `App\Coverage\TrainBikeRules`, or `null`.
+  Only a `railway=station` or `railway=halt` tagged `train=yes` gets one, and
+  never a stop with `station` = `subway`, `light_rail`, `monorail`,
+  `funicular`, `tram` or `miniature`. In the Netherlands 428 of about 445 train
+  stations carry `train=yes` and no metro, tram or light-rail stop does; a stop
+  without it is of unknown kind and gets no rule rather than a wrong one. A row
+  harvested before `train` was stored gets none until the next harvest. The rule is the country's main rail company's, unless the
+  `operator` tag names a company with its own (in the Netherlands, Arriva and
+  Keolis); the station's `operator` alone cannot choose, because it often
+  names the station owner (DB InfraGO, SNCF Gares & Connexions) or is missing
+  (about 400 of 530 Dutch stations). Rules exist for NL, BE, DE, FR (and MC),
+  LU, GB, IE, CH, AT (and LI), IT, ES, PT and SI, each checked against the
+  company's own page and linked to it; the words are `map.train_rule_<id>` in
+  all five languages. The drawer shows the rule under Bikes on board, with a
+  "{by} rules" link that opens the company page in a new tab, only when the
+  station has no `bicycle` answer of its own. Left out until their companies'
+  pages agree: Portugal's Intercidades, the Qbuzz MerwedeLingelijn (no bikes
+  until at least 2027-04-21) and Connexxion.
 - **A dock's inherited answer says where it came from.** A ferry dock with no
   `bicycle` tag may carry the answer of its ferry routes (§3); a dock with its
   own tag shows that tag's answer with no source words. `bikeAccess` in

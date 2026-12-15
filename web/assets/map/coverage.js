@@ -341,6 +341,8 @@ export function covProps(key, tp, d){
         p.osmBikes=bikes.answer;
         if(bikes.routes){ p.osmBikesRoutes=bikes.routes; if(d.ferryRoute && d.ferryRoute.name) p.osmBikesRouteName=d.ferryRoute.name; }
       }
+      // OSM says nothing about bikes on trains: the rail company's rule the server picked (coverage-provider.md §5).
+      if(d.trainRule && d.trainRule.id) p.trainRule=d.trainRule;
       // A ferry route's own crossing facts, or those of the one route a dock
       // inherited from, shown as the route's.
       const own=ferryFacts(tags);

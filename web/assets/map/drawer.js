@@ -281,6 +281,10 @@ export function osmDrawer(layer, p, ll, src){
   const bikesVia = bikeSourceText({routes:p.osmBikesRoutes||0}, p.osmBikesRouteName, {
     one:D.fromFerry||'from the ferry {name}', route:D.viaFerryRoute||'via its ferry route', routes:D.viaFerryRoutes||'via its ferry routes'});
   if(bikesWords) rec.push({label:D.bikesOnBoard||'Bikes on board', value:bikesVia ? bikesWords+' · '+bikesVia : bikesWords});
+  // No OSM answer on a station: its rail company's rule, linked to the company page that states it.
+  const ruleWords = !bikesWords && p.trainRule && D['trainRule_'+p.trainRule.id];
+  if(ruleWords && /^https:\/\//.test(p.trainRule.url)) rec.push({label:D.bikesOnBoard||'Bikes on board', html:true,
+    value:escPend(ruleWords)+` · <a class="cc-d-a" href="${safeHref(p.trainRule.url)}" target="_blank" rel="noopener">${escPend(tpl(D.trainRuleSource||'{by} rules', {by:p.trainRule.by}))} ↗</a>`});
   if(p.ferry) rec.push(...ferryRows(p.ferry, p.web));
   // Cyclist label OSM holds on a stay (coverage-provider.md §5), under the
   // form field's own label and chips, so a stored value replaces it as one row.

@@ -39,6 +39,7 @@ use App\Coverage\CoverageManifest;
 use App\Coverage\RoadPiecesManifest;
 use App\Coverage\RoutesManifest;
 use App\Coverage\SurfaceManifest;
+use App\Coverage\TrainBikeRules;
 use App\Entity\User;
 use App\Map\MapHint;
 use App\Map\MapPresets;
@@ -481,6 +482,7 @@ final class MapController extends AbstractController
             'season' => 'd_season', 'ferrySeasonal' => 'd_ferry_seasonal', 'ferryAllYear' => 'd_ferry_all_year', 'serviceHours' => 'd_service_hours',
             'fare' => 'd_fare', 'ferryPaid' => 'd_ferry_paid', 'ferryFree' => 'd_ferry_free', 'ferryBadge' => 'd_ferry_badge',
             'fromFerry' => 'd_from_ferry', 'viaFerryRoute' => 'd_via_ferry_route', 'viaFerryRoutes' => 'd_via_ferry_routes',
+            'trainRuleSource' => 'd_train_rule_source',
             'status' => 'd_status', 'rating' => 'd_rating', 'website' => 'd_website', 'potable' => 'd_potable',
             'verify' => 'd_verify', 'distance' => 'd_distance', 'startsAt' => 'd_starts_at',
             'townsOnRoute' => 'd_towns_on_route', 'surfaces' => 'd_surfaces', 'submittedBy' => 'd_submitted_by', 'itemToday' => 'd_item_today',
@@ -968,6 +970,11 @@ final class MapController extends AbstractController
                 // Bikes on board row and a stored value share one label and
                 // the drawer shows one row, not two.
                 'bikesOnBoard' => $t->trans('Bikes on board'),
+            ] + array_combine(
+                // Each rail company's bike rule, keyed by TrainBikeRules id (coverage-provider.md §5).
+                array_map(static fn (string $id): string => 'trainRule_'.$id, array_keys(TrainBikeRules::RULES)),
+                array_map(static fn (string $id): string => $t->trans('map.train_rule_'.$id), array_keys(TrainBikeRules::RULES)),
+            ) + [
                 // The OSM question on a new place, asked in the drawer where
                 // the place is approved (catalog-data-model.md §5b). The
                 // desk's own strings, so the two surfaces cannot drift.

@@ -25,6 +25,11 @@ Multimodal access points — stations with bikes-on-train, the gateway to the cl
   ferry terminals have it, and no station does. Step-free access, bike parking,
   lift or ramp and bike ticket have no OSM source in the harvest and stay
   community fields.
+- **Bikes on board from the rail company.** A station or halt (`train=yes`) with no OSM
+  answer shows its country's main rail company's rule, or the rule of the
+  company its `operator` tag names when that company has its own, with a link
+  to the company page ([coverage-provider.md §5](../coverage-provider.md)).
+  Metro, tram and funicular stops show none.
 
 ## Edit form
 ### Fix details

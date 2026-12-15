@@ -182,6 +182,8 @@ final class CoverageRepository
             // of POIs that have no Commons file at all.
             'photo' => self::photoPossible($tags),
             'ferryRoute' => null === $routeRef ? null : $this->ferryRoute($routeRef),
+            // OSM says nothing about bikes on trains: the country's or company's rule (coverage-provider.md §5).
+            'trainRule' => TrainBikeRules::forPoint($row['letter'], $row['country_code'], $tags),
             'curated' => null === $row['item_id']
                 ? null
                 : $this->curatedOverlay(
@@ -305,14 +307,14 @@ final class CoverageRepository
      * One coverage row and the served item standing for it, if any.
      * Curated join matches CatalogProvider::curatedRefs().
      *
-     * @return array{ref: string, letter: string, kind: string|null, name: string|null, lat: string|float, lng: string|float, tags: string, item_id: int|string|null, item_state: string|null, item_name: string|null, item_attributes: string|null, item_letter: string|null, item_lat: string|float|null, item_lng: string|float|null}|null
+     * @return array{ref: string, letter: string, kind: string|null, name: string|null, country_code: string|null, lat: string|float, lng: string|float, tags: string, item_id: int|string|null, item_state: string|null, item_name: string|null, item_attributes: string|null, item_letter: string|null, item_lat: string|float|null, item_lng: string|float|null}|null
      */
     private function detailRow(string $osmType, int $osmId): ?array
     {
         $ref = $osmType.'/'.$osmId;
-        /** @var array{ref: string, letter: string, kind: string|null, name: string|null, lat: string|float, lng: string|float, tags: string, item_id: int|string|null, item_state: string|null, item_name: string|null, item_attributes: string|null, item_letter: string|null, item_lat: string|float|null, item_lng: string|float|null}|false $row */
+        /** @var array{ref: string, letter: string, kind: string|null, name: string|null, country_code: string|null, lat: string|float, lng: string|float, tags: string, item_id: int|string|null, item_state: string|null, item_name: string|null, item_attributes: string|null, item_letter: string|null, item_lat: string|float|null, item_lng: string|float|null}|false $row */
         $row = $this->db->fetchAssociative(
-            'SELECT cp.ref, cp.letter, cp.kind, cp.name,
+            'SELECT cp.ref, cp.letter, cp.kind, cp.name, cp.country_code,
                     ST_Y(cp.geom) AS lat, ST_X(cp.geom) AS lng, cp.tags,
                     i.id AS item_id, i.state AS item_state, i.name AS item_name, i.attributes AS item_attributes,
                     i.letter AS item_letter, ST_Y(ST_PointOnSurface(i.geom)) AS item_lat, ST_X(ST_PointOnSurface(i.geom)) AS item_lng

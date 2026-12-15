@@ -329,7 +329,7 @@ repeated below.
   - *bike ticket needed?*
   - *website*
   - *a note for riders*
-- **OSM:** stations, ferry terminals, bike parking, bike-share docks
+- **OSM:** stations, ferry terminals, bike parking, bike-share docks. A station shows the bikes-on-train rule of its rail company, linked to the company's page
 - **Design:** ferries (schedule · season · cost · crossing time), tunnels and bridges (allowed? · shuttle? · alternative), ride-start parking and bike-share as kinds of their own; today everything enters through the one station-shaped form
 
 ## G. Shelter, per point

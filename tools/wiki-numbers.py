@@ -74,7 +74,7 @@ def numbers() -> list[tuple[str, str, str, str]]:
          "tag keys the harvest keeps on a coverage row; every other key is dropped at parse time",
          "`pipeline/contract/coverage-contract.json`"),
         ("drawer-tag-whitelist",
-         len(re.findall(r"'([a-z:_]+)'", whitelist)),
+         len(re.findall(r"'([A-Za-z:_]+)'", whitelist)),
          "of those keys the POI drawer is allowed to render",
          "`web/src/Coverage/CoverageRepository.php`"),
         ("map-modules",
