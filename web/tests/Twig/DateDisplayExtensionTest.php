@@ -30,6 +30,7 @@ final class DateDisplayExtensionTest extends TestCase
         ?DateFormat $format,
         string $locale = 'en',
         TimeFormat $time = TimeFormat::Auto,
+        ?string $route = null,
     ): DateDisplayExtension {
         // A stub, not a mock: nothing here verifies HOW Security is called,
         // only what it hands back, and phpunit.dist.xml fails the run on the
@@ -43,6 +44,7 @@ final class DateDisplayExtensionTest extends TestCase
 
         $request = new Request();
         $request->setLocale($locale);
+        $request->attributes->set('_route', $route);
         $stack = new RequestStack();
         $stack->push($request);
 
@@ -80,6 +82,15 @@ final class DateDisplayExtensionTest extends TestCase
         self::assertSame('1 August 2026', $this->extension(DateFormat::Long, 'en')->date(self::WHEN));
         self::assertSame('1 Aug 2026', $this->extension(DateFormat::Long, 'en')->date(self::WHEN, true));
         self::assertSame('1 augustus 2026', $this->extension(DateFormat::Long, 'nl')->date(self::WHEN));
+    }
+
+    public function testAStaffPageWritesTheDateInNumbersInTheReadersOrder(): void
+    {
+        self::assertSame('01-08-2026', $this->extension(DateFormat::Long, route: 'moderate_countries')->date(self::WHEN, true));
+        self::assertSame('2026-08-01', $this->extension(DateFormat::Ymd, route: 'admin')->date(self::WHEN));
+        self::assertSame('08/01/2026', $this->extension(DateFormat::Auto, 'en', route: 'admin')->date(self::WHEN));
+        self::assertSame('01-08-2026', $this->extension(DateFormat::Auto, 'nl', route: 'moderate_queue')->date(self::WHEN));
+        self::assertSame('1 Aug 2026', $this->extension(DateFormat::Long, route: 'account_settings')->date(self::WHEN, true));
     }
 
     /**

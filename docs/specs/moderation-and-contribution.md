@@ -3039,6 +3039,10 @@ row shows the country's status (planned, seeded, live) and six columns:
 | About and geography | the region page's first text: per language the Wikipedia `extract` in `region.context`, replaced by the local text in `region.context_curated` where one exists (`RegionLead`) | fewer than the shown regions |
 | History, nature and culture | regions whose `region.story` has a `text` in any language | fewer than the shown regions |
 
+The dates under the counts are numbers, as on every staff page
+([account-and-auth.md §9](account-and-auth.md)): 15-12-2026 for a reader who
+chose 15 December 2026.
+
 The two text columns count shown regions (`pending` false), as "4 of 13". A
 country with no shown region has a gap in both. Each text also says where it
 came from: `wikipedia` (the harvested About text), `written` (a local text

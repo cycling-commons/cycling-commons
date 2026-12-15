@@ -66,3 +66,8 @@ test('the long format is day, month name, year in every language', () => {
   assert.equal(load({ format: 'long', time: 'h24', locale: 'en', timeZone: 'Europe/Amsterdam' }).window.ccDate(WHEN), '1 August 2026');
   assert.equal(load({ format: 'long', time: 'h24', locale: 'nl', timeZone: 'Europe/Amsterdam' }).window.ccDate(WHEN), '1 augustus 2026');
 });
+
+test('num, the staff pages\' numeric form, is the language\'s own order with two-digit day and month', () => {
+  assert.equal(load({ format: 'num', time: 'h24', locale: 'en', timeZone: 'Europe/Amsterdam' }).window.ccDate(WHEN), '08/01/2026');
+  assert.equal(load({ format: 'num', time: 'h24', locale: 'nl', timeZone: 'Europe/Amsterdam' }).window.ccDate(WHEN), '01-08-2026');
+});

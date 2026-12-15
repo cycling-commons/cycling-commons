@@ -1684,6 +1684,17 @@ pattern is fixed, only month **names** localise. `long` is `d MMMM y`:
 1 August 2026, 1 augustus 2026. A row in a list or table (`cc_date(true)`)
 shortens the month name: 1 Aug 2026.
 
+**Staff pages write dates in numbers.** On the admin and curator pages (route
+names starting `admin` or `moderate`) a date is numbers in the order the reader
+chose: `long` becomes `dd-MM-yyyy`, `auto` the language's short form with a
+four-digit year (08/01/2026 in English, 01-08-2026 in Dutch), and the three
+numeric formats stay as they are. `cc_date`, `cc_datetime` and the admin
+screens' `DateTimeField`s (`DatePreference::datePattern()`) follow it, and
+`cc_user_date_format()` hands the browser the same choice (`num` for `auto`).
+Example: a curator who chose 1 August 2026 reads 15-12-2026 on
+`/moderate/countries` and 15 December 2026 on their account page. Riders' own
+pages keep the chosen format.
+
 `App\Account\TimeFormat`: `auto | h24 | h12`, on `users.time_format`, is a
 **second, independent** preference, never derived from the date order
 (month-first does not imply twelve-hour): someone can want `01-08-2026` and

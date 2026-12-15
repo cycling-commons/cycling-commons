@@ -42,7 +42,7 @@ final class DateDisplayExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('cc_user_date_format', fn (): string => $this->preference()->value),
+            new TwigFunction('cc_user_date_format', fn (): string => $this->staffPage() ? $this->preference()->numericValue() : $this->preference()->value),
             new TwigFunction('cc_user_time_format', fn (): string => $this->timePreference()->value),
         ];
     }
@@ -55,7 +55,7 @@ final class DateDisplayExtension extends AbstractExtension
             return '';
         }
 
-        return $this->formatter(\IntlDateFormatter::MEDIUM, \IntlDateFormatter::NONE, $this->preference()->pattern($short))
+        return $this->formatter(\IntlDateFormatter::MEDIUM, \IntlDateFormatter::NONE, $this->datePattern($short))
             ->format($when) ?: '';
     }
 
@@ -71,7 +71,7 @@ final class DateDisplayExtension extends AbstractExtension
         // A moment in time reads in the reader's zone; a visitor reads UTC.
         $user = $this->security->getUser();
         $zone = $user instanceof User ? $user->effectiveTimeZone() : 'UTC';
-        $datePattern = $this->preference()->pattern($short);
+        $datePattern = $this->datePattern($short);
         $timePattern = $time->pattern();
 
         if (null === $datePattern && null === $timePattern) {
@@ -116,6 +116,22 @@ final class DateDisplayExtension extends AbstractExtension
         return null === $when
             ? ''
             : ($this->formatter(\IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'LLLL yyyy')->format($when) ?: '');
+    }
+
+    /** On a staff page a date is always numbers, in the order the reader chose. */
+    private function datePattern(bool $short): ?string
+    {
+        $format = $this->preference();
+
+        return $this->staffPage() ? $format->numericPattern($this->locale()) : $format->pattern($short);
+    }
+
+    /** The admin and curator pages: their route names start with `admin` or `moderate`. */
+    private function staffPage(): bool
+    {
+        $route = $this->requestStack->getCurrentRequest()?->attributes->get('_route');
+
+        return \is_string($route) && (str_starts_with($route, 'admin') || str_starts_with($route, 'moderate'));
     }
 
     private function preference(): DateFormat

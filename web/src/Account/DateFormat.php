@@ -37,6 +37,26 @@ enum DateFormat: string
         };
     }
 
+    /** The same date in numbers, for the staff pages (/admin, /moderate): Long keeps its day-first order. */
+    public function numericPattern(string $locale): string
+    {
+        return match ($this) {
+            self::Ymd, self::Dmy, self::Mdy => (string) $this->pattern(),
+            self::Long => (string) self::Dmy->pattern(),
+            self::Auto => self::localeNumericPattern($locale),
+        };
+    }
+
+    /** {@see self::numericPattern()} as `js/cc-dates.js` names it; `num` is the language's own numeric form. */
+    public function numericValue(): string
+    {
+        return match ($this) {
+            self::Long => self::Dmy->value,
+            self::Auto => 'num',
+            default => $this->value,
+        };
+    }
+
     public function labelKey(): string
     {
         return match ($this) {
@@ -46,5 +66,13 @@ enum DateFormat: string
             self::Mdy => 'form.date_format_mdy',
             self::Long => 'form.date_format_long',
         };
+    }
+
+    /** The language's short numeric date with two-digit day and month and a four-digit year: 01-08-2026 in Dutch, 08/01/2026 in English. */
+    private static function localeNumericPattern(string $locale): string
+    {
+        $short = (new \IntlDateFormatter($locale, \IntlDateFormatter::SHORT, \IntlDateFormatter::NONE))->getPattern();
+
+        return preg_replace(['/y+/', '/(?<!M)M(?!M)/', '/(?<!d)d(?!d)/'], ['yyyy', 'MM', 'dd'], $short) ?? 'yyyy-MM-dd';
     }
 }

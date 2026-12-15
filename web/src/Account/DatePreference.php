@@ -8,6 +8,7 @@ namespace App\Account;
 
 use App\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * The viewer's date and time formats, for code that writes a date outside
@@ -16,7 +17,7 @@ use Symfony\Bundle\SecurityBundle\Security;
  * `js/cc-dates.js`; all three read the preference through this one answer, so
  * a rider who picks 01-08-2026 reads 01-08-2026 everywhere.
  *
- * A null pattern means "the locale decides", which is what Auto is.
+ * The admin screens write dates in numbers ({@see DateFormat::numericPattern()}).
  *
  * @see docs/specs/account-and-auth.md §9
  *
@@ -24,7 +25,7 @@ use Symfony\Bundle\SecurityBundle\Security;
  */
 final readonly class DatePreference
 {
-    public function __construct(private Security $security)
+    public function __construct(private Security $security, private RequestStack $requestStack)
     {
     }
 
@@ -42,10 +43,10 @@ final readonly class DatePreference
         return $user instanceof User ? $user->getTimeFormat() : TimeFormat::Auto;
     }
 
-    /** ICU date pattern, or null to leave it to the locale. */
-    public function datePattern(): ?string
+    /** ICU date pattern for the admin screens: always numbers, in the order the viewer chose. */
+    public function datePattern(): string
     {
-        return $this->dateFormat()->pattern();
+        return $this->dateFormat()->numericPattern($this->requestStack->getCurrentRequest()?->getLocale() ?? 'en');
     }
 
     /** ICU time pattern, or null to leave it to the locale. */
@@ -54,18 +55,12 @@ final readonly class DatePreference
         return $this->timeFormat()->pattern();
     }
 
-    /**
-     * One ICU pattern for a date and a time together, or null when both sides
-     * are left to the locale.
-     */
-    public function dateTimePattern(): ?string
+    /** One ICU pattern for a date and a time together; an Auto clock takes the language's own. */
+    public function dateTimePattern(): string
     {
-        $date = $this->datePattern();
-        $time = $this->timePattern();
-        if (null === $date && null === $time) {
-            return null;
-        }
+        $time = $this->timePattern()
+            ?? (new \IntlDateFormatter($this->requestStack->getCurrentRequest()?->getLocale() ?? 'en', \IntlDateFormatter::NONE, \IntlDateFormatter::SHORT))->getPattern();
 
-        return trim(($date ?? 'yyyy-MM-dd').' '.($time ?? 'HH:mm'));
+        return $this->datePattern().' '.$time;
     }
 }

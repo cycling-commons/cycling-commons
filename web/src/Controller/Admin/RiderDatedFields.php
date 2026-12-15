@@ -27,12 +27,9 @@ trait RiderDatedFields
         $this->riderDates = $riderDates;
     }
 
-    /** A DateTimeField in the viewer's format, or the locale's when they chose Auto. */
+    /** A DateTimeField in numbers, in the viewer's date order and clock. */
     private function riderDateTime(string $property, ?string $label = null): DateTimeField
     {
-        $field = DateTimeField::new($property, $label);
-        $pattern = $this->riderDates->dateTimePattern();
-
-        return null === $pattern ? $field : $field->setFormat($pattern);
+        return DateTimeField::new($property, $label)->setFormat($this->riderDates->dateTimePattern());
     }
 }

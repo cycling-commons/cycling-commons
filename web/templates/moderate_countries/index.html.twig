@@ -44,16 +44,16 @@
         <summary><div class="cv-grid">
           <span class="cv-name">{{ c.name }}<span class="cv-tag {{ c.status }}">{{ ('countries_desk.status.' ~ c.status)|trans }}</span></span>
           <span class="cv-cell" data-l="{{ 'countries_desk.col.places'|trans }}">
-            {%- if c.places > 0 %}{{ c.places|number_format }}{% if c.placesLoadedAt %}<small>{{ c.placesLoadedAt }}</small>{% endif %}
+            {%- if c.places > 0 %}{{ c.places|number_format }}{% if c.placesLoadedAt %}<small>{{ c.placesLoadedAt|cc_date(true) }}</small>{% endif %}
             {%- else %}<span class="cv-miss">{{ 'countries_desk.missing'|trans }}</span>{% endif -%}
           </span>
           <span class="cv-cell" data-l="{{ 'countries_desk.col.surfaces'|trans }}">
-            {%- if c.surfaceWays %}{{ c.surfaceWays|number_format }}<small>{{ c.surfaceLoadedAt }}</small>
+            {%- if c.surfaceWays %}{{ c.surfaceWays|number_format }}<small>{{ c.surfaceLoadedAt|cc_date(true) }}</small>
             {%- else %}<span class="cv-miss">{{ 'countries_desk.missing'|trans }}</span>{% endif -%}
           </span>
           <span class="cv-cell" data-l="{{ 'countries_desk.col.elevation'|trans }}">
-            {%- if c.elevation is same as(true) %}{{ 'countries_desk.has_dem'|trans }}<small>{{ c.elevationCheckedAt }}</small>
-            {%- elseif c.elevation is same as(false) %}<span class="cv-miss">{{ 'countries_desk.no_dem'|trans }}</span><small>{{ c.elevationCheckedAt }}</small>
+            {%- if c.elevation is same as(true) %}{{ 'countries_desk.has_dem'|trans }}<small>{{ c.elevationCheckedAt|cc_date(true) }}</small>
+            {%- elseif c.elevation is same as(false) %}<span class="cv-miss">{{ 'countries_desk.no_dem'|trans }}</span><small>{{ c.elevationCheckedAt|cc_date(true) }}</small>
             {%- else %}<span class="cv-miss">{{ 'countries_desk.not_recorded'|trans }}</span>{% endif -%}
           </span>
           <span class="cv-cell" data-l="{{ 'countries_desk.col.train'|trans }}">
