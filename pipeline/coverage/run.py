@@ -14,6 +14,7 @@ Entrypoint: python -m coverage.run  (dev: `make coverage-refresh`).
 import argparse
 import contextlib
 import hashlib
+import http.client
 import json
 import resource
 import os
@@ -21,6 +22,7 @@ import pathlib
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from collections.abc import Iterable
 
@@ -91,6 +93,34 @@ def _md5(path: pathlib.Path) -> str:
 STALE_PART_S = 6 * 3600
 
 
+# Waits before the 2nd and 3rd try: a short Geofabrik 502 failed a whole prod run (155).
+DOWNLOAD_RETRY_WAITS_S = (30, 60)
+
+
+def _retryable(err: Exception) -> bool:
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code >= 500
+    return isinstance(err, (OSError, http.client.HTTPException))
+
+
+def _download(url: str, tmp: pathlib.Path, region: str) -> str:
+    """Stream url into tmp, retrying 5xx, timeouts and dropped connections; returns the resolved URL."""
+    for attempt in range(len(DOWNLOAD_RETRY_WAITS_S) + 1):
+        try:
+            with open(tmp, "wb") as out, urllib.request.urlopen(url, timeout=600) as r:
+                resolved = r.geturl()
+                while chunk := r.read(1 << 20):
+                    out.write(chunk)
+            return resolved
+        except Exception as err:
+            if attempt == len(DOWNLOAD_RETRY_WAITS_S) or not _retryable(err):
+                raise
+            wait = DOWNLOAD_RETRY_WAITS_S[attempt]
+            print(f"[coverage] {region}: download failed ({err}), retrying in {wait}s", file=sys.stderr)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def fetch_pbf(region: str, workdir: pathlib.Path) -> pathlib.Path:
     """Download <region>-latest.osm.pbf, md5-verified; skip when unchanged.
 
@@ -156,11 +186,9 @@ def fetch_pbf(region: str, workdir: pathlib.Path) -> pathlib.Path:
     fd, name = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".part.")
     tmp = pathlib.Path(name)
     os.fchmod(fd, 0o644)  # mkstemp creates 0600; the other environment reads the result
+    os.close(fd)
     try:
-        with os.fdopen(fd, "wb") as out, urllib.request.urlopen(url, timeout=600) as r:
-            resolved = r.geturl()
-            while chunk := r.read(1 << 20):
-                out.write(chunk)
+        resolved = _download(url, tmp, region)
         got = _md5(tmp)
         md5_sources = [resolved + ".md5", *([url + ".md5"] * 4)]
         want = None

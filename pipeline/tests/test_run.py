@@ -145,6 +145,65 @@ def test_fetch_pbf_recovers_when_md5_mirror_lags(monkeypatch, tmp_path):
     assert not list(tmp_path.glob("*.part*"))
 
 
+def _flaky_download(pbf: bytes, errors: list):
+    """urlopen double whose .pbf GETs raise the given errors in turn, then serve pbf."""
+    n = {"pbf": 0}
+
+    def fake_urlopen(url, timeout=None):
+        if url.endswith(".md5"):
+            return io.BytesIO(f"{hashlib.md5(pbf).hexdigest()}  x-latest.osm.pbf\n".encode())
+        n["pbf"] += 1
+        if n["pbf"] <= len(errors):
+            raise errors[n["pbf"] - 1]
+        return _Resp(pbf, url)
+
+    return fake_urlopen, n
+
+
+def _http_error(code: int):
+    return run.urllib.error.HTTPError("https://download.geofabrik.de/x.osm.pbf", code, "err", {}, None)
+
+
+def test_fetch_pbf_retries_a_geofabrik_502_and_a_timeout(monkeypatch, tmp_path):
+    """europe/switzerland, prod run 155: one 502 Bad Gateway failed the region and turned the run partial."""
+    monkeypatch.delenv("COVERAGE_PBF_DIR", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
+    waits = []
+    monkeypatch.setattr(run.time, "sleep", waits.append)
+    pbf = b"switzerland extract bytes"
+    fake, n = _flaky_download(pbf, [_http_error(502), TimeoutError("The read operation timed out")])
+    monkeypatch.setattr(run.urllib.request, "urlopen", fake)
+    dest = run.fetch_pbf("europe/switzerland", tmp_path)
+    assert dest.read_bytes() == pbf
+    assert n["pbf"] == 3
+    assert waits[:2] == [30, 60]
+    assert not list(tmp_path.glob("*.part*"))
+
+
+def test_fetch_pbf_gives_up_after_three_failed_downloads(monkeypatch, tmp_path):
+    monkeypatch.delenv("COVERAGE_PBF_DIR", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
+    monkeypatch.setattr(run.time, "sleep", lambda *a, **k: None)
+    fake, n = _flaky_download(b"x", [_http_error(502)] * 5)
+    monkeypatch.setattr(run.urllib.request, "urlopen", fake)
+    with pytest.raises(run.urllib.error.HTTPError):
+        run.fetch_pbf("europe/switzerland", tmp_path)
+    assert n["pbf"] == 3
+    assert not list(tmp_path.glob("*.part*"))
+
+
+def test_fetch_pbf_does_not_retry_a_404(monkeypatch, tmp_path):
+    """A wrong region name will not fix itself: fail at once."""
+    monkeypatch.delenv("COVERAGE_PBF_DIR", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
+    monkeypatch.setattr(run.time, "sleep", lambda *a, **k: None)
+    fake, n = _flaky_download(b"x", [_http_error(404)])
+    monkeypatch.setattr(run.urllib.request, "urlopen", fake)
+    with pytest.raises(run.urllib.error.HTTPError):
+        run.fetch_pbf("europe/nowhere", tmp_path)
+    assert n["pbf"] == 1
+
+
 def _slow_md5_mirror(pbf: bytes, slow_reads: int):
     """urlopen double whose first `slow_reads` .md5 fetches time out the way a slow
     Geofabrik does: a bare TimeoutError from the response read, not a URLError."""
