@@ -1,0 +1,64 @@
+docs/specs/edit-items/F-getting-there.md
+  s_10dffe8924b77b::t_36106440e4a868 28-29
+  s_10dffe8924b77b::t_306bb0e2c71cd6 30-32
+pipeline/contract/coverage-contract.json
+  s_10dffe8924b77b::t_e3a49a579001ed 369,372
+web/src/Coverage/CoverageRepository.php
+  s_10dffe8924b77b::t_49590eabde47c4 185-186,315,317
+  s_10dffe8924b77b::t_15ca76e825fa0a 310
+web/assets/map/coverage.js
+  s_10dffe8924b77b::t_07cc8bf1605afc 344
+  s_10dffe8924b77b::t_be10fb01282565 345
+wiki/developers/numbers.md
+  s_10dffe8924b77b::t_ab43de0677d0a3 26-27
+web/translations/messages.en.yaml
+  s_10dffe8924b77b::t_ec5089a7d7e470 2324-2339
+tools/wiki-numbers.py
+  s_10dffe8924b77b::t_29c4c746e89643 77
+web/translations/messages.fr.yaml
+  s_10dffe8924b77b::t_ec5089a7d7e470 1700-1715
+web/assets/map/drawer.js
+  s_10dffe8924b77b::t_07cc8bf1605afc 284-285
+  s_10dffe8924b77b::t_e9be59d9b91205 286
+  s_10dffe8924b77b::t_8716f15f22e78a 287
+web/translations/messages.es.yaml
+  s_10dffe8924b77b::t_ec5089a7d7e470 2331-2346
+docs/specs/coverage-provider.md
+  s_10dffe8924b77b::t_ab43de0677d0a3 199,201
+  s_10dffe8924b77b::t_01bdb4a71ebb34 1182-1186
+  s_10dffe8924b77b::t_36106440e4a868 190,1187-1197
+  s_10dffe8924b77b::t_9652cfbd3eaaaf 196
+  s_10dffe8924b77b::t_35620af40db49b 206,1198-1201
+web/translations/messages.nl.yaml
+  s_10dffe8924b77b::t_ec5089a7d7e470 1702-1717
+web/src/Coverage/TrainBikeRules.php
+  s_10dffe8924b77b::t_8d77e1e734224b 1-58,62-72,74-84,87-88
+  s_10dffe8924b77b::t_01bdb4a71ebb34 59-61,73
+  s_10dffe8924b77b::t_60b762f2a0d6ca 85-86
+web/src/Controller/MapController.php
+  s_10dffe8924b77b::t_07cc8bf1605afc 485,973-977
+  s_10dffe8924b77b::t_5dcb52dcfb3535 42
+web/tests/Coverage/TrainBikeRulesTest.php
+  s_10dffe8924b77b::t_01bdb4a71ebb34 23-24,29-32,35,37,40-46
+  s_10dffe8924b77b::t_ccfcd4f22d221a 1-22,25-28,33-34,36,38-39,47-61
+web/translations/messages.de.yaml
+  s_10dffe8924b77b::t_ec5089a7d7e470 1705-1720
+wiki/data-catalog.md
+  s_10dffe8924b77b::t_be4d5449c2f6ae 332
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "403971f5b6c864890ab7989412f51f624910d3ec",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
