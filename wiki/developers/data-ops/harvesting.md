@@ -45,8 +45,20 @@ The pipeline's scratch directory `/data/work` is a **named Docker volume** (`cc_
 persists across runs, restarts, and `docker compose down`; only `docker volume rm` clears it. So the
 gigabytes above stay on disk between harvests.
 
-On every run, `fetch_pbf` downloads only the tiny `.md5` companion file (a few bytes), compares it to
-the hash of the cached `.pbf`, and if they match it skips the download entirely:
+A cached `.pbf` younger than 24 hours is used as it is, without asking Geofabrik anything.
+Geofabrik rebuilds `-latest` every night, so a file from the last day is current enough. Staging and
+production share the download folder: production onboarding a country the morning after staging did
+reuses staging's files instead of downloading gigabytes again.
+
+<!-- CODE-FROM pipeline/coverage/run.py -->
+```
+print(f"[coverage] {region}: PBF is {int(age_h)}h old (under {max_age_h:g}h), skipping download")
+```
+
+`COVERAGE_PBF_MAX_AGE_H` sets that age in hours; `0` asks Geofabrik every time.
+
+An older file is checked: `fetch_pbf` downloads only the tiny `.md5` companion file (a few bytes),
+compares it to the hash of the cached `.pbf`, and if they match it skips the download entirely:
 
 <!-- CODE-FROM pipeline/coverage/run.py -->
 ```
@@ -54,8 +66,8 @@ print(f"[coverage] {region}: PBF unchanged, skipping download")
 ```
 
 So there is **no "update" flag to pass**: freshness is decided per file, automatically. A re-run
-re-downloads a country *only* when Geofabrik's daily rebuild actually changed that country's extract.
-Re-running the harvest an hour after a successful one re-downloads nothing.
+re-downloads a country *only* when its file is over a day old and Geofabrik's daily rebuild changed
+that country's extract. Re-running the harvest an hour after a successful one re-downloads nothing.
 
 Two ways to bypass the network entirely:
 

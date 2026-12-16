@@ -52,6 +52,8 @@ from . import water
 from . import way_surface
 
 GEOFABRIK_BASE = "https://download.geofabrik.de"
+# A PBF on disk younger than this is used as it is (COVERAGE_PBF_MAX_AGE_H overrides).
+PBF_MAX_AGE_H = 24.0
 
 # Fixed advisory-lock key for the whole coverage run (coverage-provider.md §3). Any stable
 # non-zero bigint that no other advisory-lock user on the CC cluster shares; CC
@@ -121,6 +123,20 @@ def _download(url: str, tmp: pathlib.Path, region: str) -> str:
     raise AssertionError("unreachable")
 
 
+def _pbf_max_age_h() -> float:
+    """COVERAGE_PBF_MAX_AGE_H: hours a PBF on disk is used without asking Geofabrik; 0 always asks."""
+    raw = os.environ.get("COVERAGE_PBF_MAX_AGE_H", "").strip()
+    if not raw:
+        return PBF_MAX_AGE_H
+    try:
+        value = float(raw)
+    except ValueError:
+        value = -1.0
+    if not value >= 0:
+        raise RuntimeError(f"COVERAGE_PBF_MAX_AGE_H must be a number of hours, 0 or more; got {raw!r}")
+    return value
+
+
 def fetch_pbf(region: str, workdir: pathlib.Path) -> pathlib.Path:
     """Download <region>-latest.osm.pbf, md5-verified; skip when unchanged.
 
@@ -153,6 +169,13 @@ def fetch_pbf(region: str, workdir: pathlib.Path) -> pathlib.Path:
                 f"{dest.parent} — run the region once online first")
         print(f"[coverage] {region}: offline, using {dest.name} as it stands")
         return dest
+    # Geofabrik rebuilds -latest every night; a PBF from the last day is current enough.
+    max_age_h = _pbf_max_age_h()
+    if max_age_h > 0 and dest.is_file():
+        age_h = (time.time() - dest.stat().st_mtime) / 3600
+        if age_h < max_age_h:
+            print(f"[coverage] {region}: PBF is {int(age_h)}h old (under {max_age_h:g}h), skipping download")
+            return dest
     # Race-tolerant skip: a stale mirror .md5 here at worst forces a needless
     # re-download, never a crash — so a flaky .md5 must not block a needed load.
     try:

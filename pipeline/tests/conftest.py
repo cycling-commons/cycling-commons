@@ -26,6 +26,12 @@ def _no_shared_pbf_dir(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _pbf_age_check_off(monkeypatch):
+    """The download tests write fresh PBFs and expect Geofabrik to be asked; the age rule has its own tests."""
+    monkeypatch.setenv("COVERAGE_PBF_MAX_AGE_H", "0")
+
+
+@pytest.fixture(autouse=True)
 def _no_lake_harvest(monkeypatch):
     """The harvest tests fake their PBFs: the lake step (coverage/water.py) reads none."""
     from coverage import water

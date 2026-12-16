@@ -81,6 +81,67 @@ def test_fetch_pbf_offline_without_a_local_file_aborts(monkeypatch, tmp_path):
         run.fetch_pbf("europe/belgium", tmp_path)
 
 
+def _no_network(*args, **kwargs):
+    raise AssertionError("Geofabrik asked although the PBF on disk is recent")
+
+
+def test_fetch_pbf_uses_a_pbf_younger_than_a_day_without_asking(monkeypatch, tmp_path, capsys):
+    # Staging onboarded Poland last night; production's promote the next morning
+    # must not download the same 8.5 GB again because Geofabrik rebuilt -latest.
+    monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_OFFLINE", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_MAX_AGE_H", raising=False)
+    dest = tmp_path / "europe-poland-latest.osm.pbf"
+    dest.write_bytes(b"last night's bytes")
+    ten_hours_ago = run.time.time() - 10 * 3600
+    os.utime(dest, (ten_hours_ago, ten_hours_ago))
+    monkeypatch.setattr(run.urllib.request, "urlopen", _no_network)
+    assert run.fetch_pbf("europe/poland", tmp_path) == dest
+    assert "europe/poland: PBF is 10h old (under 24h), skipping download" in capsys.readouterr().out
+
+
+def test_fetch_pbf_asks_geofabrik_when_the_pbf_is_older_than_the_max_age(monkeypatch, tmp_path):
+    monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_OFFLINE", raising=False)
+    monkeypatch.setenv("COVERAGE_PBF_MAX_AGE_H", "24")
+    dest = tmp_path / "europe-poland-latest.osm.pbf"
+    dest.write_bytes(b"yesterday's bytes")
+    day_and_a_bit_ago = run.time.time() - 25 * 3600
+    os.utime(dest, (day_and_a_bit_ago, day_and_a_bit_ago))
+    md5 = hashlib.md5(dest.read_bytes()).hexdigest()
+    calls = []
+
+    def fake_urlopen(url, timeout=None):
+        calls.append(url)
+        return io.BytesIO(f"{md5}  europe-poland-latest.osm.pbf\n".encode())
+
+    monkeypatch.setattr(run.urllib.request, "urlopen", fake_urlopen)
+    assert run.fetch_pbf("europe/poland", tmp_path) == dest
+    assert calls == ["https://download.geofabrik.de/europe/poland-latest.osm.pbf.md5"]
+
+
+def test_fetch_pbf_max_age_follows_the_setting(monkeypatch, tmp_path):
+    monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_OFFLINE", raising=False)
+    monkeypatch.setenv("COVERAGE_PBF_MAX_AGE_H", "48")
+    dest = tmp_path / "europe-poland-latest.osm.pbf"
+    dest.write_bytes(b"bytes from the day before yesterday")
+    thirty_hours_ago = run.time.time() - 30 * 3600
+    os.utime(dest, (thirty_hours_ago, thirty_hours_ago))
+    monkeypatch.setattr(run.urllib.request, "urlopen", _no_network)
+    assert run.fetch_pbf("europe/poland", tmp_path) == dest
+
+
+def test_fetch_pbf_a_bad_max_age_aborts(monkeypatch, tmp_path):
+    monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
+    monkeypatch.delenv("COVERAGE_PBF_OFFLINE", raising=False)
+    monkeypatch.setenv("COVERAGE_PBF_MAX_AGE_H", "a day")
+    (tmp_path / "europe-poland-latest.osm.pbf").write_bytes(b"bytes")
+    monkeypatch.setattr(run.urllib.request, "urlopen", _no_network)
+    with pytest.raises(RuntimeError, match="COVERAGE_PBF_MAX_AGE_H"):
+        run.fetch_pbf("europe/poland", tmp_path)
+
+
 def test_fetch_pbf_skips_unchanged_download(monkeypatch, tmp_path):
     monkeypatch.delenv("COVERAGE_PBF_OFFLINE", raising=False)
     monkeypatch.delenv("COVERAGE_PBF_PATH", raising=False)
