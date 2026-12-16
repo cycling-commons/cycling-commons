@@ -1,0 +1,38 @@
+web/translations/messages.fr.yaml
+  s_10dffe8924b77b::t_6136a3d48ccef9 5607,5609-5614
+  s_10dffe8924b77b::t_a881f061ee210e 5608
+web/translations/messages.en.yaml
+  s_10dffe8924b77b::t_a881f061ee210e 5630
+  s_10dffe8924b77b::t_6136a3d48ccef9 5629,5631-5636
+web/src/Content/ReleaseNotes.php
+  s_10dffe8924b77b::t_6136a3d48ccef9 64-67,69-82,84-92
+  s_10dffe8924b77b::t_a881f061ee210e 68,83
+  s_10dffe8924b77b::t_a511ec800f2a6d 63
+web/.env
+  s_10dffe8924b77b::t_6136a3d48ccef9 309
+web/translations/messages.es.yaml
+  s_10dffe8924b77b::t_6136a3d48ccef9 5639,5641-5646
+  s_10dffe8924b77b::t_a881f061ee210e 5640
+web/translations/messages.de.yaml
+  s_10dffe8924b77b::t_6136a3d48ccef9 5612,5614-5619
+  s_10dffe8924b77b::t_a881f061ee210e 5613
+web/translations/messages.nl.yaml
+  s_10dffe8924b77b::t_a881f061ee210e 5612
+  s_10dffe8924b77b::t_6136a3d48ccef9 5611,5613-5618
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "95efd96664b83249381621d81eaf9351dd9188d8",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
