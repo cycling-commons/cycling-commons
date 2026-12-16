@@ -5619,6 +5619,7 @@ changelog:
   v0913_curator_fixes: "<b>Unter den kleineren Korrekturen:</b> Eine zweite Straße auf demselben Abschnitt ergänzt die erste um das, was sie mitbringt, wenn du sie freigibst, und eine Karte zeigt keinen Wert mehr, der sich nicht geändert hat."
   v0918_countries: "<b>Polen, Tschechien, die Slowakei und Litauen sind auf der Karte.</b> Du kannst dort jetzt Orte, Anstiege und Routen finden und hinzufügen."
   v0918_scout_android: "<b>Scout für Android ist da.</b> Hol dir die Scout-App für Android-Handys bei Google Play. Melde dich mit deinem Konto an, und die Markierungen und Fotos, die du damit sendest, warten hier in deinem Scout-Eingang."
+  v0918_scout_page: "<b>Die Scout-Seite zeigt, wie Verkehr gemessen wird.</b> Eine Zeichnung zeigt, wie aus den Zählungen des Radars ruhige und stark befahrene Straßen werden. Die Store-Abzeichen von Garmin und Google Play stehen jetzt nebeneinander."
   v0918_train_rule: "<b>Das Rad im Zug, am Bahnhof.</b> Ein Bahnhof zeigt die Regel seiner Bahngesellschaft für Räder im Zug, mit einem Link zur Seite der Gesellschaft."
   v0918_station_parking: "<b>Radparken am Bahnhof.</b> Ein Bahnhof zeigt die Radabstellanlagen in der Nähe, zuerst bewachte Anlagen, Fahrradhäuser und Fahrradboxen."
   v0918_icons_zoom: "<b>Symbole erscheinen sofort, wenn du nah herangezoomt bist.</b> Eine Kategorie, die du nah einschaltest, zeigt ihre Symbole jetzt gleich."

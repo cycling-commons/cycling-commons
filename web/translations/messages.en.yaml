@@ -5636,6 +5636,7 @@ changelog:
   v0913_curator_fixes: "<b>Among smaller fixes:</b> a second road on the same stretch adds what it brings to the first when you approve it, and a card no longer lists a value that did not change."
   v0918_countries: "<b>Poland, Czechia, Slovakia and Lithuania are on the map.</b> You can now find and add places, climbs and routes there."
   v0918_scout_android: "<b>Scout for Android is out.</b> Get the Scout app for Android phones on Google Play. Sign in with your account, and the tags and photos you send from it wait in your Scout inbox here."
+  v0918_scout_page: "<b>The Scout page shows how traffic is measured.</b> A drawing shows how the radar's counts become quiet and busy roads. The Garmin and Google Play store badges now sit side by side."
   v0918_train_rule: "<b>Bikes on the train, at the station.</b> A train station shows its rail company's rule for bikes on board, with a link to the company's page."
   v0918_station_parking: "<b>Bike parking at the station.</b> A train station shows the bike parking close by, with guarded storage, indoor storage and lockers first."
   v0918_icons_zoom: "<b>Icons show at once when you are zoomed in.</b> A category you switch on close in now shows its icons straight away."

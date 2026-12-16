@@ -5646,6 +5646,7 @@ changelog:
   v0913_curator_fixes: "<b>Entre las correcciones menores:</b> una segunda carretera sobre el mismo tramo añade lo que aporta a la primera cuando la apruebas, y una tarjeta ya no muestra un valor que no cambió."
   v0918_countries: "<b>Polonia, Chequia, Eslovaquia y Lituania están en el mapa.</b> Ya puedes encontrar y añadir lugares, puertos y rutas allí."
   v0918_scout_android: "<b>Scout para Android ya está disponible.</b> Descarga la app Scout para móviles Android en Google Play. Inicia sesión con tu cuenta, y las marcas y fotos que envíes desde ella esperan aquí en tu bandeja de Scout."
+  v0918_scout_page: "<b>La página de Scout muestra cómo se mide el tráfico.</b> Un dibujo muestra cómo los recuentos del radar se convierten en carreteras tranquilas y con mucho tráfico. Las insignias de las tiendas de Garmin y Google Play están ahora una al lado de la otra."
   v0918_train_rule: "<b>La bici en el tren, en la estación.</b> Una estación de tren muestra la norma de su compañía ferroviaria para llevar bicis a bordo, con un enlace a la página de la compañía."
   v0918_station_parking: "<b>Aparcamiento de bicis en la estación.</b> Una estación de tren muestra el aparcamiento de bicis cercano, con primero los aparcamientos vigilados, los cubiertos en edificio y las taquillas."
   v0918_icons_zoom: "<b>Los iconos aparecen enseguida con el zoom cerca.</b> Una categoría que activas de cerca muestra ahora sus iconos al momento."

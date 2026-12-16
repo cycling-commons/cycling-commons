@@ -66,6 +66,7 @@ final class ReleaseNotes
             'sections' => [
                 'public' => [
                     'changelog.v0918_scout_android',
+                    'changelog.v0918_scout_page',
                     'changelog.v0918_countries',
                     'changelog.v0918_train_rule',
                     'changelog.v0918_station_parking',
@@ -81,6 +82,7 @@ final class ReleaseNotes
             ],
             'kinds' => [
                 'changelog.v0918_scout_android' => 'new',
+                'changelog.v0918_scout_page' => 'improved',
                 'changelog.v0918_countries' => 'new',
                 'changelog.v0918_train_rule' => 'new',
                 'changelog.v0918_station_parking' => 'new',
