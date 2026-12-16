@@ -4,7 +4,7 @@
 .tags-tbl th{text-align:left;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#595c4d;padding:.6rem .8rem;border-bottom:1px solid rgba(20,22,14,.15)}
 .tags-tbl td{padding:.75rem .8rem;border-bottom:1px solid rgba(20,22,14,.08);font-size:.93rem;vertical-align:baseline}
 .tags-tbl td.k{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
-.tags-tbl td .opts{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#595c4d;margin-top:.3rem}
+.tags-tbl td .opts{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--clay);margin-top:.3rem}
 .steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:1.6rem}
 .steps3 .s h4{margin:.5rem 0 .35rem}
 .steps3 .s .no{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--trail)}
