@@ -1,0 +1,15 @@
+Google Play badge
+
+The "Get it on Google Play" badge, in each language, and the Google Play
+logo in it are trademarks of Google LLC. They are NOT licensed by this
+project, and none of this project's licences apply to them.
+
+They are used, unaltered, under Google's Google Play badge guidelines, which
+allow the badge to link to an app's Google Play listing:
+
+  https://play.google.com/intl/en_us/badges/
+
+Google Play and the Google Play logo are trademarks of Google LLC.
+
+Anyone else who wants to use the badge must get it from Google and follow
+Google's terms.

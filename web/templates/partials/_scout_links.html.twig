@@ -4,10 +4,12 @@
 
    garmin_store: the Connect IQ store listing in the page's language.
    play_store: the Google Play listing of Scout for Android, in the page's language.
+   play_badge: Google's "Get it on Google Play" badge in the page's language.
    karoo_manual: the Scout for Karoo manual on the wiki. Every Karoo link
      leads there: it holds the install links, which always reach the newest
      release.
 #}
 {% macro garmin_store() %}https://apps.garmin.com/{{ {fr: 'fr-FR', nl: 'nl-NL', de: 'de-DE', es: 'es-ES'}[app.request.locale] ?? 'en-US' }}/apps/7849af70-3769-4143-bea7-8c1ea5e5f847{% endmacro %}
 {% macro play_store() %}https://play.google.com/store/apps/details?id=org.cyclingcommons.scout&amp;hl={{ app.request.locale }}{% endmacro %}
+{% macro play_badge() %}scout/google-play-badge-{{ app.request.locale in ['nl', 'fr', 'de', 'es'] ? app.request.locale : 'en' }}.png{% endmacro %}
 {% macro karoo_manual() %}{{ wiki_url }}/scout-karoo/{% endmacro %}

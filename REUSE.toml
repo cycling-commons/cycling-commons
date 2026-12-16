@@ -122,15 +122,14 @@ precedence = "override"
 SPDX-FileCopyrightText = "© Meta Platforms (mapillary-js); © Redocly (redoc)"
 SPDX-License-Identifier = "MIT"
 
-# The Android robot, Google's artwork shared under CC BY 3.0, taken from
-# Wikimedia Commons (File:Android_robot.svg). Modified: the white separator
-# strokes are the dark hero colour, so the shape reads on /scout's dark
-# chips. Credited on /credits as the licence asks. Not the Android wordmark.
+# Google's "Get it on Google Play" badges, one per language: Google's artwork
+# and marks, used unaltered under Google's badge guidelines to link Scout's
+# live store page. Not ours and not licensed by us; see the LicenseRef text.
 [[annotations]]
-path = "web/assets/scout/android-robot.svg"
+path = "web/assets/scout/google-play-badge-*.png"
 precedence = "override"
 SPDX-FileCopyrightText = "© Google LLC"
-SPDX-License-Identifier = "CC-BY-3.0"
+SPDX-License-Identifier = "LicenseRef-Google-Play-Badge"
 
 # Garmin's Connect IQ Store badge: Garmin's artwork and marks, used unaltered
 # under Garmin's Connect IQ brand guidelines to link Scout's live store page.

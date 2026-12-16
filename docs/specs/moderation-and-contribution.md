@@ -4296,22 +4296,25 @@ outstanding, in order. It reads **Send all** until the first tag has gone
   (address bar with a lock, a thin scrollbar, no window buttons). A click
   opens it large in a native `<dialog>` (`assets/js/shot-zoom.js`).
   Under the three steps sit **four drawn devices** (`_scout_devices.html.twig`,
-  inline SVG, no maker's wordmark): Garmin Edge (the real app screen, cut
+  inline SVG, no maker's wordmark), the released apps first and side by side:
+  Garmin Edge (the real app screen, cut
   from the Connect IQ store screenshot, `assets/scout/garmin-screen.webp`),
-  Hammerhead Karoo (the "gravel stretch open" screen from the Scout for Karoo
-  manual, `assets/scout/karoo-screen.svg`), Android (the real app's home
-  screen, shown whole, `assets/scout/android-screen.webp`) and iPhone (a drawn
+  Android (the real app's home screen, shown whole,
+  `assets/scout/android-screen.webp`), Hammerhead Karoo (the "gravel stretch
+  open" screen from the Scout for Karoo manual,
+  `assets/scout/karoo-screen.svg`) and iPhone (a drawn
   stand-in, `assets/scout/android-screen.svg`), each
   captioned with its status: "Available now" in green (`#256B2A`), the Karoo's
   "Join as tester" in orange (`#A34F00`), both clearing 4.5:1 on the paper.
   The Garmin, Android and Karoo drawings link where their chips do (the store
   pages and the Karoo manual); on the homepage, where the badge under each
   drawing carries the link, the drawing's link stays out of the tab order. The
-  one not out yet (iPhone) is greyed; its caption keeps full contrast. The
-  Android chip reads "Available now", is filled like the Karoo chip and links
-  the Google Play listing in the page's language
+  one not out yet (iPhone) is greyed; its caption keeps full contrast.
+  Android links the Google Play listing in the page's language
   (`play.google.com/store/apps/details?id=org.cyclingcommons.scout&hl=<locale>`,
-  `partials/_scout_links.html.twig`). The hero's platform chips list the same four. The Karoo app is a
+  `partials/_scout_links.html.twig`). The hero's platform chips list the same
+  four in the same order: the Garmin and Google Play badges next to each
+  other, then the Karoo and iPhone chips. The Karoo app is a
   beta for testers (owner 2026-10-12): its chip reads "Join as tester" and
   links the Scout for Karoo manual on the wiki (`wiki/scout-karoo.md`,
   `partials/_scout_links.html.twig`), never GitHub directly: the manual holds
@@ -4322,10 +4325,15 @@ outstanding, in order. It reads **Send all** until the first tag has gone
   (owner 2026-09-18): Garmin's own "Available on the Connect IQ Store" badge
   (unaltered, `LicenseRef-Garmin-Connect-IQ-Badge`) replaces the Garmin chip
   and links the live store page in the page's language (`en-US`,
-  `fr-FR`, `nl-NL`, `de-DE` or `es-ES`); the Android robot (Google, CC BY 3.0,
-  credited on `/credits`) sits in its chip; Hammerhead and Apple marks need
-  their owners' permission, so those chips stay text. A store badge appears
-  only once the app is live in that store. The homepage keeps two, small and
+  `fr-FR`, `nl-NL`, `de-DE` or `es-ES`); Google's own "Get it on Google
+  Play" badge (unaltered, in the page's language with English as the
+  fallback, `assets/scout/google-play-badge-<locale>.png`,
+  `LicenseRef-Google-Play-Badge`, credited on `/credits` with Google's
+  trademark line) replaces the Android chip. A released app shows only its
+  store badge, never an orange chip: the orange fill is for the Karoo beta
+  alone. Hammerhead and Apple marks need their owners' permission, so those
+  chips stay text. A store badge appears only once the app is live in that
+  store. The homepage keeps two, small and
   decorative. A "Get it at:" label sits over the chips, and under them an
   "Add a Scout ride" button opens `/scout/review`. The map's Scout tool shows
   the same label and link to everyone, with no locked state or login text: a

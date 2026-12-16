@@ -15,7 +15,10 @@
   <a class="plat-badge" href="{{ scout_links.garmin_store() }}" rel="noopener">
     <img src="{{ asset('scout/connect-iq-badge-black.png') }}" width="278" height="95" alt="{{ 'scout.plat_garmin_badge'|trans }}">
   </a>
+  {# Google's own Google Play badge, unaltered, in the page's language. #}
+  <a class="plat-badge" href="{{ scout_links.play_store() }}" rel="noopener">
+    <img src="{{ asset(scout_links.play_badge()) }}" height="48" alt="{{ 'scout.plat_android_badge'|trans }}">
+  </a>
   <a class="plat live" href="{{ scout_links.karoo_manual() }}" rel="noopener">{% trans %}scout.plat_karoo{% endtrans %} <span class="st">{% trans %}scout.plat_beta{% endtrans %}</span></a>
-  <a class="plat live" href="{{ scout_links.play_store() }}" rel="noopener"><img class="plat-logo" src="{{ asset('scout/android-robot.svg') }}" alt="" width="17" height="20">{% trans %}scout.plat_android{% endtrans %} <span class="st">{% trans %}scout.plat_available{% endtrans %}</span></a>
   <span class="plat planned">{% trans %}scout.plat_iphone{% endtrans %} <span class="st">{% trans %}scout.plat_planned{% endtrans %}</span></span>
 </div>

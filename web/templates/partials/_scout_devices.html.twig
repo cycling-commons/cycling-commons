@@ -17,7 +17,7 @@
    Params:
      compact    : the smaller set (default false)
      decorative : hidden from screen readers, no captions (default: compact)
-     devices    : which to draw, in order (default: all four, out first)
+     devices    : which to draw, in order (default: all four, released apps first)
      uid        : suffix for the SVG clip ids when a page draws the set twice
      chips      : the platform badge under each device instead of the plain
                   caption: the store badge where Scout is live, a linked chip
@@ -25,7 +25,7 @@
 #}
 {% set compact = compact|default(false) %}
 {% set decorative = decorative ?? compact %}
-{% set devices = devices|default(['garmin', 'karoo', 'android', 'iphone']) %}
+{% set devices = devices|default(['garmin', 'android', 'karoo', 'iphone']) %}
 {% set uid = uid|default('d') %}
 {% set chips = chips|default(false) %}
 {% import 'partials/_scout_links.html.twig' as scout_links %}
@@ -97,7 +97,8 @@
       {# Garmin's own store badge, unaltered (Connect IQ brand guidelines). #}
       <a class="plat-badge" href="{{ scout_links.garmin_store() }}" rel="noopener"><img src="{{ asset('scout/connect-iq-badge-black.png') }}" width="278" height="95" alt="{{ 'scout.plat_garmin_badge'|trans }}"></a>
     {% elseif d == 'android' %}
-      <a class="plat live" href="{{ scout_links.play_store() }}" rel="noopener"><img class="plat-logo" src="{{ asset('scout/android-robot.svg') }}" alt="" width="17" height="20"><span class="nm">{{ name[d]|trans }} <span class="st">{{ status[d]|trans }}</span></span></a>
+      {# Google's own Google Play badge, unaltered, in the page's language. #}
+      <a class="plat-badge" href="{{ scout_links.play_store() }}" rel="noopener"><img src="{{ asset(scout_links.play_badge()) }}" height="36" alt="{{ 'scout.plat_android_badge'|trans }}"></a>
     {% elseif d == 'karoo' %}
       {# The beta for testers: the manual on the wiki holds the install links. #}
       <a class="plat live" href="{{ scout_links.karoo_manual() }}" rel="noopener"><span class="nm">{{ name[d]|trans }} <span class="st">{{ status[d]|trans }}</span></span></a>

@@ -45,6 +45,21 @@ final class ScoutPageTest extends WebTestCase
         yield 'es' => ['/es', 'es-ES'];
     }
 
+    /** A released app shows Google's own badge in the page's language, never an orange chip. */
+    #[DataProvider('locales')]
+    public function testAndroidShowsTheGooglePlayBadgeInThePageLanguage(string $prefix): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', $prefix.'/scout');
+        $lang = '' === $prefix ? 'en' : ltrim($prefix, '/');
+
+        self::assertResponseIsSuccessful();
+        $badge = $crawler->filter('.plats a.plat-badge[href="'.\sprintf(self::PLAY_URL, $lang).'"] img');
+        self::assertCount(1, $badge);
+        self::assertStringContainsString('google-play-badge-'.$lang, (string) $badge->attr('src'));
+        self::assertCount(0, $crawler->filter('.plats .plat.live[href*="play.google.com"]'), 'a released app has no orange chip');
+    }
+
     #[DataProvider('storeLocales')]
     public function testGarminLinksToTheRealStoreListingInThePageLanguage(string $prefix, string $storeLocale): void
     {
@@ -88,18 +103,13 @@ final class ScoutPageTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         $platforms = $crawler->filter('.plat');
-        self::assertGreaterThanOrEqual(3, $platforms->count(), 'Android, the Karoo and the iPhone should all be listed');
+        self::assertGreaterThanOrEqual(2, $platforms->count(), 'the Karoo and the iPhone should both be listed');
 
         foreach ($platforms as $node) {
             $isLink = 'a' === $node->nodeName;
             $text = (string) $node->textContent;
             if (str_contains($text, 'Garmin')) {
                 self::assertTrue($isLink, 'Garmin has shipped and must link');
-                continue;
-            }
-            if (str_contains($text, 'Android')) {
-                self::assertTrue($isLink, 'Android is on Google Play and must link');
-                self::assertSame(\sprintf(self::PLAY_URL, 'en'), $node instanceof \DOMElement ? $node->getAttribute('href') : null);
                 continue;
             }
             if (str_contains($text, 'Karoo')) {

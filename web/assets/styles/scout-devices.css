@@ -48,7 +48,6 @@ a.plat:hover{border-color:var(--trail);background:rgba(200,146,58,.12)}
 .plat-badge{display:inline-flex;align-items:center;border-radius:8px}
 .plat-badge img{display:block;height:48px;width:auto}
 .plat-badge:focus-visible{outline:2px solid var(--trail);outline-offset:3px}
-.plat-logo{display:block;height:1.15rem;width:auto;flex:none}
 .plat .st{font-size:.7rem;letter-spacing:.1em;color:rgba(239,230,212,.55)}
 .plat.soon,.plat.planned{opacity:.72}
 /* The Karoo beta is a link to its manual: filled like the primary button. */
@@ -64,7 +63,6 @@ a.plat.live:hover,.scout-devices .dev-badge a.plat.live:hover{background:#ff703d
 .scout-devices .dev-badge .nm{display:flex;flex-direction:column;line-height:1.3;text-align:left}
 .scout-devices .dev-badge .plat .st{font-size:.54rem;color:#6a6d5c}
 .scout-devices .dev-badge a.plat:focus-visible,.plats a.plat:focus-visible{outline:2px solid var(--trail);outline-offset:3px}
-.scout-devices .dev-badge .plat-logo{height:.9rem}
 .scout-devices .dev-badge .plat-badge img{height:36px}
 @media(max-width:560px){
   .scout-devices.with-badges{grid-template-columns:repeat(2,1fr);justify-items:center;gap:1.4rem .8rem}
