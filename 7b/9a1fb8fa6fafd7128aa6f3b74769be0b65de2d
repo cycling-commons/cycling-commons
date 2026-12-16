@@ -1,0 +1,46 @@
+web/templates/partials/_scout_devices.html.twig
+  s_10dffe8924b77b::t_f3995471a9e52a 100-101
+  s_10dffe8924b77b::t_1cd6eb364012ae 20,28
+web/translations/messages.nl.yaml
+  s_10dffe8924b77b::t_f3995471a9e52a 220-221,1035
+web/tests/Controller/ScoutPageTest.php
+  s_10dffe8924b77b::t_e07108d64fe626 48-62,106
+web/translations/messages.de.yaml
+  s_10dffe8924b77b::t_f3995471a9e52a 220-221,1038
+docs/specs/moderation-and-contribution.md
+  s_10dffe8924b77b::t_1cd6eb364012ae 4300,4302-4305,4312-4313,4315
+  s_10dffe8924b77b::t_e07108d64fe626 4328-4334
+  s_10dffe8924b77b::t_1cd58de81ac1c5 4299,4316-4317,4335-4336
+web/templates/partials/_scout_platforms.html.twig
+  s_10dffe8924b77b::t_f3995471a9e52a 18-21
+web/translations/messages.en.yaml
+  s_10dffe8924b77b::t_f3995471a9e52a 220-221,1029
+web/translations/messages.es.yaml
+  s_10dffe8924b77b::t_f3995471a9e52a 222-223,1038
+web/translations/messages.fr.yaml
+  s_10dffe8924b77b::t_f3995471a9e52a 218-219,1033
+REUSE.toml
+  s_10dffe8924b77b::t_f3995471a9e52a 129,132
+  s_10dffe8924b77b::t_360b4f1333a3e4 125-127
+web/templates/pages/credits.html.twig
+  s_10dffe8924b77b::t_f3995471a9e52a 227-229
+  s_10dffe8924b77b::t_827181c9fdda87 230
+web/templates/partials/_scout_links.html.twig
+  s_10dffe8924b77b::t_f3995471a9e52a 7,14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b9a1fb8fa6fafd7128aa6f3b74769be0b65de2d",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
