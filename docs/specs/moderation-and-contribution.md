@@ -4240,8 +4240,9 @@ outstanding, in order. It reads **Send all** until the first tag has gone
 - **The sub-menu decides the letter and fills the fields.** Scout's second tap
   is the half that says what the rider meant, and it does not always land where
   the tag type alone would put it. **One pick, one home** (owner 2026-09-07):
-  every SCENERY pick lands on exactly one letter. VIEW, NATURE and ROAD (detail
-  7) are P; HISTORY, CULTURE and ARCHITECT are Q; UNKNOWN offers P then Q.
+  every SCENERY pick lands on exactly one letter. VIEW, NATURE and NICE ROAD
+  (detail 7, a "Scenic road" on P) are P; HISTORY, CULTURE and ARCHITECT are
+  Q; UNKNOWN offers P then Q. The `/scout` tag table lists all seven picks.
   **A kind for every place** (owner 2026-10-07,
   [osm-data-architecture.md §5a](osm-data-architecture.md)): a P or Q tag is
   not sent without its kind (`kind_required`). VIEW is one kind, so it arrives

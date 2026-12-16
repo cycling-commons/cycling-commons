@@ -152,7 +152,7 @@ starts a new one.
 | **CLOSURE** | Today · Days · Weeks · Months · Unknown | A closed road or path, and roughly how long it looks closed |
 | **SURFACE** | Asphalt · Concrete · Paving · Sett · Cobbles · Gravel · Dirt · Sand · End | Where the road surface changes |
 | **NOTICE** | Potholes · Crossing · Corner · Other | Hazards worth warning other riders about |
-| **SCENERY** | Nature · History · Culture · View · Architecture · Unknown | Places worth a stop or a photo |
+| **SCENERY** | Nature · History · Culture · View · Architecture · Nice road · Unknown | Places worth a stop or a photo |
 | **OTHER** | None: tags straight away | Anything else; add a note after the ride |
 
 ## 6. Radar
