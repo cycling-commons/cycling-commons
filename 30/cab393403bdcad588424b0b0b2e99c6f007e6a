@@ -1,0 +1,39 @@
+web/templates/partials/_scout_platforms.html.twig
+  s_10dffe8924b77b::t_4793e801ee63ab 9,19
+web/templates/partials/_scout_devices.html.twig
+  s_10dffe8924b77b::t_4793e801ee63ab 33,38,41,99-100,105
+  s_10dffe8924b77b::t_595271c8622280 10-15,63-64
+web/assets/styles/scout-devices.css
+  s_10dffe8924b77b::t_21fee25ef897b6 24
+  s_10dffe8924b77b::t_595271c8622280 25
+web/tests/Controller/ScoutPageTest.php
+  s_10dffe8924b77b::t_a684173e2191d7 16
+  s_10dffe8924b77b::t_beb3dad08326d1 62-63,71-72,77-79,100-102
+  s_10dffe8924b77b::t_044b36dff4107b 91
+  s_10dffe8924b77b::t_950e080274ec66 103-104
+web/templates/partials/_scout_links.html.twig
+  s_10dffe8924b77b::t_4793e801ee63ab 6,12
+docs/specs/moderation-and-contribution.md
+  s_10dffe8924b77b::t_0c0df086c3ca8c 4307-4314
+  s_10dffe8924b77b::t_341e2b33dd1a87 4302-4304
+wiki/scout.md
+  s_10dffe8924b77b::t_4793e801ee63ab 126
+web/assets/scout/android-screen.svg
+  s_10dffe8924b77b::t_21fee25ef897b6 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30cab393403bdcad588424b0b0b2e99c6f007e6a",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
