@@ -1,0 +1,23 @@
+wiki/scout-karoo.md
+  s_10dffe8924b77b::t_f3bbab6880cd9c 155
+web/templates/pages/scout.html.twig
+  s_10dffe8924b77b::t_6033bd3577d578 82
+docs/specs/moderation-and-contribution.md
+  s_10dffe8924b77b::t_7ea02f73b9b2e2 4243-4245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ba1683b62274e28221b9cc80e2c8d6d4751a0497",
+  "prompts": {},
+  "sessions": {
+    "s_10dffe8924b77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c31977e7-b029-47f8-a18b-cdcefa3707ed",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
