@@ -1,0 +1,25 @@
+pipeline/coverage/run.py
+  s_0b904aa372e9ca::t_1513228a1e2a36 55-56,126-139,172-178
+pipeline/tests/conftest.py
+  s_0b904aa372e9ca::t_71628990d5ed2b 28-33
+pipeline/tests/test_run.py
+  s_0b904aa372e9ca::t_dfe356ae9a6ef2 84-144
+wiki/developers/data-ops/harvesting.md
+  s_0b904aa372e9ca::t_c5a494bb8e09d8 48-61,69-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edcbf2d1fb9cd9f5103fea595e911f380aef79f3",
+  "prompts": {},
+  "sessions": {
+    "s_0b904aa372e9ca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0017fb07-e651-449d-988a-e687609a7976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
