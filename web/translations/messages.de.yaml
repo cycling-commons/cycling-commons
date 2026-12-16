@@ -1086,6 +1086,12 @@ scout:
   traffic_h: "Scout misst auch den Verkehr"
   traffic_p1: "Mit einem Rückradar am Rad, etwa einem Garmin Varia, zählt Scout auch die Fahrzeuge, die dich überholen. Du musst nichts weiter tun: Das Radar zählt, während du fährst."
   traffic_p2: "Zu Hause kann die Durchsicht der Fahrt eine <b>Verkehrszusammenfassung</b> pro Straße senden, wenn du willst: wie weit du dort gefahren bist und wie viele Fahrzeuge dich überholt haben. Zusammenfassungen vieler Radfahrender zeigen, welche Straßen ruhig sind und welche voll. Deine Strecke wird nicht gesendet, und nichts nahe Start oder Ziel deiner Fahrt."
+  traffic_fig_ride_h: "Während der Fahrt"
+  traffic_fig_ride_p: "Das Radar sieht jedes Fahrzeug, das sich von hinten nähert, und zählt es, wenn es dich überholt."
+  traffic_fig_road_h: "Pro Straße"
+  traffic_fig_road_p: "Zu Hause rechnet die Durchsicht der Fahrt pro Straße zusammen: wie weit du dort gefahren bist und wie viele Fahrzeuge dich überholt haben."
+  traffic_fig_many_h: "Von vielen Radfahrenden"
+  traffic_fig_many_p: "Zusammen zeigen die Zusammenfassungen, welche Straßen ruhig sind und welche stark befahren, nach Tageszeit, an Werktagen und am Wochenende."
   privacy_h: 'Deine Fahrt bleibt deine'
   review_title: 'Eine Fahrt durchsehen'
   review_pick: 'Fahrtdatei wählen'

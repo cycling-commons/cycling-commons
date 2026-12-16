@@ -1081,6 +1081,12 @@ scout:
   traffic_h: "Scout mesure aussi le trafic"
   traffic_p1: "Avec un radar arrière sur votre vélo, comme un Garmin Varia, Scout compte aussi les véhicules qui vous dépassent. Rien à faire de plus : le radar compte pendant que vous roulez."
   traffic_p2: "De retour chez vous, la revue de la sortie peut envoyer un <b>résumé du trafic</b> par route, si vous le souhaitez : la distance parcourue et le nombre de véhicules qui vous ont dépassé. Les résumés de nombreux cyclistes montrent quelles routes sont calmes et lesquelles sont chargées. Votre tracé n'est pas envoyé, ni rien près du départ ou de l'arrivée."
+  traffic_fig_ride_h: "Pendant la sortie"
+  traffic_fig_ride_p: "Le radar voit chaque véhicule qui arrive derrière vous et le compte quand il vous dépasse."
+  traffic_fig_road_h: "Par route"
+  traffic_fig_road_p: "De retour chez vous, la revue de la sortie fait le total par route : la distance parcourue et le nombre de véhicules qui vous ont dépassé."
+  traffic_fig_many_h: "De nombreux cyclistes"
+  traffic_fig_many_p: "Ensemble, les résumés montrent quelles routes sont calmes et lesquelles sont chargées, selon le moment de la journée, en semaine et le week-end."
   privacy_h: 'Votre sortie reste la vôtre'
   review_title: 'Revoir une sortie'
   review_pick: 'Choisir un fichier'

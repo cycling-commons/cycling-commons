@@ -39,3 +39,12 @@
 .sget{margin:1.8rem 0 0;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,230,212,.6)}
 .sget + .plats{margin-top:.7rem}
 /* Where Karoo testers find the install steps, under the badges. */
+.trf{margin:2rem 0 0;max-width:960px}
+.trf svg{display:block;width:100%;height:auto}
+.trf-cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-top:1rem}
+.trf-cap h3{font-size:1rem;font-weight:600;margin:0 0 .3rem}
+.trf-cap p{font-size:.88rem;color:#4a4d40;line-height:1.5;margin:0}
+.trf-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;padding:0;margin:.55rem 0 0;font-size:.82rem}
+.trf-key li{display:flex;align-items:center;gap:.4rem}
+.trf-key li::before{content:"";width:1.4rem;height:.4rem;border-radius:2px;background:var(--c)}
+@media(max-width:700px){.trf-cap{grid-template-columns:1fr;gap:1rem}}

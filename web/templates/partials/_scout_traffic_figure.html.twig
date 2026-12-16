@@ -1,0 +1,69 @@
+{# SPDX-License-Identifier: AGPL-3.0-only #}
+{# Radar to road colours, left to right (traffic-measurements.md); the captions carry the meaning. #}
+<figure class="trf">
+  <svg viewBox="0 30 960 186" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="trf-car">
+        <rect x="-23" y="-10" width="46" height="20" rx="6" fill="#101E16"/>
+        <rect x="6" y="-7" width="8" height="14" rx="2" fill="#8FB6A8" opacity=".75"/>
+        <rect x="-18" y="-6" width="5" height="12" rx="1.5" fill="#8FB6A8" opacity=".5"/>
+      </g>
+    </defs>
+
+    {# The road, from the ride on the left to the road pieces on the right. #}
+    <path d="M0 80 H664 Q690 80 690 100 V140 Q690 160 664 160 H0 Z" fill="#3C413A"/>
+    <path d="M0 86 H664 M0 154 H664" stroke="#EFE6D4" stroke-width="1.5" opacity=".45"/>
+    <path d="M0 120 H664" stroke="#EFE6D4" stroke-width="2" stroke-dasharray="14 12" opacity=".7"/>
+
+    {# On the ride: the radar cone behind the rider, two cars inside it, one already past. #}
+    <path d="M262 150 L24 96 L24 178 Z" fill="#8FB6A8" opacity=".35"/>
+    <path d="M193.7 134.5 A70 70 0 0 0 192.5 158.2 M125.5 119.0 A140 140 0 0 0 123.0 166.4 M57.2 103.5 A210 210 0 0 0 53.4 174.5" fill="none" stroke="#5E8C7C" stroke-width="1.8"/>
+    <use href="#trf-car" x="170" y="136"/>
+    <use href="#trf-car" x="70" y="138"/>
+    <circle cx="170" cy="136" r="17" fill="none" stroke="#C8923A" stroke-width="2"/>
+    <use href="#trf-car" x="336" y="134"/>
+    <g transform="translate(282 148) scale(1.5)">
+      <path d="M-16 0 H16" stroke="#101E16" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 -7 V7" stroke="#101E16" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0" rx="6" ry="8" fill="#C8923A"/>
+      <circle cx="5" cy="0" r="3.6" fill="#101E16"/>
+      <circle cx="-17" cy="0" r="3" fill="#D92D20"/>
+    </g>
+
+    {# Per road: one road piece between two marks, how far it runs, and the passes on it as a tally. #}
+    <path d="M392 70 V170 M628 70 V170" stroke="#C8923A" stroke-width="2.5"/>
+    <path d="M392 50 H628 M392 42 V58 M628 42 V58" stroke="#101E16" stroke-width="1.6"/>
+    <path d="M404 50 l8 -4 v8 Z M616 50 l-8 -4 v8 Z" fill="#101E16"/>
+    <g stroke="#964526" stroke-width="3" stroke-linecap="round">
+      <path d="M478 184 V210 M487 184 V210 M496 184 V210 M505 184 V210 M472 204 L511 188"/>
+      <path d="M526 184 V210 M535 184 V210"/>
+    </g>
+
+    {# From many riders: the road opens into a network, each piece in its band colour. #}
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M690 120 H952 M690 120 C770 120 800 40 952 40 M690 120 C770 120 800 200 952 200" stroke="#EFE6D4" stroke-width="16"/>
+      <path d="M690 120 C770 120 800 40 952 40" stroke="#2E7D4F" stroke-width="9"/>
+      <path d="M690 120 C770 120 800 200 952 200" stroke="#C98A0B" stroke-width="9"/>
+      <path d="M690 120 H952" stroke="#D92D20" stroke-width="9"/>
+    </g>
+  </svg>
+  <figcaption class="trf-cap">
+    <div>
+      <h3>{{ 'scout.traffic_fig_ride_h'|trans }}</h3>
+      <p>{{ 'scout.traffic_fig_ride_p'|trans }}</p>
+    </div>
+    <div>
+      <h3>{{ 'scout.traffic_fig_road_h'|trans }}</h3>
+      <p>{{ 'scout.traffic_fig_road_p'|trans }}</p>
+    </div>
+    <div>
+      <h3>{{ 'scout.traffic_fig_many_h'|trans }}</h3>
+      <p>{{ 'scout.traffic_fig_many_p'|trans }}</p>
+      <ul class="trf-key">
+        <li style="--c:#2E7D4F">{{ 'map.traffic_quiet'|trans }}</li>
+        <li style="--c:#C98A0B">{{ 'map.traffic_moderate'|trans }}</li>
+        <li style="--c:#D92D20">{{ 'map.traffic_busy'|trans }}</li>
+      </ul>
+    </div>
+  </figcaption>
+</figure>

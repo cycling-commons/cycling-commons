@@ -4345,6 +4345,13 @@ outstanding, in order. It reads **Send all** until the first tag has gone
   guest passes through login and comes back to the review.
   A section after the tag table says the radar also feeds per-road traffic
   summaries from the same review ([traffic-measurements.md](traffic-measurements.md)).
+  Under its text a drawing (`partials/_scout_traffic_figure.html.twig`) reads
+  as one road from left to right: the radar cone behind the rider with the
+  cars in it, one road piece with its length and a tally of passes, and a
+  few roads in the map's quiet, moderate and busy colours. The drawing has
+  no words and is hidden from screen readers; three captions under it carry
+  the meaning. The last says the bands hold per time of day, on workdays and
+  at weekends, and shows the band key.
 - **The category dropdown is opaque.** A translucent control would mix with the
   system white behind the native popup, so both the closed control and its
   `option`s state their own colours.

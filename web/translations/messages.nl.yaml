@@ -1083,6 +1083,12 @@ scout:
   traffic_h: "Scout meet ook verkeer"
   traffic_p1: "Met een achterradar op je fiets, zoals een Garmin Varia, telt Scout ook de voertuigen die je passeren. Je hoeft niets extra te doen: de radar telt terwijl je rijdt."
   traffic_p2: "Thuis kan het nakijken van je rit een <b>verkeerssamenvatting</b> per weg sturen, als je dat wilt: hoe ver je er reed en hoeveel voertuigen je passeerden. Samenvattingen van veel fietsers laten zien welke wegen rustig zijn en welke druk. Je route wordt niet verstuurd, en niets bij het begin of eind van je rit."
+  traffic_fig_ride_h: "Tijdens de rit"
+  traffic_fig_ride_p: "De radar ziet elk voertuig dat van achteren nadert en telt het als het je passeert."
+  traffic_fig_road_h: "Per weg"
+  traffic_fig_road_p: "Thuis telt het nakijken van je rit het op per weg: hoe ver je er reed en hoeveel voertuigen je passeerden."
+  traffic_fig_many_h: "Van veel fietsers"
+  traffic_fig_many_p: "Samen laten de samenvattingen zien welke wegen rustig zijn en welke druk, per tijd van de dag, op werkdagen en in het weekend."
   privacy_h: 'Je rit blijft van jou'
   review_title: 'Een rit nakijken'
   review_pick: 'Kies een ritbestand'

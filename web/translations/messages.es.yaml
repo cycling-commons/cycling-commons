@@ -1086,6 +1086,12 @@ scout:
   traffic_h: "Scout también mide el tráfico"
   traffic_p1: "Con un radar trasero en la bici, como un Garmin Varia, Scout también cuenta los vehículos que te adelantan. No tienes que hacer nada más: el radar cuenta mientras pedaleas."
   traffic_p2: "Ya en casa, la revisión de la salida puede enviar un <b>resumen del tráfico</b> por carretera, si quieres: cuánto recorriste por ella y cuántos vehículos te adelantaron. Los resúmenes de muchos ciclistas muestran qué carreteras son tranquilas y cuáles tienen mucho tráfico. Tu recorrido no se envía, ni nada cerca del inicio o el final de tu salida."
+  traffic_fig_ride_h: "Durante la salida"
+  traffic_fig_ride_p: "El radar ve cada vehículo que se acerca por detrás y lo cuenta cuando te adelanta."
+  traffic_fig_road_h: "Por carretera"
+  traffic_fig_road_p: "Ya en casa, la revisión de la salida lo suma por carretera: cuánto recorriste por ella y cuántos vehículos te adelantaron."
+  traffic_fig_many_h: "De muchos ciclistas"
+  traffic_fig_many_p: "Juntos, los resúmenes muestran qué carreteras son tranquilas y cuáles tienen mucho tráfico, según la hora del día, entre semana y el fin de semana."
   privacy_h: 'Tu ruta sigue siendo tuya'
   review_title: 'Revisar una salida'
   review_pick: 'Elegir un archivo'

@@ -92,6 +92,7 @@
   <h2 style="max-width:none">{% trans %}scout.traffic_h{% endtrans %}</h2>
   <p class="note">{% trans %}scout.traffic_p1{% endtrans %}</p>
   <p class="note" style="margin-top:.9rem">{{ 'scout.traffic_p2'|trans|rich }}</p>
+  {{ include('partials/_scout_traffic_figure.html.twig') }}
 </div></section>
 
 <section class="pad" style="background:var(--paper-deep)"><div class="wrap">

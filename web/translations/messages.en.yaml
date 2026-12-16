@@ -1077,6 +1077,12 @@ scout:
   traffic_h: "Scout also measures traffic"
   traffic_p1: "With a rear radar on your bike, such as a Garmin Varia, Scout also counts the vehicles that pass you. You do nothing extra: the radar counts while you ride."
   traffic_p2: "Back home, the ride review can send a <b>traffic summary</b> per road, if you choose: how far you rode there and how many vehicles passed you. Summaries from many riders show which roads are quiet to ride and which are busy. Your ride line is not sent, and nothing near the start or end of your ride."
+  traffic_fig_ride_h: "On the ride"
+  traffic_fig_ride_p: "The radar sees each vehicle that comes up behind you and counts it when it passes."
+  traffic_fig_road_h: "Per road"
+  traffic_fig_road_p: "At home, the review adds it up per road: how far you rode there and how many passed you."
+  traffic_fig_many_h: "From many riders"
+  traffic_fig_many_p: "Together, the summaries show which roads are quiet and which are busy, per time of day, on workdays and at weekends."
   privacy_h: 'Your ride stays yours'
   review_title: 'Review a ride'
   review_pick: 'Choose a ride file'
