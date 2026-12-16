@@ -123,7 +123,7 @@ Nothing else leaves your device.
 | Platform | Status |
 |---|---|
 | Garmin Edge | Available now |
-| Android | Coming soon |
+| Android | Available now on [Google Play](https://play.google.com/store/apps/details?id=org.cyclingcommons.scout) |
 | Hammerhead Karoo | Beta for testers: see the [Scout for Karoo manual](scout-karoo.md) |
 
 ## What it cannot do yet

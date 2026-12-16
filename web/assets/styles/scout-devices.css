@@ -21,8 +21,8 @@
 .scout-devices .dev-garmin figcaption .st{color:#256B2A}
 .scout-devices .dev-karoo figcaption .st{color:#A34F00}
 /* Not out yet: the device greys back; its caption stays at full contrast.
-   Garmin is live and Karoo is in beta for testers, so both stay in colour. */
-.scout-devices .dev:not(.dev-garmin):not(.dev-karoo) svg{filter:grayscale(.85) drop-shadow(0 12px 18px rgba(0,0,0,.18));opacity:.55}
+   Garmin and Android are live and Karoo is in beta, so they stay in colour. */
+.scout-devices .dev-iphone svg{filter:grayscale(.85) drop-shadow(0 12px 18px rgba(0,0,0,.18));opacity:.55}
 /* Real-size ratios: a bike computer is squatter than a phone, so the widths differ. */
 .dev-garmin svg{width:118px}
 .dev-karoo svg{width:124px}

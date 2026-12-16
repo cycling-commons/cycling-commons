@@ -1,10 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!--
-  PLACEHOLDER — replace this file with a real Android screenshot.
-
-  The phone frame around it is CSS (templates/partials/_scout_devices.html.twig),
-  so swapping the screen is exactly this: drop a 9:19.5-ish image in at this
-  path, keep the filename, change nothing else. PNG or SVG, either is fine.
+  Drawn stand-in screen for the iPhone drawing in
+  templates/partials/_scout_devices.html.twig, until Scout runs on an iPhone.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 563" role="img" aria-label="Scout on an Android phone">
   <rect width="260" height="563" fill="#101E16"/>

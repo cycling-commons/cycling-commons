@@ -4299,14 +4299,19 @@ outstanding, in order. It reads **Send all** until the first tag has gone
   inline SVG, no maker's wordmark): Garmin Edge (the real app screen, cut
   from the Connect IQ store screenshot, `assets/scout/garmin-screen.webp`),
   Hammerhead Karoo (the "gravel stretch open" screen from the Scout for Karoo
-  manual, `assets/scout/karoo-screen.svg`), Android and iPhone, each
+  manual, `assets/scout/karoo-screen.svg`), Android (the real app's home
+  screen, shown whole, `assets/scout/android-screen.webp`) and iPhone (a drawn
+  stand-in, `assets/scout/android-screen.svg`), each
   captioned with its status: "Available now" in green (`#256B2A`), the Karoo's
   "Join as tester" in orange (`#A34F00`), both clearing 4.5:1 on the paper.
-  The Garmin and Karoo drawings link where their chips do (the store page and
-  the Karoo manual); on the homepage, where the badge under each drawing
-  carries the link, the drawing's link stays out of the tab order. Those
-  not out yet (Android, iPhone) are greyed; their captions keep full
-  contrast. The hero's platform chips list the same four. The Karoo app is a
+  The Garmin, Android and Karoo drawings link where their chips do (the store
+  pages and the Karoo manual); on the homepage, where the badge under each
+  drawing carries the link, the drawing's link stays out of the tab order. The
+  one not out yet (iPhone) is greyed; its caption keeps full contrast. The
+  Android chip reads "Available now", is filled like the Karoo chip and links
+  the Google Play listing in the page's language
+  (`play.google.com/store/apps/details?id=org.cyclingcommons.scout&hl=<locale>`,
+  `partials/_scout_links.html.twig`). The hero's platform chips list the same four. The Karoo app is a
   beta for testers (owner 2026-10-12): its chip reads "Join as tester" and
   links the Scout for Karoo manual on the wiki (`wiki/scout-karoo.md`,
   `partials/_scout_links.html.twig`), never GitHub directly: the manual holds

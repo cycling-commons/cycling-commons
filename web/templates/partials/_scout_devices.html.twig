@@ -7,11 +7,12 @@
    it is, and the marks are not ours to draw.
 
    Screens live in assets/scout/. The Garmin one is the real app, cut from the
-   Connect IQ store screenshot; the Karoo one is the drawn screen from the
-   Scout for Karoo manual; the phones are drawn stand-ins until real
-   screenshots exist. To swap one, overwrite the file and change nothing else:
-   the screen is cropped to the display (`slice`), so only the rough aspect
-   ratio matters.
+   Connect IQ store screenshot; the Android one is the real app's home screen;
+   the Karoo one is the drawn screen from the Scout for Karoo manual; the
+   iPhone shows a drawn stand-in. To swap one, overwrite the file and change
+   nothing else: most screens are cropped to the display (`slice`), so only
+   the rough aspect ratio matters. The Android screen is shown whole (`meet`)
+   on its own background colour.
 
    Params:
      compact    : the smaller set (default false)
@@ -29,15 +30,15 @@
 {% set chips = chips|default(false) %}
 {% import 'partials/_scout_links.html.twig' as scout_links %}
 {% set decorative = chips ? false : decorative %}
-{% set status = {garmin: 'scout.plat_available', android: 'scout.plat_soon', karoo: 'scout.plat_beta', iphone: 'scout.plat_planned'} %}
+{% set status = {garmin: 'scout.plat_available', android: 'scout.plat_available', karoo: 'scout.plat_beta', iphone: 'scout.plat_planned'} %}
 {% set name = {garmin: 'scout.plat_garmin', android: 'scout.plat_android', karoo: 'scout.plat_karoo', iphone: 'scout.plat_iphone'} %}
 <div class="scout-devices{{ compact ? ' compact' : '' }}{{ chips ? ' with-badges' : '' }}" aria-hidden="{{ decorative ? 'true' : 'false' }}">
 {% for d in devices %}
   <figure class="dev dev-{{ d }}">
-  {# Garmin and the Karoo are out, so their drawings link where the chips do.
+  {# Garmin, Android and the Karoo are out, so their drawings link where the chips do.
      Under the chips the badge carries the link, so the drawing's copy stays
      out of the tab order and the screen reader. #}
-  {% set href = d == 'garmin' ? scout_links.garmin_store() : (d == 'karoo' ? scout_links.karoo_manual() : '') %}
+  {% set href = {garmin: scout_links.garmin_store(), android: scout_links.play_store(), karoo: scout_links.karoo_manual()}[d] ?? '' %}
   {% if href and not decorative %}<a class="dev-link" href="{{ href }}" rel="noopener"{% if chips %} tabindex="-1" aria-hidden="true"{% endif %}>{% endif %}
   {% if d == 'garmin' %}
     {# Edge 1040 class: light shell, black face, red side key, dark bumper. #}
@@ -59,7 +60,8 @@
       <rect x="152" y="86" width="5" height="28" rx="2" fill="#3A3D42"/>
       <rect x="152" y="126" width="5" height="46" rx="2" fill="#3A3D42"/>
       <rect x="5" y="3" width="150" height="324" rx="28" fill="#1C1E21" stroke="#44474D" stroke-width="1.5"/>
-      <image href="{{ asset('scout/android-screen.svg') }}" x="12" y="10" width="136" height="310" preserveAspectRatio="xMidYMid slice" clip-path="url(#scr-a-{{ uid }})"/>
+      <rect x="12" y="10" width="136" height="310" rx="21" fill="#F7F2EC"/>
+      <image href="{{ asset('scout/android-screen.webp') }}" x="12" y="10" width="136" height="310" preserveAspectRatio="xMidYMid meet" clip-path="url(#scr-a-{{ uid }})"/>
       <circle cx="80" cy="22" r="4.5" fill="#050505"/>
     </svg>
   {% elseif d == 'karoo' %}
@@ -94,11 +96,13 @@
     {% if d == 'garmin' %}
       {# Garmin's own store badge, unaltered (Connect IQ brand guidelines). #}
       <a class="plat-badge" href="{{ scout_links.garmin_store() }}" rel="noopener"><img src="{{ asset('scout/connect-iq-badge-black.png') }}" width="278" height="95" alt="{{ 'scout.plat_garmin_badge'|trans }}"></a>
+    {% elseif d == 'android' %}
+      <a class="plat live" href="{{ scout_links.play_store() }}" rel="noopener"><img class="plat-logo" src="{{ asset('scout/android-robot.svg') }}" alt="" width="17" height="20"><span class="nm">{{ name[d]|trans }} <span class="st">{{ status[d]|trans }}</span></span></a>
     {% elseif d == 'karoo' %}
       {# The beta for testers: the manual on the wiki holds the install links. #}
       <a class="plat live" href="{{ scout_links.karoo_manual() }}" rel="noopener"><span class="nm">{{ name[d]|trans }} <span class="st">{{ status[d]|trans }}</span></span></a>
     {% else %}
-      <span class="plat {{ d == 'android' ? 'soon' : 'planned' }}">{% if d == 'android' %}<img class="plat-logo" src="{{ asset('scout/android-robot.svg') }}" alt="" width="17" height="20">{% endif %}<span class="nm">{{ name[d]|trans }} <span class="st">{{ status[d]|trans }}</span></span></span>
+      <span class="plat planned"><span class="nm">{{ name[d]|trans }} <span class="st">{{ status[d]|trans }}</span></span></span>
     {% endif %}
     </figcaption>
   {% elseif not decorative %}<figcaption>{{ name[d]|trans }} <span class="st">{{ status[d]|trans }}</span></figcaption>{% endif %}

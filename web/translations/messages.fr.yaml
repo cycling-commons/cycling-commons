@@ -1033,7 +1033,6 @@ scout:
   plat_karoo: 'Hammerhead Karoo'
   plat_iphone: 'iPhone'
   plat_available: 'Disponible'
-  plat_soon: 'Bientôt'
   plat_planned: 'Prévu'
   plat_beta: "Devenir testeur"
   shot_garmin_alt: 'Le menu de marqueurs Scout sur un Garmin Edge, avec les six types et un compteur de dépassements'

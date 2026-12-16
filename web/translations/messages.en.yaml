@@ -1029,7 +1029,6 @@ scout:
   plat_karoo: 'Hammerhead Karoo'
   plat_iphone: 'iPhone'
   plat_available: 'Available now'
-  plat_soon: 'Coming soon'
   plat_planned: 'Planned'
   plat_beta: "Join as tester"
   shot_garmin_alt: 'The Scout tag menu on a Garmin Edge, showing the six tag types and an overtake count'

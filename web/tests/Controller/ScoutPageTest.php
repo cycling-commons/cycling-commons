@@ -13,6 +13,7 @@ final class ScoutPageTest extends WebTestCase
 {
     private const string GARMIN_URL = 'https://apps.garmin.com/%s/apps/7849af70-3769-4143-bea7-8c1ea5e5f847';
     private const string KAROO_MANUAL_URL = 'https://wiki.cyclingcommons.org/scout-karoo/';
+    private const string PLAY_URL = 'https://play.google.com/store/apps/details?id=org.cyclingcommons.scout&hl=%s';
 
     /** @return iterable<string, array{string}> */
     public static function locales(): iterable
@@ -58,8 +59,8 @@ final class ScoutPageTest extends WebTestCase
         );
     }
 
-    /** The drawings of the two devices Scout runs on link where their chips do. */
-    public function testTheGarminAndKarooDrawingsAreLinks(): void
+    /** The drawings of the devices Scout runs on link where their chips do. */
+    public function testTheReleasedDevicesDrawingsAreLinks(): void
     {
         $client = static::createClient();
         $crawler = $client->request('GET', '/scout');
@@ -67,14 +68,15 @@ final class ScoutPageTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertCount(1, $crawler->filter('.sdev .dev-garmin a.dev-link[href="'.\sprintf(self::GARMIN_URL, 'en-US').'"] svg'));
         self::assertCount(1, $crawler->filter('.sdev .dev-karoo a.dev-link[href="'.self::KAROO_MANUAL_URL.'"] svg'));
-        self::assertCount(0, $crawler->filter('.sdev .dev-android a, .sdev .dev-iphone a'), 'an unreleased device must not be a link');
+        self::assertCount(1, $crawler->filter('.sdev .dev-android a.dev-link[href="'.\sprintf(self::PLAY_URL, 'en').'"] svg'));
+        self::assertCount(0, $crawler->filter('.sdev .dev-iphone a'), 'an unreleased device must not be a link');
     }
 
     /**
      * The go-live gate's prototype-honesty rule, pinned: a platform that has not
-     * shipped must not look clickable. Android is "coming soon" and the iPhone is
-     * planned: rendering either as a link would be a CTA leading nowhere, the
-     * fake-mechanism pattern the gate exists to catch. The Karoo beta is out for
+     * shipped must not look clickable. The iPhone is planned: rendering it as a
+     * link would be a CTA leading nowhere, the fake-mechanism pattern the gate
+     * exists to catch. Android is on Google Play and links its listing. The Karoo beta is out for
      * testers, so its chip links the Scout for Karoo manual on the wiki, which
      * holds the install links.
      */
@@ -86,13 +88,18 @@ final class ScoutPageTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         $platforms = $crawler->filter('.plat');
-        self::assertGreaterThanOrEqual(3, $platforms->count(), 'Garmin, Android and the Karoo should all be listed');
+        self::assertGreaterThanOrEqual(3, $platforms->count(), 'Android, the Karoo and the iPhone should all be listed');
 
         foreach ($platforms as $node) {
             $isLink = 'a' === $node->nodeName;
             $text = (string) $node->textContent;
             if (str_contains($text, 'Garmin')) {
                 self::assertTrue($isLink, 'Garmin has shipped and must link');
+                continue;
+            }
+            if (str_contains($text, 'Android')) {
+                self::assertTrue($isLink, 'Android is on Google Play and must link');
+                self::assertSame(\sprintf(self::PLAY_URL, 'en'), $node instanceof \DOMElement ? $node->getAttribute('href') : null);
                 continue;
             }
             if (str_contains($text, 'Karoo')) {
