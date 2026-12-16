@@ -15,7 +15,7 @@
 .scout-devices .dev-link:focus-visible{outline:2px solid var(--trail);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.scout-devices .dev-link svg{transition:none}.scout-devices .dev-link:hover svg{transform:none}}
 .scout-devices figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#3f4236;text-align:center;line-height:1.5}
-.scout-devices figcaption .st{display:block;color:#7a7d6c}
+.scout-devices figcaption .st{display:block;color:#595c4d}
 /* Out now in green, the tester beta in orange. Both are small text on paper,
    so both are darkened to clear 4.5:1 (5.27 and 4.61). */
 .scout-devices .dev-garmin figcaption .st{color:#256B2A}

@@ -7,7 +7,7 @@
 .ack .nm{font-family:var(--mono);font-size:.9rem;color:var(--ink);text-decoration:none}
 .ack a.nm:hover{color:var(--clay);text-decoration:underline;text-underline-offset:3px}
 .ack .role{color:var(--clay);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--clay);border-radius:30px;padding:.18rem .5rem}
-.ack .rg{color:#7a7d6c;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--paper-deep);border:1px solid rgba(20,22,14,.1);border-radius:30px;padding:.18rem .5rem}
+.ack .rg{color:#595c4d;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--paper-deep);border:1px solid rgba(20,22,14,.1);border-radius:30px;padding:.18rem .5rem}
 .ack .st{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:#595c4d;text-align:right;white-space:nowrap}
 .ack .st b{font-family:var(--serif);font-size:1.05rem;color:var(--ink);margin-right:.35rem}
 @media(max-width:720px){.ack .st{white-space:normal;max-width:14rem}}
@@ -18,7 +18,7 @@
 .ack-q:focus{outline:none;border-color:var(--trail)}
 .ack-go{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem 1rem;min-height:34px;border:1px solid var(--clay);border-radius:30px;background:var(--paper);color:var(--clay);cursor:pointer}
 .ack-go:hover{background:var(--clay);color:var(--paper)}
-.ack-empty{font-size:.9rem;color:#7a7d6c;margin-top:1.2rem}
+.ack-empty{font-size:.9rem;color:#595c4d;margin-top:1.2rem}
 /* Four cards wide at most: six cards read as a row of four and a centred row of two. */
 .ack-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin:2.4rem auto 0;max-width:calc(4 * 180px + 3rem)}
 .ack-stats .card{flex:0 0 180px;text-align:center}

@@ -12,9 +12,9 @@ td{padding:.7rem .8rem;border-bottom:1px solid rgba(20,22,14,.08);font-size:.92r
 td.mono,td .mono{font-size:.72rem}
 td .bar{width:120px;flex:none}
 td .barrow{display:flex;align-items:center;gap:.6rem}
-.dens{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#7a7d6c;margin-top:.15rem}
+.dens{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#595c4d;margin-top:.15rem}
 /* The sorted-by figure is ink, the other grey, whichever line it sits on. */
-td .mval{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#7a7d6c}
+td .mval{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#595c4d}
 td .mval.on{color:inherit}
 td .barrow + .mval{margin-top:.15rem}
 .sorttog{margin-left:.4rem;white-space:nowrap}

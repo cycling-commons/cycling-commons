@@ -4243,6 +4243,9 @@ outstanding, in order. It reads **Send all** until the first tag has gone
   every SCENERY pick lands on exactly one letter. VIEW, NATURE and NICE ROAD
   (detail 7, a "Scenic road" on P) are P; HISTORY, CULTURE and ARCHITECT are
   Q; UNKNOWN offers P then Q. The `/scout` tag table lists all seven picks.
+  Its grey choice lines, like every small grey label on the paper pages, use
+  `#595c4d`: 4.73:1 on `--paper-deep` and 5.53:1 on `--paper`, so they pass
+  WCAG AA (4.5:1).
   **A kind for every place** (owner 2026-10-07,
   [osm-data-architecture.md §5a](osm-data-architecture.md)): a P or Q tag is
   not sent without its kind (`kind_required`). VIEW is one kind, so it arrives

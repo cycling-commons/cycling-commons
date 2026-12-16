@@ -35,7 +35,7 @@
 
 h2.cont{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:1.3rem 0 .7rem;padding-bottom:.4rem;
   border-bottom:1px solid rgba(20,22,14,.16);display:flex;align-items:baseline;gap:.7rem}
-h2.cont span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#7a7d6c}
+h2.cont span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#595c4d}
 
 .country{margin:0 0 .5rem}
 /* A tab strip per continent (owner 2026-09-08: "regions must open full
@@ -55,8 +55,8 @@ h2.cont span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-tr
   color:#8a8d7c;flex:none;margin-left:auto}
 .country .ch .join-cta:hover,.country .ch .join-cta:focus-visible{color:var(--trail);background:rgba(20,22,14,.06)}
 .country .ch h3{font-family:var(--sans);font-weight:700;font-size:1.05rem}
-.country .ch .cc{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#7a7d6c;text-transform:uppercase}
-.country .ch .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:#7a7d6c;margin-left:auto}
+.country .ch .cc{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#595c4d;text-transform:uppercase}
+.country .ch .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:#595c4d;margin-left:auto}
 .viewrow{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}
 .viewrow .vhint{font-size:.85rem;color:#6d7060;margin-left:.4rem}
 /* The globe's own rules (.globe) are in atlas.css, shared with /coverage. */
@@ -91,7 +91,7 @@ h2.cont span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-tr
 .reg .tags{grid-area:tags;display:flex;flex-wrap:wrap;gap:.35rem}
 .reg .tag{white-space:nowrap}
 .reg .stats{grid-area:stats;display:flex;gap:.7rem;justify-self:end;white-space:nowrap}
-.reg .km{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:#7a7d6c;white-space:nowrap}
+.reg .km{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:#595c4d;white-space:nowrap}
 a.reg{text-decoration:none;color:inherit}
 a.reg:hover{border-color:var(--spruce-lift)}
 .reg .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .3rem;border-radius:3px;background:rgba(20,22,14,.08)}
@@ -116,7 +116,7 @@ a.reg:hover{border-color:var(--spruce-lift)}
 .reg .tag-none{background:transparent;box-shadow:inset 0 0 0 1px rgba(184,89,58,.45);color:var(--clay)}
 .reg.has-curator .tag-none{box-shadow:inset 0 0 0 1px rgba(239,230,212,.4);color:rgba(239,230,212,.8)}
 
-.empty{color:#7a7d6c;font-size:.9rem;padding:2rem 0}
+.empty{color:#595c4d;font-size:.9rem;padding:2rem 0}
 
 .yourc{margin-top:2.6rem;padding:1.6rem clamp(1.1rem,3vw,1.8rem);border:1px solid rgba(20,22,14,.14);border-radius:12px;background:var(--paper-deep)}
 .yourc h2{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin-bottom:.5rem}
@@ -124,7 +124,7 @@ a.reg:hover{border-color:var(--spruce-lift)}
 #cc-country-q{width:100%;box-sizing:border-box;padding:.6rem .8rem;font-size:1rem;border:1px solid rgba(20,22,14,.18);border-radius:8px;background:var(--paper);color:inherit}
 #cc-country-hits a{display:flex;justify-content:space-between;padding:.45rem .7rem;border:1px solid rgba(20,22,14,.1);border-radius:8px;margin-top:.4rem;text-decoration:none;color:inherit}
 #cc-country-hits a:hover{border-color:var(--spruce-lift)}
-#cc-country-hits .cc{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#7a7d6c;text-transform:uppercase}
+#cc-country-hits .cc{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#595c4d;text-transform:uppercase}
 /* The typeahead's "nothing matches" line, and its match count for a screen
    reader, which is kept out of sight. */
 #cc-country-hits .none{margin:.6rem 0 0;font-size:.9rem;color:#4a4d40}
