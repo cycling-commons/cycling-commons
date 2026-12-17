@@ -1,0 +1,34 @@
+wiki/contributing.md
+  s_7ca6170b22c5fe::t_38410fac12968a 46-48
+web/src/Controller/OsmConfirmController.php
+  s_7ca6170b22c5fe::t_123bd1db0d0adf 20,58,176-181,209-211
+  s_7ca6170b22c5fe::t_dc3651834735c5 207
+web/src/Moderation/ModerationService.php
+  s_7ca6170b22c5fe::t_dc3651834735c5 252
+  s_7ca6170b22c5fe::t_58a273878b85bf 253-279,461,483,709
+  s_7ca6170b22c5fe::t_94a0e6d368a37a 251
+docs/specs/moderation-and-contribution.md
+  s_7ca6170b22c5fe::t_42004112739f5b 3564-3565
+docs/specs/route-domain.md
+  s_7ca6170b22c5fe::t_52d19b5e4c44dc 1186-1187
+web/tests/Contribution/OsmConfirmTest.php
+  s_7ca6170b22c5fe::t_b598e3be1ece4f 301-372
+docs/specs/osm-data-architecture.md
+  s_7ca6170b22c5fe::t_52d19b5e4c44dc 461-475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51dd1d9152360a200026ed357c16bc0fe71a141f",
+  "prompts": {},
+  "sessions": {
+    "s_7ca6170b22c5fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09596e59-9931-4912-8868-75cdbf36b94f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
