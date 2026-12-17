@@ -5642,6 +5642,7 @@ changelog:
   v0918_scout_page: "<b>The Scout page shows how traffic is measured.</b> A drawing shows how the radar's counts become quiet and busy roads. The Garmin and Google Play store badges now sit side by side."
   v0918_train_rule: "<b>Bikes on the train, at the station.</b> A train station shows its rail company's rule for bikes on board, with a link to the company's page."
   v0918_station_parking: "<b>Bike parking at the station.</b> A train station shows the bike parking close by, with guarded storage, indoor storage and lockers first."
+  v0918_osm_confirm: "<b>Confirm a place from OpenStreetMap, and it is on the map.</b> Tap Confirm it's here on a place we did not have yet, and it is added at once. It can then get votes next season."
   v0918_icons_zoom: "<b>Icons show at once when you are zoomed in.</b> A category you switch on close in now shows its icons straight away."
   v0918_contrast: "<b>Small grey labels are easier to read.</b> On the region, coverage, contributors and Scout pages they are now darker."
   v0918_station_form: "<b>Correct a station's bike parking.</b> The form for a station opens on what the map shows, and you can tick indoor storage, guarded storage or lockers."
