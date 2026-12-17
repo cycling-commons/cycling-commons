@@ -35,7 +35,7 @@ test('the note carries a close button only when the page can store the answer', 
 test('closing hides the note at once and stores it with the CSRF header', () => {
   const close = (render.match(/function closeHint\(h\)\{[\s\S]*?\n\}/) || [''])[0];
   assert.match(close, /updateZoomHint\(\)/);
-  assert.match(close, /fetch\(H\.url\.replace\('HINT', h\), \{method:'POST', headers:\{'X-CSRF-Token':H\.token\}\}\)/);
+  assert.match(close, /fetch\(H\.url\.replace\('__hint__', h\), \{method:'POST', headers:\{'X-CSRF-Token':H\.token\}\}\)/);
 });
 
 test('the page hands the closed list, and the endpoint only to a logged-in person', () => {

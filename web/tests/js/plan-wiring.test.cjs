@@ -507,13 +507,13 @@ test('the guide opens with the planner, remembers the rider\'s choice, and opens
   assert.ok(head.includes('id="planGuideOpen"'), 'How it works is not in the title row (owner 2026-10-17)');
   assert.match(twig, /<input type="checkbox" id="planGuideShow" checked>/);
   for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9]) assert.ok(twig.includes(`{{ 'map.plan_guide_${n}'|trans }}`) || twig.includes(`{{ 'map.plan_guide_${n}'|trans|rich }}`), `the guide lacks step ${n}`);
-  assert.match(twig, /open: path\('map_hint_open', \{hint: 'HINT'\}\)/, 'the page does not say where to open a hint again');
+  assert.match(twig, /open: path\('map_hint_open', \{hint: '__hint__'\}\)/, 'the page does not say where to open a hint again');
   assert.match(plan, /const GUIDE_KEY = 'cc-plan-guide';/);
   const off = (plan.match(/function guideOff\(\)\{([\s\S]*?)\n\}/) || [])[1] || '';
   assert.match(off, /\(h\.closed \|\| \[\]\)\.includes\('plan_guide'\)/, 'the account\'s choice is not read');
   assert.match(off, /localStorage\.getItem\(GUIDE_KEY\) === 'off'/, 'the browser\'s choice is not read');
   const set = (plan.match(/function setGuideShown\(show\)\{([\s\S]*?)\n\}/) || [])[1] || '';
-  assert.match(set, /\(show \? h\.open : h\.url\)\.replace\('HINT', 'plan_guide'\)/, 'the account is not told');
+  assert.match(set, /\(show \? h\.open : h\.url\)\.replace\('__hint__', 'plan_guide'\)/, 'the account is not told');
   assert.match(plan, /if\(key === 'plan' && !guideShownOnce && !guideOff\(\)\)\{ guideShownOnce = true; showGuide\(true\); \}/);
   assert.match(plan, /e\.stopImmediatePropagation\(\); showGuide\(false\); \} \}, true\);/, 'Escape on the guide also closes the planner panel');
   for (const k of ['plan_guide_h', 'plan_guide_1', 'plan_guide_2', 'plan_guide_3', 'plan_guide_4', 'plan_guide_5', 'plan_guide_6', 'plan_guide_7', 'plan_guide_8', 'plan_guide_9', 'plan_guide_privacy_h', 'plan_guide_privacy', 'plan_guide_show', 'plan_guide_close', 'plan_guide_open']) {

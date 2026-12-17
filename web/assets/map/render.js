@@ -684,7 +684,7 @@ function closeHint(h){
   updateZoomHint();
   // The button is gone with the note: focus goes back to the map, not to the page.
   map.getCanvas().focus();
-  if(H.url) fetch(H.url.replace('HINT', h), {method:'POST', headers:{'X-CSRF-Token':H.token}})
+  if(H.url) fetch(H.url.replace('__hint__', h), {method:'POST', headers:{'X-CSRF-Token':H.token}})
     .then(r=>{ if(!r.ok) reopenHint(h); }).catch(()=>reopenHint(h));
 }
 /* The account did not store it (signed out, expired form): the note comes back, true to what the next page shows. */

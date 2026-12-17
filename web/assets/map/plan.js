@@ -1881,7 +1881,7 @@ function setGuideShown(show){
   try { if(show) localStorage.removeItem(GUIDE_KEY); else localStorage.setItem(GUIDE_KEY, 'off'); } catch(e){}
   const h = window.CC_HINTS || {};
   h.closed = show ? (h.closed || []).filter(x => x !== 'plan_guide') : [...new Set([...(h.closed || []), 'plan_guide'])];
-  if(h.url && h.open && h.token) fetch((show ? h.open : h.url).replace('HINT', 'plan_guide'), { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': h.token } }).catch(() => {});
+  if(h.url && h.open && h.token) fetch((show ? h.open : h.url).replace('__hint__', 'plan_guide'), { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': h.token } }).catch(() => {});
 }
 
 /* ---------- wiring ---------- */

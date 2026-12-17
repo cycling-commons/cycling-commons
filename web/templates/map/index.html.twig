@@ -1271,7 +1271,7 @@ window.CC_VENDOR = {{ {
   {# Map hints this person closed (map-and-search.md §4.5), with the close
      endpoint and its stateless CSRF token; `url` only for a logged-in person,
      so an anonymous reader gets no close button. #}
-  window.CC_HINTS = {{ ({closed: map_hints ?? []}|merge(app.user ? {url: path('map_hint_close', {hint: 'HINT'}), open: path('map_hint_open', {hint: 'HINT'}), token: csrf_token('map-hint')} : {}))|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }};
+  window.CC_HINTS = {{ ({closed: map_hints ?? []}|merge(app.user ? {url: path('map_hint_close', {hint: '__hint__'}), open: path('map_hint_open', {hint: '__hint__'}), token: csrf_token('map-hint')} : {}))|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }};
   window.CC_MY_AREA = {{ (my_area ?? {})|merge({url: path('map_my_area_set'), token: csrf_token('my-area')})|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
   {# View-mode persistence: a
      logged-in rider's view-mode choice is saved to their PROFILE, not
