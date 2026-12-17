@@ -292,6 +292,16 @@ which version each account has seen is kept.
   heading (`#changes`). `assets/js/legal-anchor.js` measures the sticky top bar
   (`--nav-h`) so the line lands below it, and jumps again once the fonts have
   loaded, unless the reader scrolled already.
+  Version 5 (17 December 2026, not significant) has one change,
+  `privacy.change.v10_traffic_public`: the Scout app can send traffic
+  summaries, as the ride review does, and once a road has enough of them we
+  may show anyone its band (quiet, moderate or busy), never a number, a ride
+  or a rider; `privacy.collect_contribute_traffic`,
+  `privacy.collect_scout_app`, [traffic-measurements.md](traffic-measurements.md)
+  section 12. Not significant: the totals hold no personal data (section 4.7
+  there), and sending from the app is optional, per ride. The copy says "may
+  show", because the public answer waits for the system setting
+  `traffic.public_api_live`.
   Version 4 (9 December 2026, not significant) has one change,
   `privacy.change.v9_scout_app`: a rider may sign in to the Scout app, which
   sends tags (spot, type, note, day without time, and a surface stretch's

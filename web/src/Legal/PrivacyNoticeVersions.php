@@ -17,12 +17,14 @@ namespace App\Legal;
 final class PrivacyNoticeVersions extends LegalVersions
 {
     public const string PAGE = 'privacy';
-    public const int CURRENT = 4;
+    public const int CURRENT = 5;
 
     #[\Override]
     protected static function entries(): array
     {
         return [
+            // Not significant: traffic totals hold no personal data, and sending from the app is optional, per ride.
+            ['number' => 5, 'date' => '2026-12-17', 'effective' => '2026-12-17', 'significant' => false, 'changes' => ['privacy.change.v10_traffic_public']],
             // Not significant: signing in to the Scout app is optional, new processing a rider chooses.
             ['number' => 4, 'date' => '2026-12-09', 'effective' => '2026-12-09', 'significant' => false, 'changes' => ['privacy.change.v9_scout_app']],
             // Everything since the published version 2 ships as ONE version 3
