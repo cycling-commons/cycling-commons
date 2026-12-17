@@ -1,0 +1,78 @@
+web/public/api/openapi.yaml
+  s_7ca6170b22c5fe::t_daef9d08e32359 380-416,1032-1045,1047-1052,1054-1079,1419-1447
+  s_7ca6170b22c5fe::t_289db46d11fb7c 1046,1053
+web/tests/Traffic/TrafficApiTest.php
+  s_7ca6170b22c5fe::t_fa94a8ba0c8812 78-82,94-100
+  s_7ca6170b22c5fe::t_963800176e2bd6 179,181-185
+  s_7ca6170b22c5fe::t_dd27014931ba7e 1-77,83-93,101-178,180,186-287
+web/tests/Api/PersonalDataWalkTest.php
+  s_7ca6170b22c5fe::t_b9f121ee486847 13,81
+  s_7ca6170b22c5fe::t_f3d627d21efc99 10-11,70-80,82
+web/src/Scout/Link/OAuthClients.php
+  s_7ca6170b22c5fe::t_12543689c42dd1 25-26,29
+docs/specs/public-api-personal-data-boundary.md
+  s_7ca6170b22c5fe::t_707ed1badf1ac4 164-165
+  s_7ca6170b22c5fe::t_751ba7d055b9b5 163
+web/translations/messages.en.yaml
+  s_7ca6170b22c5fe::t_4e1ace6aa59f8c 6311,6331
+  s_7ca6170b22c5fe::t_47fb1fa3d4c958 4814-4816
+docs/specs/public-api.md
+  s_7ca6170b22c5fe::t_751ba7d055b9b5 250-255
+  s_7ca6170b22c5fe::t_222ff51ed51944 256
+web/src/Settings/SettingsRegistry.php
+  s_7ca6170b22c5fe::t_47fb1fa3d4c958 60-61,94
+web/src/Controller/Api/V1/RegionApiController.php
+  s_7ca6170b22c5fe::t_41a1f9821d3c1d 14-15,18,35-36,138-202
+  s_7ca6170b22c5fe::t_db5109e9307555 203
+web/src/Controller/Api/V1/PublicApiController.php
+  s_7ca6170b22c5fe::t_aaa23b989fe453 14,53,59-60,63,84-89
+  s_7ca6170b22c5fe::t_5011064769d158 90
+web/translations/messages.es.yaml
+  s_7ca6170b22c5fe::t_4e1ace6aa59f8c 6321,6341
+  s_7ca6170b22c5fe::t_47fb1fa3d4c958 4823-4825
+web/translations/messages.nl.yaml
+  s_7ca6170b22c5fe::t_4e1ace6aa59f8c 6293,6313
+  s_7ca6170b22c5fe::t_47fb1fa3d4c958 4796-4798
+web/translations/messages.de.yaml
+  s_7ca6170b22c5fe::t_4e1ace6aa59f8c 6294,6314
+  s_7ca6170b22c5fe::t_47fb1fa3d4c958 4797-4799
+web/config/packages/traffic.yaml
+  s_7ca6170b22c5fe::t_47fb1fa3d4c958 10-13
+web/src/Controller/ScoutAppController.php
+  s_7ca6170b22c5fe::t_6e8cc5ffae4fca 19-20,33-34,38,46-49,79-80,205-209,211-248
+  s_7ca6170b22c5fe::t_f957f7ddc7961c 210
+  s_7ca6170b22c5fe::t_64f132a9b81560 249-250
+web/translations/messages.fr.yaml
+  s_7ca6170b22c5fe::t_47fb1fa3d4c958 4792-4794
+  s_7ca6170b22c5fe::t_4e1ace6aa59f8c 6289,6309
+docs/specs/traffic-measurements.md
+  s_7ca6170b22c5fe::t_167e24e7e4ab9a 581-584
+  s_7ca6170b22c5fe::t_35f95668582957 821-856,868-897,902,905,910-911,917-921,924,926-929,933-935
+  s_7ca6170b22c5fe::t_751ba7d055b9b5 532
+  s_7ca6170b22c5fe::t_df528ccf8ceb51 531
+  s_7ca6170b22c5fe::t_dc27574364fb92 820,857-867,898-901,903-904,906-909,912-916,922-923,925,930-932
+web/templates/oauth/authorize.html.twig
+  s_7ca6170b22c5fe::t_12543689c42dd1 15
+web/src/Traffic/TrafficView.php
+  s_7ca6170b22c5fe::t_c0c078b60e2e5a 32,59-69,71-75,117,147,155
+  s_7ca6170b22c5fe::t_fa94a8ba0c8812 70
+docs/specs/scout-app-link.md
+  s_7ca6170b22c5fe::t_751ba7d055b9b5 116
+  s_7ca6170b22c5fe::t_7d50b28c35ecea 54,57-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c61b947922040233265433c25cd3f473113a1ef4",
+  "prompts": {},
+  "sessions": {
+    "s_7ca6170b22c5fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09596e59-9931-4912-8868-75cdbf36b94f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
