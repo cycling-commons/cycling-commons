@@ -247,6 +247,13 @@ half of the [personal-data boundary](public-api-personal-data-boundary.md)
 is enforced, the dedicated Postgres role half stays deferred. The
 consumer-facing explanation lives at `wiki/developers/api/`.
 
+**Traffic.** `GET /v1/regions/{id}/traffic` serves the measured traffic
+bands of a region's roads, open like every read, while the system setting
+`traffic.public_api_live` is 1 (else 404); `/v1/map-config` carries the
+road-piece tiles they join on (`roadpieces`). The Scout app sends traffic
+lines to `POST /v1/scout/traffic`. traffic-measurements.md section 12 holds
+both.
+
 **Bulk use has its own channel.** A consumer that wants everything takes the
 weekly bulk export instead of paging the API: GeoJSON files of every place
 and route `/v1/search` serves, in the same property shape, with a manifest

@@ -7,7 +7,10 @@ declare(strict_types=1);
 namespace App\Tests\Api;
 
 use App\Entity\User;
+use App\Settings\SettingsRegistry;
+use App\Settings\SystemSettingsWriter;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Routing\RouterInterface;
 
@@ -64,6 +67,19 @@ final class PersonalDataWalkTest extends WebTestCase
         }
         self::assertGreaterThanOrEqual(10, \count($urls), 'the walk lost its routes');
 
+        // Measured traffic answers only while it is public; the walk reads it open.
+        $settings = static::getContainer()->get(SystemSettingsWriter::class);
+        $settings->set(SettingsRegistry::TRAFFIC_PUBLIC_API_LIVE, 1, null);
+        try {
+            $this->walkAll($client, $urls);
+        } finally {
+            $settings->set(SettingsRegistry::TRAFFIC_PUBLIC_API_LIVE, 0, null);
+        }
+    }
+
+    /** @param list<string> $urls */
+    private function walkAll(KernelBrowser $client, array $urls): void
+    {
         foreach ($urls as $url) {
             $client->request('GET', $url);
             self::assertResponseIsSuccessful($url);

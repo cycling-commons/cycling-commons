@@ -160,7 +160,9 @@ unlisted table is simply out of reach. Notes on the less obvious rows:
   traffic tables ([traffic-measurements.md §4.3](traffic-measurements.md)):
   sealed lines waiting under a random id, HMAC dedupe codes, and the plain
   totals per road. The totals name no rider, but results go to curators only,
-  so none of the three is dataset.
+  so none of the three is dataset. The public `GET /v1/regions/{id}/traffic`
+  (traffic-measurements.md section 12.2) keeps it so: it reads the sealed
+  six-hour view, never one of these tables.
 
 - **The three media tables** ([photo-uploads.md](photo-uploads.md)) are here,
   even though the photos themselves are public. What the API serves is the

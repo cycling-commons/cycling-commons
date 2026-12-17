@@ -12,7 +12,7 @@
   <p class="oauth-lead">{{ 'oauth.authorize_lead'|trans({'%app%': app_name, '%name%': app.user.displayName}) }}</p>
   <ul class="oauth-scopes">
     {% for scope in scopes %}
-      <li>{{ (scope == 'photos:create' ? 'oauth.scope_photos' : 'oauth.scope_tags')|trans }}</li>
+      <li>{{ ({'photos:create': 'oauth.scope_photos', 'traffic:create': 'oauth.scope_traffic'}[scope] ?? 'oauth.scope_tags')|trans }}</li>
     {% endfor %}
   </ul>
   <p class="oauth-note">{{ 'oauth.authorize_note'|trans }}</p>

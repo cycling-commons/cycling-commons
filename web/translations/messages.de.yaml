@@ -4794,6 +4794,9 @@ admin:
       traffic_map_layer_live:
         label: 'Gemessener Verkehr: auf der Karte'
         help: 'Auf 1 setzen, damit Kuratoren die Ebene mit gemessenem Verkehr auf der Karte sehen. Bei 0 sind die Ebene und ihre Bedienelemente ausgeblendet: Sie ist noch nicht in Gebrauch.'
+      traffic_public_api_live:
+        label: 'Gemessener Verkehr: in der öffentlichen API'
+        help: 'Auf 1 setzen, damit alle den gemessenen Verkehr pro Straße als ruhig, mäßig oder stark über die öffentliche API (/v1/regions/{id}/traffic) lesen können. Bei 0 antwortet diese Adresse mit nicht gefunden.'
       roadmap_say_live:
         label: "Fahrplan: Stimmen, Folgen und Vorschläge"
         help: "Auf 1 setzen, damit Fahrende für Punkte auf dem Fahrplan stimmen und ihnen folgen sowie Vorschläge schicken und darüber abstimmen können. Bei 0 zeigt der Fahrplan nur seine Liste, und das Vorschlagsformular ist zu."
@@ -6288,6 +6291,7 @@ oauth:
   authorize_lead: "Du bist als %name% angemeldet. %app% möchte:"
   scope_tags: "Markierungen deiner Fahrten an deinen Scout-Eingang senden"
   scope_photos: "Fotos in deinen Scout-Eingang hochladen"
+  scope_traffic: "Verkehrszusammenfassungen von Fahrten mit Fahrradradar senden: pro Straße, nie die Fahrt selbst"
   authorize_note: "Die App kann sonst nichts lesen, ändern oder senden. Du kannst sie jederzeit in den Einstellungen abmelden."
   authorize_allow: "Erlauben"
   authorize_deny: "Abbrechen"
@@ -6307,6 +6311,7 @@ scout_app:
     missing_location: "Dazu gehört ein Ort auf der Karte."
     location_unresolvable: "Dieser Ort liegt auf keinem Kontinent, für den wir Fotos speichern."
     track_not_accepted: "Cycling Commons nimmt keine Fahrtspur an. Aktualisiere die App."
+    too_many_codes: "Diese Sendung ist zu groß. Aktualisiere die App."
     segment_required: "Ein Belagsabschnitt braucht seine Linie vom Anfang bis zum Ende."
     unknown_photo: "Ein Foto dieser Markierung hast nicht du hochgeladen, oder es wird schon verwendet."
     in_progress: "Dieser Upload wird noch bearbeitet. Versuche es in ein paar Sekunden noch einmal."

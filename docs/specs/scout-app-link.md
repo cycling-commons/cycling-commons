@@ -51,9 +51,11 @@ max-age=86400` and an `ETag`. Clients ignore fields they do not know.
   "userinfo_endpoint": "https://cyclingcommons.org/v1/me",
   "grant_types_supported": ["authorization_code", "refresh_token"],
   "code_challenge_methods_supported": ["S256"],
-  "scopes_supported": ["tags:create", "photos:create"],
+  "scopes_supported": ["tags:create", "photos:create", "traffic:create"],
   "drafts_endpoint": "https://cyclingcommons.org/v1/scout/drafts",
   "photo_upload_endpoint": "https://cyclingcommons.org/v1/photos",
+  "traffic_endpoint": "https://cyclingcommons.org/v1/scout/traffic",
+  "traffic_line_version": 2,
   "max_photo_bytes": 15728640,
   "max_photos_per_draft": 6,
   "max_segment_points": 3000
@@ -111,6 +113,7 @@ both. A fork of the app gets its own `client_id`, never these.
 |---|---|
 | `tags:create` | `POST /v1/scout/drafts` |
 | `photos:create` | `POST /v1/photos` |
+| `traffic:create` | `POST /v1/scout/traffic`, the radar traffic lines of a ride (traffic-measurements.md section 12.1) |
 
 No scope reads, changes or sends a draft. Only the website does that, with the
 rider signed in.

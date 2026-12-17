@@ -528,8 +528,8 @@ commands; for felt safety `SafetyMark`, `SafetyPool`, `SafetyStore`,
 
 ## 7. Out of scope
 
-Tags in bulk mode; Karoo radar fields (needs a sample file); a public layer
-(also for felt safety, §10);
+Tags in bulk mode; Karoo radar fields (needs a sample file); a public map
+layer (also for felt safety, §10; the public API of §12 serves the bands);
 writing the road-surface `traffic` field; rider-speed correction (the average
 speed is stored for it); close-pass distance.
 
@@ -578,6 +578,10 @@ Owner decisions, 2026-10-05 to 2026-10-07, after three security reviews:
   person on enough days can show; a frequent rider weighs more than an
   occasional one; gaming with modified clients or extra accounts stays
   possible, bounded by the plausibility rules and the per-account limit.
+- Owner decision 2026-12-17: the same disclosure rules (§4.4) are enough for
+  a public answer (§12). A shown band says only that riders passed on
+  several day groups of a day type; it names no ride, rider, date or start.
+  The rider voices of §9 are not a condition for going public.
 
 ## 9. For later: the stronger design (not built)
 
@@ -813,3 +817,119 @@ route-planner.md section 4.4a; the road-piece tiles would carry it as a new
 property), the label (path, lane, road) and the felt-safety band (§10). The
 weights and whether riders see it are owner decisions, taken once curators
 have compared the parts on real roads.
+
+## 12. The traffic API
+
+**Status:** built 2026-12-17. Two routes: the Scout phone app sends traffic
+lines, and anyone reads the shown bands. Both reuse what is built: the same
+line, the same intake, the same disclosure, the same six-hour view. Nothing in
+§1 changes.
+
+### 12.1 Sending: `POST /v1/scout/traffic`
+
+For the Scout phone app (scout-app-link.md), route `scout_app_traffic` in
+`ScoutAppController`. The website keeps `POST /scout/traffic`; both routes
+call `TrafficIntake::receive()`.
+
+- **Auth.** The app's OAuth access token on the `scout_api` firewall
+  (scout-app-link.md section 3.3) with the scope `traffic:create`
+  (`OAuthClients::SCOPE_TRAFFIC`). The Allow page names it
+  (`oauth.scope_traffic`). The discovery file lists it in `scopes_supported`
+  and adds `traffic_endpoint` and `traffic_line_version` (2). No CSRF token:
+  the route is stateless, and no browser may call it (`PublicApiCorsSubscriber`
+  answers no preflight under `/v1/scout/`).
+- **Body and checks.** `Content-Type: application/json`, at most 4 MiB. The
+  JSON of §4.1, unchanged (`v` 2), with every refusal and plausibility rule of
+  §4.1. The answer is the same `{"ok": true, "added": n, "duplicate": n,
+  "dropped": n}`.
+- **Limit.** The `traffic_submit` limiter of §4.1 with the same key
+  (`user-<id>`), so the app and the browser share 120 requests an hour per
+  account.
+- **Errors** in the app API's shape (scout-app-link.md section 4.3), in the
+  account's language: `track_not_accepted` (422), `too_many_codes` (422),
+  `invalid_field` with `field: lines` (422) for any other refused body,
+  `bad_request` (400), `unsupported_media_type` (415), `payload_too_large`
+  (413), `invalid_token` (401), `insufficient_scope` (403), `rate_limited`
+  (429). A retry needs no `Idempotency-Key`: the block codes already make a
+  request count once (§4.3), so a retried request answers `duplicate`.
+- **Not logged.** Unlike a draft, a send writes no application log line: no
+  account, no client, no count.
+
+**What the app must do.** Everything of §3.3 and §3.4 happens on the phone,
+and the ride never leaves it. For the same ride file the app must make the
+same lines and the same block codes as the browser, or a ride sent from both
+counts twice. The safe way is to run the site's own pure modules
+(`traffic-match.js`, `traffic-summary.js`, `traffic-ride.js`) in the app; a
+port must pass the same node test fixtures. The app sends only after the
+rider taps Send for a ride or a batch, as in §3.1 and §3.2: that tap is the
+consent. No automatic send in the background. Requests are packed as in §3.4:
+the lines of one ride in one request, shuffled.
+
+**Road pieces for the app.** `/v1/map-config` carries `roadpieces`:
+`tiles` in the shape of its other `tiles` entries (`{cc: {tiles: {roadpieces},
+bounds, stamp}}`, from `RoadPiecesManifest`), `sourceLayers.lines`
+(`roadpieces_{cc}`), `minZoom` 12 and `maxZoom` 14. The tiles hold
+OpenStreetMap roads and the region id only, nothing from riders; the map's
+Road safety overlay serves them to guests already. The holiday files
+(`/data/holidays/<cc>.json`) are public too.
+
+### 12.2 Reading: `GET /v1/regions/{id}/traffic`
+
+Route `api_v1_region_traffic` in `RegionApiController`, beside the region's
+best-of lists. Open, like every `/v1` read (public-api.md section 2.2): no key,
+the `public_api_read` limiter, CORS for `GET`, JSON errors.
+
+- **Switch.** System setting `traffic.public_api_live` (default 0,
+  `SettingsRegistry::TRAFFIC_PUBLIC_API_LIVE`). At 0 the route answers 404
+  `not_found`. It is set apart from `traffic.map_layer_live`, so curators can
+  look at the bands first.
+- **Region.** `{id}` is the region slug of `/v1/regions`
+  (`BallotRegions::bySlug()`). By region, not by box: the server keeps no road
+  shapes (§4.6), and the totals keep the region of each road. Roads whose
+  lines carry no region are not served.
+- **Paging.** `limit` 1 to 1000 (default 100), `cursor` (the way, direction
+  and group of the last road served). Roads come in order of way id,
+  direction and group.
+- **Source.** `TrafficView::shownInRegion()`: the cached, sealed view of §4.6,
+  which keeps the region of every shown road (cache key `traffic.view.v9.`).
+  Never the totals table: the public answer and the curator layer show the
+  same bands, from the same build, every six hours. A road shows only past
+  §4.4, and only as a band.
+- **Answer:**
+
+```json
+{
+  "region_id": "noord-holland",
+  "scheme": "daytype",
+  "groups": ["workday", "weekend"],
+  "built_at": "2026-12-17T12:00:00+00:00",
+  "roads": [
+    {"way": 4521877, "dir": "f", "label": "r", "group": "workday",
+     "traffic": "busy", "nearby": null, "car_speed_band": 50, "days": "10+"}
+  ],
+  "licence": "ODbL-1.0",
+  "attribution": "© Cycling Commons contributors (ODbL) · © OpenStreetMap contributors",
+  "next_cursor": "…"
+}
+```
+
+  `traffic` is `quiet`, `moderate` or `busy`; `nearby` the same banding on a
+  cycle path (`label` `p`), else null; `car_speed_band` the lower edge in km/h
+  of the 10 km/h band, or null (§4.4); `days` `3-9` or `10+`. A consumer draws
+  the roads from the road-piece tiles of `/v1/map-config`, joined on `way`.
+- **Caching.** `Cache-Control: public` with `max-age` until the next build (at
+  least 60 s) and an `ETag` of the body, which holds `built_at`.
+- Felt safety (§10) is not served: it is a separate decision.
+
+### 12.3 Around it
+
+- **OpenAPI.** `web/public/api/openapi.yaml` describes the read route
+  (`getRegionTraffic`, schema `RegionTraffic`) and `MapConfig.roadpieces`. The
+  app route is the Scout app's, like its drafts, and is not in the public
+  contract.
+- **Personal-data boundary.** public-api-personal-data-boundary.md: the three
+  traffic tables stay out of the API role; the public answer reads the sealed
+  view, never a table.
+- **Privacy notice version 5** (privacy-notice.md section 7a): the Scout app
+  can send traffic summaries, and we may show anyone a road's band.
+- **Tests.** `tests/Traffic/TrafficApiTest.php`.

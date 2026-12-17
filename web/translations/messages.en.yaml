@@ -4811,6 +4811,9 @@ admin:
       traffic_map_layer_live:
         label: 'Measured traffic: on the map'
         help: 'Set to 1 to show curators the measured-traffic layer on the map. At 0 the layer and its controls are hidden: it is not in use yet.'
+      traffic_public_api_live:
+        label: 'Measured traffic: in the public API'
+        help: 'Set to 1 to let anyone read the measured traffic per road, as quiet, moderate or busy, through the public API (/v1/regions/{id}/traffic). At 0 that address answers not found.'
       roadmap_say_live:
         label: "Roadmap: votes, follows and proposals"
         help: "Set to 1 to let riders vote for and follow roadmap items, and send and vote on proposals. At 0 the roadmap shows its list only and the proposal form is closed."
@@ -6305,6 +6308,7 @@ oauth:
   authorize_lead: "You are signed in as %name%. %app% asks to:"
   scope_tags: "send tags from your rides to your Scout inbox"
   scope_photos: "upload photos to your Scout inbox"
+  scope_traffic: "send traffic summaries of rides with a bike radar: per road, never the ride itself"
   authorize_note: "The app cannot read, change or send anything else. You can sign it out in Settings at any time."
   authorize_allow: "Allow"
   authorize_deny: "Cancel"
@@ -6324,6 +6328,7 @@ scout_app:
     missing_location: "This needs a place on the map."
     location_unresolvable: "This place is not on a continent we store photos for."
     track_not_accepted: "Cycling Commons does not take a ride track. Update the app."
+    too_many_codes: "This batch is too large. Update the app."
     segment_required: "A surface stretch needs its line from start to end."
     unknown_photo: "A photo in this tag is not one you uploaded, or it is already used."
     in_progress: "This upload is still being handled. Try again in a few seconds."

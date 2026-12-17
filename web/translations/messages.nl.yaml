@@ -4793,6 +4793,9 @@ admin:
       traffic_map_layer_live:
         label: 'Gemeten verkeer: op de kaart'
         help: 'Zet op 1 om curatoren de laag met gemeten verkeer op de kaart te tonen. Bij 0 zijn de laag en haar knoppen verborgen: ze is nog niet in gebruik.'
+      traffic_public_api_live:
+        label: 'Gemeten verkeer: in de openbare API'
+        help: 'Zet op 1 om iedereen het gemeten verkeer per weg, als rustig, matig of druk, te laten lezen via de openbare API (/v1/regions/{id}/traffic). Bij 0 geeft dat adres niet gevonden.'
       roadmap_say_live:
         label: "Routekaart: stemmen, volgen en voorstellen"
         help: "Zet op 1 om rijders te laten stemmen op en volgen van punten op de routekaart, en voorstellen te laten sturen en erop te stemmen. Bij 0 toont de routekaart alleen de lijst en is het voorstelformulier dicht."
@@ -6287,6 +6290,7 @@ oauth:
   authorize_lead: "Je bent ingelogd als %name%. %app% vraagt om:"
   scope_tags: "markeringen van je ritten naar je Scout-inbox te sturen"
   scope_photos: "foto's naar je Scout-inbox te uploaden"
+  scope_traffic: "verkeersoverzichten van ritten met een fietsradar te sturen: per weg, nooit de rit zelf"
   authorize_note: "De app kan verder niets lezen, wijzigen of versturen. Je kunt de app altijd afmelden in Instellingen."
   authorize_allow: "Toestaan"
   authorize_deny: "Annuleren"
@@ -6306,6 +6310,7 @@ scout_app:
     missing_location: "Hier hoort een plek op de kaart bij."
     location_unresolvable: "Deze plek ligt niet op een continent waarvoor we foto's opslaan."
     track_not_accepted: "Cycling Commons neemt geen ritspoor aan. Werk de app bij."
+    too_many_codes: "Deze zending is te groot. Werk de app bij."
     segment_required: "Een stuk ondergrond heeft zijn lijn van begin tot eind nodig."
     unknown_photo: "Een foto bij deze markering heb jij niet geüpload, of hij is al gebruikt."
     in_progress: "Deze upload wordt nog verwerkt. Probeer het over een paar seconden opnieuw."

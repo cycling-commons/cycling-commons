@@ -29,7 +29,7 @@ use Symfony\Contracts\Cache\ItemInterface;
  */
 final class TrafficView
 {
-    private const string CACHE_KEY = 'traffic.view.v8.';
+    private const string CACHE_KEY = 'traffic.view.v9.';
     /** How often the view is recomputed, in seconds. */
     public const int CADENCE = 21600;
     /** How far back the shown numbers reach, in quarters of a year. */
@@ -54,6 +54,23 @@ final class TrafficView
     {
         /* @var list<array{way: int, dir: string, label: string, group: string, traffic: string, nearby: string, carSpeedBand: int|null, days: string}> */
         return $this->built()['shown'];
+    }
+
+    /**
+     * The shown entries of the roads in one region, from the same build as
+     * {@see shown()}: the public API answers what curators see, never more.
+     *
+     * @see docs/specs/traffic-measurements.md §12.2
+     *
+     * @return list<array{way: int, dir: string, label: string, group: string, traffic: string, nearby: string, carSpeedBand: int|null, days: string}>
+     */
+    public function shownInRegion(int $regionId): array
+    {
+        $built = $this->built();
+        $regions = $built['regions'];
+
+        /* @var list<array{way: int, dir: string, label: string, group: string, traffic: string, nearby: string, carSpeedBand: int|null, days: string}> */
+        return array_values(array_filter($built['shown'], static fn (array $e): bool => ($regions[$e['way']] ?? null) === $regionId));
     }
 
     /**
@@ -97,7 +114,7 @@ final class TrafficView
         return new \DateTimeImmutable('@'.(int) $this->built()['builtAt']);
     }
 
-    /** @return array{shown: list<array<string, mixed>>, progress: array<string, mixed>, felt: list<array<string, mixed>>, feltProgress: array<string, mixed>, builtAt: int} */
+    /** @return array{shown: list<array<string, mixed>>, regions: array<int, int|null>, progress: array<string, mixed>, felt: list<array<string, mixed>>, feltProgress: array<string, mixed>, builtAt: int} */
     private function built(): array
     {
         $sealed = $this->cache->get($this->cacheKey(), function (ItemInterface $item): string {
@@ -127,6 +144,7 @@ final class TrafficView
 
             return $this->cipher->seal([
                 'shown' => $shown,
+                'regions' => array_intersect_key($regionOfWay, array_flip($usable)),
                 'builtAt' => $this->clock->now()->getTimestamp(),
                 'progress' => $this->progress->count($regionOfWay, $usable, $onboarded),
                 'felt' => $felt,
@@ -134,7 +152,7 @@ final class TrafficView
             ], 'traffic.view');
         });
 
-        /* @var array{shown: list<array<string, mixed>>, progress: array<string, mixed>, felt: list<array<string, mixed>>, feltProgress: array<string, mixed>, builtAt: int} */
+        /* @var array{shown: list<array<string, mixed>>, regions: array<int, int|null>, progress: array<string, mixed>, felt: list<array<string, mixed>>, feltProgress: array<string, mixed>, builtAt: int} */
         return $this->cipher->open($sealed, 'traffic.view');
     }
 

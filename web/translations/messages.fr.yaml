@@ -4789,6 +4789,9 @@ admin:
       traffic_map_layer_live:
         label: 'Trafic mesuré : sur la carte'
         help: 'Mettez 1 pour montrer aux curateurs la couche de trafic mesuré sur la carte. À 0, la couche et ses réglages sont masqués : elle n''est pas encore utilisée.'
+      traffic_public_api_live:
+        label: 'Trafic mesuré : dans l''API publique'
+        help: 'Mettez 1 pour que tout le monde puisse lire le trafic mesuré par route, calme, modéré ou chargé, via l''API publique (/v1/regions/{id}/traffic). À 0, cette adresse répond introuvable.'
       roadmap_say_live:
         label: "Feuille de route : votes, suivis et propositions"
         help: "Mettez 1 pour que les cyclistes votent pour les éléments de la feuille de route et les suivent, et envoient des propositions et votent pour elles. À 0, la feuille de route ne montre que sa liste et le formulaire de proposition est fermé."
@@ -6283,6 +6286,7 @@ oauth:
   authorize_lead: "Vous êtes connecté en tant que %name%. %app% demande à :"
   scope_tags: "envoyer les repères de vos sorties vers votre boîte Scout"
   scope_photos: "envoyer des photos vers votre boîte Scout"
+  scope_traffic: "envoyer des résumés de trafic de vos sorties avec un radar vélo : par route, jamais la sortie elle-même"
   authorize_note: "L'application ne peut rien lire, modifier ou envoyer d'autre. Vous pouvez la déconnecter à tout moment dans les Réglages."
   authorize_allow: "Autoriser"
   authorize_deny: "Annuler"
@@ -6302,6 +6306,7 @@ scout_app:
     missing_location: "Il faut un lieu sur la carte."
     location_unresolvable: "Ce lieu n'est sur aucun continent pour lequel nous stockons des photos."
     track_not_accepted: "Cycling Commons n'accepte pas de trace de sortie. Mettez l'application à jour."
+    too_many_codes: "Cet envoi est trop grand. Mettez l'application à jour."
     segment_required: "Un tronçon de revêtement a besoin de sa ligne du début à la fin."
     unknown_photo: "Une photo de ce repère n'a pas été envoyée par vous, ou elle est déjà utilisée."
     in_progress: "Cet envoi est encore en cours de traitement. Réessayez dans quelques secondes."

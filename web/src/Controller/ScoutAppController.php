@@ -16,6 +16,8 @@ use App\Scout\Inbox\ScoutInbox;
 use App\Scout\Link\AccessContext;
 use App\Scout\Link\Idempotency;
 use App\Scout\Link\OAuthClients;
+use App\Traffic\TrafficIntake;
+use App\Traffic\TrafficPayloadRefused;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -28,11 +30,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * What a signed-in Scout app may do: say who is signed in, upload a photo,
- * and send a draft to the rider's Scout inbox. Never a ride, never a read or
- * change of a draft. Stateless: the `scout_api` firewall signs each request
+ * send a draft to the rider's Scout inbox, and send a ride's traffic lines.
+ * Never a ride, never a read or change of a draft. Stateless: the `scout_api` firewall signs each request
  * in from its bearer token.
  *
  * @see docs/specs/scout-app-link.md §2, §4
+ * @see docs/specs/traffic-measurements.md §12.1
  *
  * @api
  */
@@ -40,6 +43,10 @@ final class ScoutAppController extends AbstractController
 {
     /** The largest draft body; a 3000-point stretch fits with room to spare. */
     private const int MAX_DRAFT_BYTES = 131072;
+    /** The largest traffic body: 2000 lines and 10,000 codes fit in about 1.5 MB. */
+    private const int MAX_TRAFFIC_BYTES = 4194304;
+    /** The line version the app must send (traffic-measurements.md §4.1). */
+    private const int TRAFFIC_LINE_VERSION = 2;
 
     public function __construct(
         private readonly Idempotency $idempotency,
@@ -69,6 +76,8 @@ final class ScoutAppController extends AbstractController
             'scopes_supported' => OAuthClients::SCOPES,
             'drafts_endpoint' => $url('scout_app_drafts'),
             'photo_upload_endpoint' => $url('scout_app_photos'),
+            'traffic_endpoint' => $url('scout_app_traffic'),
+            'traffic_line_version' => self::TRAFFIC_LINE_VERSION,
             'max_photo_bytes' => PhotoProcessor::MAX_BYTES,
             'max_photos_per_draft' => ScoutInbox::MAX_PHOTOS,
             'max_segment_points' => ScoutInbox::MAX_SEGMENT_POINTS,
@@ -191,6 +200,52 @@ final class ScoutAppController extends AbstractController
         $this->logger->info('Scout app draft', ['draft' => $draft['id'], 'user' => $userId, 'client' => self::client($request)]);
 
         return new JsonResponse($body, Response::HTTP_CREATED, ['Cache-Control' => 'no-store']);
+    }
+
+    /**
+     * A ride's traffic lines, matched to roads on the phone: the same body,
+     * checks and intake as the website's /scout/traffic, and the same limiter
+     * pool per account. The block codes make a retry count once, so no
+     * Idempotency-Key is needed. The account limits the rate and is never
+     * written next to a line, nor logged with the send.
+     *
+     * @see docs/specs/traffic-measurements.md §12.1
+     */
+    #[Route('/v1/scout/traffic', name: 'scout_app_traffic', methods: ['POST'])]
+    public function traffic(Request $request, TrafficIntake $intake, RateLimiterFactoryInterface $trafficSubmitLimiter): JsonResponse
+    {
+        $user = $this->rider();
+        if (!$this->access($request)->allows(OAuthClients::SCOPE_TRAFFIC)) {
+            return $this->fail($user, 'insufficient_scope', Response::HTTP_FORBIDDEN);
+        }
+        if (!str_starts_with((string) $request->headers->get('Content-Type', ''), 'application/json')) {
+            return $this->fail($user, 'unsupported_media_type', Response::HTTP_UNSUPPORTED_MEDIA_TYPE);
+        }
+        $raw = $request->getContent();
+        if (\strlen($raw) > self::MAX_TRAFFIC_BYTES) {
+            return $this->fail($user, 'payload_too_large', Response::HTTP_REQUEST_ENTITY_TOO_LARGE);
+        }
+        $payload = json_decode($raw, true);
+        if (!\is_array($payload) || array_is_list($payload) && [] !== $payload) {
+            return $this->fail($user, 'bad_request', Response::HTTP_BAD_REQUEST);
+        }
+        $userId = (int) $user->getId();
+        if (!$trafficSubmitLimiter->create('user-'.$userId)->consume()->isAccepted()) {
+            return $this->fail($user, 'rate_limited', Response::HTTP_TOO_MANY_REQUESTS, [], ['Retry-After' => '3600']);
+        }
+
+        try {
+            $result = $intake->receive($payload);
+        } catch (TrafficPayloadRefused $refused) {
+            $error = match ($refused->getMessage()) {
+                'track_not_accepted', 'too_many_codes' => $refused->getMessage(),
+                default => 'invalid_field',
+            };
+
+            return $this->fail($user, $error, Response::HTTP_UNPROCESSABLE_ENTITY, 'invalid_field' === $error ? ['field' => 'lines'] : []);
+        }
+
+        return new JsonResponse(['ok' => true] + $result, Response::HTTP_OK, ['Cache-Control' => 'no-store']);
     }
 
     private function rider(): User

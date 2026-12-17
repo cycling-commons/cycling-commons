@@ -11,6 +11,7 @@ use App\Api\V1\CategoryTable;
 use App\Api\V1\PublicCatalog;
 use App\Api\V1\PublicItemsProvider;
 use App\Coverage\CoverageManifest;
+use App\Coverage\RoadPiecesManifest;
 use App\Coverage\RoutesManifest;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -49,16 +50,17 @@ final class PublicApiController extends AbstractController
      * @see docs/specs/public-api.md §2.2
      */
     #[Route('/v1/map-config', name: 'api_v1_map_config', methods: ['GET'])]
-    public function mapConfig(Request $request, RoutesManifest $routesManifest, CoverageManifest $coverageManifest): Response
+    public function mapConfig(Request $request, RoutesManifest $routesManifest, CoverageManifest $coverageManifest, RoadPiecesManifest $roadPiecesManifest): Response
     {
         if (null !== ($limited = $this->api->rateLimited($request))) {
             return $limited;
         }
 
-        // Both manifests come from the bucket. Started together they cost one
-        // round trip, read one after the other they cost two.
+        // The manifests come from the bucket. Started together they cost one
+        // round trip, read one after the other one each.
         $routesManifest->prefetch();
         $coverageManifest->prefetch();
+        $roadPiecesManifest->prefetch();
 
         $payload = [
             'version' => '0.2',
@@ -78,6 +80,13 @@ final class PublicApiController extends AbstractController
                 'sourceLayers' => ['points' => '{letter}_{cc}'],
                 'letters' => CategoryTable::COVERAGE_LETTERS,
                 'minZoom' => CategoryTable::COVERAGE_MIN_ZOOM,
+            ],
+            // The roads measured traffic is keyed on (traffic-measurements.md §2, §12).
+            'roadpieces' => [
+                'tiles' => $roadPiecesManifest->countryTiles(),
+                'sourceLayers' => ['lines' => 'roadpieces_{cc}'],
+                'minZoom' => 12,
+                'maxZoom' => 14,
             ],
             'categories' => CategoryTable::categories(),
         ];

@@ -377,6 +377,43 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/RateLimited' }
 
+  /v1/regions/{id}/traffic:
+    get:
+      tags: [Regions]
+      operationId: getRegionTraffic
+      summary: Measured traffic on the region's roads
+      description: >
+        How busy the region's roads are, measured by riders with a rear bike
+        radar: per road (an OpenStreetMap way), direction and time group, a
+        band (`quiet`, `moderate` or `busy`), never a number of cars, rides
+        or riders. A road shows only once enough rides on several different
+        days have passed over it; below that it is absent, not empty. The
+        answer is rebuilt every six hours and cached until the next build.
+        Draw the roads from the road-piece tiles of `/v1/map-config`, joined
+        on `way`. Not found while measured traffic is not public.
+      parameters:
+        - $ref: '#/components/parameters/regionId'
+        - name: limit
+          in: query
+          description: Page size cap.
+          schema: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+        - $ref: '#/components/parameters/cursor'
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: |-
+            curl --compressed "https://api.cyclingcommons.org/v1/regions/noord-holland/traffic"
+      responses:
+        '200':
+          description: The roads with a measured band. Cacheable until the next build.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegionTraffic'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
   /v1/routes:
     get:
       tags: [Routes]
@@ -992,6 +1029,54 @@ components:
         licence: { type: string, const: ODbL-1.0 }
         attribution: { type: string }
 
+    RegionTraffic:
+      type: object
+      required: [region_id, scheme, groups, built_at, roads]
+      properties:
+        region_id: { type: string, example: noord-holland }
+        scheme:
+          type: string
+          enum: [all, daytype, daytype_band]
+          description: The one time grouping in use; every road is grouped the same way.
+        groups:
+          type: array
+          items: { type: string }
+          description: 'The groups of the scheme, in display order: `all`, `workday` and `weekend`, or `workday|0` to `weekend|4` (day type and part of the day).'
+          example: [workday, weekend]
+        built_at: { type: string, format: date-time, description: 'When the answer was built.' }
+        roads:
+          type: array
+          items:
+            type: object
+            required: [way, dir, label, group, traffic, nearby, car_speed_band, days]
+            properties:
+              way: { type: integer, description: 'The OpenStreetMap way id, the `id` of a road-piece tile feature.' }
+              dir:
+                type: string
+                enum: [f, b]
+                description: '`f` along the way''s node order, `b` against it.'
+              label:
+                type: string
+                enum: [p, l, r]
+                description: Cycle path, cycle lane or shared road.
+              group: { type: string, example: workday }
+              traffic:
+                type: string
+                enum: [quiet, moderate, busy]
+                description: Cars that passed the rider per km ridden, as a band.
+              nearby:
+                type: [string, 'null']
+                enum: [quiet, moderate, busy, null]
+                description: On a cycle path only, the cars on the road beside it, as a band; null on a lane or road.
+              car_speed_band: { type: [integer, 'null'], description: 'The 10 km/h band of the median measured car speed, by its lower edge in km/h; null with too few measured cars.' }
+              days:
+                type: string
+                enum: ['3-9', '10+']
+                description: On how many different days riders measured it.
+        next_cursor: { type: string }
+        licence: { type: string, const: ODbL-1.0 }
+        attribution: { type: string }
+
     RouteProperties:
       type: object
       description: A closed list, in this order. Never who proposed the route, their note, votes or moderation state.
@@ -1331,6 +1416,35 @@ components:
               description: Lowercase catalogue letters the artifact carries.
               example: [b, c, d, f, g, o, p, q]
             minZoom: { type: integer, example: 9 }
+        roadpieces:
+          type: object
+          description: >
+            The roads measured traffic is given for, one line per OpenStreetMap
+            way with its label, as data-only vector tiles. Join
+            `/v1/regions/{id}/traffic` on the feature id.
+          properties:
+            tiles:
+              type: object
+              description: The published archives, keyed by lowercase country code. Empty when none is published.
+              additionalProperties:
+                type: object
+                properties:
+                  tiles:
+                    type: object
+                    properties:
+                      roadpieces: { type: string, format: uri }
+                  bounds:
+                    type: array
+                    items: { type: number }
+                    minItems: 4
+                    maxItems: 4
+                  stamp: { type: string, example: '20261026-0412' }
+            sourceLayers:
+              type: object
+              properties:
+                lines: { type: string, example: 'roadpieces_{cc}' }
+            minZoom: { type: integer, example: 12 }
+            maxZoom: { type: integer, example: 14 }
         categories:
           type: array
           items:

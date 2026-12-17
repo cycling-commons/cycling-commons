@@ -22,9 +22,11 @@ final readonly class OAuthClients
 {
     public const string SCOPE_TAGS = 'tags:create';
     public const string SCOPE_PHOTOS = 'photos:create';
+    /** @see docs/specs/traffic-measurements.md §12.1 */
+    public const string SCOPE_TRAFFIC = 'traffic:create';
 
     /** Every scope a Scout app may hold. */
-    public const array SCOPES = [self::SCOPE_TAGS, self::SCOPE_PHOTOS];
+    public const array SCOPES = [self::SCOPE_TAGS, self::SCOPE_PHOTOS, self::SCOPE_TRAFFIC];
 
     /** @var array<string, array{name: string, redirect_uris: list<string>}> */
     private const array KNOWN = [

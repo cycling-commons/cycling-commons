@@ -7,3 +7,7 @@ parameters:
     # Default of the setting that shows curators the traffic layer on the map
     # (SettingsRegistry TRAFFIC_MAP_LAYER_LIVE): off while it is not in use.
     traffic.map_layer_live: 0
+    # Default of the setting that opens the measured traffic bands to anyone
+    # through the public API (SettingsRegistry TRAFFIC_PUBLIC_API_LIVE): off
+    # until it is switched on.
+    traffic.public_api_live: 0

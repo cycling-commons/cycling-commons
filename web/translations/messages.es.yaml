@@ -4820,6 +4820,9 @@ admin:
       traffic_map_layer_live:
         label: 'Tráfico medido: en el mapa'
         help: 'Ponlo en 1 para mostrar a los curadores la capa de tráfico medido en el mapa. En 0, la capa y sus controles quedan ocultos: todavía no se usa.'
+      traffic_public_api_live:
+        label: 'Tráfico medido: en la API pública'
+        help: 'Ponlo en 1 para que cualquiera pueda leer el tráfico medido por carretera, tranquilo, moderado o intenso, en la API pública (/v1/regions/{id}/traffic). En 0, esa dirección responde no encontrado.'
       roadmap_say_live:
         label: "Hoja de ruta: votos, seguimientos y propuestas"
         help: "Pon 1 para que los ciclistas voten y sigan los puntos de la hoja de ruta, y envíen y voten propuestas. Con 0 la hoja de ruta solo muestra su lista y el formulario de propuestas está cerrado."
@@ -6315,6 +6318,7 @@ oauth:
   authorize_lead: "Has iniciado sesión como %name%. %app% pide:"
   scope_tags: "enviar las marcas de tus salidas a tu bandeja de Scout"
   scope_photos: "subir fotos a tu bandeja de Scout"
+  scope_traffic: "enviar resúmenes de tráfico de tus salidas con radar de bici: por carretera, nunca la salida en sí"
   authorize_note: "La aplicación no puede leer, cambiar ni enviar nada más. Puedes cerrar su sesión en Ajustes cuando quieras."
   authorize_allow: "Permitir"
   authorize_deny: "Cancelar"
@@ -6334,6 +6338,7 @@ scout_app:
     missing_location: "Esto necesita un lugar en el mapa."
     location_unresolvable: "Este lugar no está en ningún continente para el que guardemos fotos."
     track_not_accepted: "Cycling Commons no acepta el trazado de una salida. Actualiza la aplicación."
+    too_many_codes: "Este envío es demasiado grande. Actualiza la aplicación."
     segment_required: "Un tramo de firme necesita su línea de principio a fin."
     unknown_photo: "Una foto de esta marca no la subiste tú, o ya está en uso."
     in_progress: "Esta subida aún se está procesando. Vuelve a intentarlo en unos segundos."
