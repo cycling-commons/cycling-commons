@@ -1,0 +1,27 @@
+web/translations/messages.de.yaml
+  s_7ca6170b22c5fe::t_df598fc620097a 5628
+web/translations/messages.en.yaml
+  s_7ca6170b22c5fe::t_db32ef5b19e3ce 5645
+web/translations/messages.es.yaml
+  s_7ca6170b22c5fe::t_6b04658295a063 5655
+web/translations/messages.fr.yaml
+  s_7ca6170b22c5fe::t_468d296447ac12 5623
+web/translations/messages.nl.yaml
+  s_7ca6170b22c5fe::t_27fed15674f99f 5627
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ffcc7b75cebb99cc055872cd43a407696356cb6",
+  "prompts": {},
+  "sessions": {
+    "s_7ca6170b22c5fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09596e59-9931-4912-8868-75cdbf36b94f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
