@@ -298,6 +298,78 @@ final class OsmConfirmTest extends WebTestCase
      * is revived instead: same id, same history, back in the queue carrying
      * what this rider said.
      */
+    private const HOSTEL = 'node/737373';
+
+    private function seedHostel(): void
+    {
+        $db = static::getContainer()->get(Connection::class);
+        self::ensureCoverageSchema($db);
+        self::insertCoveragePoi($db, [
+            'ref' => self::HOSTEL, 'letter' => 'O', 'name' => 'Hostel De Fiets',
+            'tags' => ['tourism' => 'hostel'], 'lat' => 51.04, 'lng' => 3.71,
+        ]);
+    }
+
+    /** @return array{ok: bool, applied: bool, verified: bool, item: array{letter: string}|null} */
+    private static function reply(KernelBrowser $client): array
+    {
+        /** @var array{ok: bool, applied: bool, verified: bool, item: array{letter: string}|null} $body */
+        $body = json_decode((string) $client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
+
+        return $body;
+    }
+
+    /**
+     * "Still there" on an OSM place we never held adds nothing a curator
+     * could check: the name, the point and the kind are OSM's own. It goes on
+     * the map at once, through the queue's own approval, decided by nobody.
+     */
+    public function testARidersStillThereOnAPlaceWeNeverHeldGoesOnTheMapAtOnce(): void
+    {
+        $client = static::createClient();
+        $this->login($client, 'hostel');
+        $this->seedHostel();
+
+        $this->post($client, self::HOSTEL, 'exists', $this->mapToken($client));
+
+        self::assertResponseIsSuccessful();
+        $body = self::reply($client);
+        self::assertTrue($body['applied']);
+        self::assertSame('O', $body['item']['letter'] ?? null, 'the reply carries the served pin');
+
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        /** @var Item $item */
+        $item = $em->getRepository(Item::class)->findOneBy(['sourceRef' => self::HOSTEL]);
+        self::assertContains($item->getState(), ItemState::SERVED, 'on the map, so on the next ballot');
+        $sub = $em->getRepository(Submission::class)->findOneBy(['itemId' => $item->getId()]);
+        self::assertSame(SubmissionStatus::Approved, $sub?->getStatus());
+        self::assertNull($sub->getDecidedBy(), 'no curator decided it');
+    }
+
+    public function testAStillThereOnAPlaceACuratorTurnedDownWaitsForACurator(): void
+    {
+        $client = static::createClient();
+        $this->login($client, 'first');
+        $this->seedHostel();
+        $this->post($client, self::HOSTEL, 'exists', $this->mapToken($client));
+        self::assertResponseIsSuccessful();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        /** @var Item $item */
+        $item = $em->getRepository(Item::class)->findOneBy(['sourceRef' => self::HOSTEL]);
+        $item->setState(ItemState::Rejected);
+        $em->flush();
+        $em->clear();
+
+        $this->login($client, 'second');
+        $this->post($client, self::HOSTEL, 'exists', $this->mapToken($client));
+
+        self::assertResponseIsSuccessful();
+        self::assertFalse(self::reply($client)['applied'], 'a curator said no before, so a curator decides again');
+        /** @var Item $revived */
+        $revived = $em->getRepository(Item::class)->findOneBy(['sourceRef' => self::HOSTEL]);
+        self::assertSame(ItemState::Submitted, $revived->getState());
+    }
+
     public function testAPlaceACuratorTurnedDownCanBeProposedAgain(): void
     {
         $client = static::createClient();

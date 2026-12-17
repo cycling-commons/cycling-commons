@@ -3561,7 +3561,8 @@ Two endpoints, one gesture (`App\Controller\OsmConfirmController`):
 - `POST /osm/confirm` — for an OSM place we do not hold yet. See
   [osm-data-architecture.md](osm-data-architecture.md) §6: it fills the letter's
   own form from the coverage row and files it, so a one-word answer needs no
-  form.
+  form. "Still here" on a place we never held goes on the map at once, with no
+  curator (osm-data-architecture.md §6).
 - `POST /items/{id}/condition` — for a place already ours. Materialising does
   not freeze a place: a water point added as existing and potable can be shut
   off, break, or be taken out next season. Files an `improve` submission with

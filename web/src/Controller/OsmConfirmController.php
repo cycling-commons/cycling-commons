@@ -17,6 +17,7 @@ use App\Community\ItemConfirmationService;
 use App\Contribution\CatalogContributionService;
 use App\Coverage\CoverageRepository;
 use App\Entity\User;
+use App\Moderation\ModerationService;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -54,6 +55,7 @@ final class OsmConfirmController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly ItemConfirmationService $confirmations,
         private readonly CatalogProvider $catalog,
+        private readonly ModerationService $moderation,
     ) {
     }
 
@@ -171,6 +173,12 @@ final class OsmConfirmController extends AbstractController
             return $this->json(['error' => 'invalid_stance'], 422);
         }
 
+        // Held before means somebody decided about it once: that goes back to a curator.
+        $neverHeld = false === $this->db->fetchOne(
+            'SELECT 1 FROM item WHERE source_ref = :ref OR osm_ref = :ref LIMIT 1',
+            ['ref' => $ref],
+        );
+
         $name = trim((string) ($poi['name'] ?? ''));
         if ('' === $name) {
             $name = $this->translator->trans('item_type.'.$type->value.'.label');
@@ -196,12 +204,11 @@ final class OsmConfirmController extends AbstractController
             return $this->json(['error' => 'invalid'], 422);
         }
 
-        // A curator's own tap does not wait for a curator (owner 2026-09-10;
-        // moderation-and-contribution.md §1.6): the intake applied it, and
-        // their answer is their word, the same drawer confirmation their click
-        // on a served pin would write. The reply carries the served feature
-        // so the map draws the pin at once.
+        // Applied at once for a curator (moderation-and-contribution.md §1.6) or an unchanged OSM place (osm-data-architecture.md §6).
         $applied = $receipt->applied;
+        if (!$applied && $neverHeld && 'exists' === $stance && null !== $receipt->submissionId) {
+            $applied = $this->moderation->admitUnchangedOsmPlace($receipt->submissionId);
+        }
         $verified = false;
         $feature = null;
         if ($applied && null !== $receipt->submissionId) {

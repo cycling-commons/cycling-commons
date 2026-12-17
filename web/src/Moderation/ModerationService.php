@@ -249,6 +249,35 @@ final class ModerationService
     }
 
     /**
+     * Approves a rider's "Still there" on an OpenStreetMap place we never held, decided by nobody.
+     *
+     * @see docs/specs/osm-data-architecture.md §6
+     */
+    public function admitUnchangedOsmPlace(int $submissionId): bool
+    {
+        $admitted = false;
+        $this->refusable(function () use ($submissionId, &$admitted): Submission {
+            $submission = $this->em->find(Submission::class, $submissionId, LockMode::PESSIMISTIC_WRITE);
+            if (null === $submission) {
+                throw new \InvalidArgumentException(sprintf('Unknown submission %d', $submissionId));
+            }
+            $item = null !== $submission->getItemId() ? $this->em->find(Item::class, $submission->getItemId()) : null;
+            if (SubmissionType::NewItem !== $submission->getType() || SubmissionStatus::Pending !== $submission->getStatus()
+                || null === $item || ItemState::Submitted !== $item->getState()
+                || null === $item->getOsmRef() || $item->getOsmRef() !== $item->getSourceRef()) {
+                return $submission;
+            }
+            $submission->setStatus(SubmissionStatus::Approved)->setDecidedAt(new \DateTimeImmutable());
+            $this->approveNew($item, $submission, null);
+            $admitted = true;
+
+            return $submission;
+        });
+
+        return $admitted;
+    }
+
+    /**
      * Rider takes back their own undecided submission (docs/specs/moderation-and-contribution.md §3.4).
      *
      * @throws AlreadyDecidedException  when the submission is already settled or under legal hold
@@ -429,7 +458,7 @@ final class ModerationService
         return $this->em->find(Item::class, $submission->getItemId());
     }
 
-    private function approveNew(Item $item, Submission $submission, User $curator): void
+    private function approveNew(Item $item, Submission $submission, ?User $curator): void
     {
         $item->setState(ItemState::Unverified);
         $this->history($item, $submission, $curator, 'state', ItemState::Submitted->value, ItemState::Unverified->value);
@@ -451,7 +480,7 @@ final class ModerationService
         // and neither does approving the place that replaces your own.
         foreach ($retired as $old) {
             $author = $this->placeAuthor->of((int) $old->getId());
-            if (null !== $author && $author !== $submission->getUserId() && $author !== $curator->getId()) {
+            if (null !== $author && $author !== $submission->getUserId() && $author !== $curator?->getId()) {
                 $this->messages->sendStatement($author, (int) $old->getId(), self::retiredStatement($old, null));
             }
         }
@@ -677,7 +706,7 @@ final class ModerationService
         $attributes['photos'] = array_values($photos);
     }
 
-    private function history(Item $item, Submission $submission, User $curator, string $field, mixed $old, mixed $new): void
+    private function history(Item $item, Submission $submission, ?User $curator, string $field, mixed $old, mixed $new): void
     {
         $this->em->persist((new ChangeHistory())
             ->setItemId((int) $item->getId())

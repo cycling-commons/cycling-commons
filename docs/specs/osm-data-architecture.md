@@ -458,8 +458,21 @@ Rules:
   is a claim about the place, so it materializes it exactly as the wizard would.
   `POST /osm/confirm` fills the letter's own form from the coverage row and the
   rider's stance, and posts it for them: same submission, same queue, same
-  moderators, one tap instead of a form. The endpoint is the only shortcut - it
-  approves nothing, and the item lands `submitted` like any other proposal.
+  moderators, one tap instead of a form. The item lands `submitted` like any
+  other proposal, with one exception below.
+  - **An unchanged place goes on the map at once** (decided 2026-12-17). The
+    answer "still here" (`exists`) on an OSM place that no item row has ever
+    held, by `source_ref` or `osm_ref`, adds nothing a curator could check: the
+    name, the point and the kind are OSM's own. `ModerationService::admitUnchangedOsmPlace()`
+    approves the submission at once with no curator (`decided_by` stays empty;
+    the rider gets no "accepted" message, because the drawer already says "On
+    the map"), and the rider's answer is recorded as their drawer
+    confirmation. The place is then served, so it can get votes in the next
+    season's ballot (route-domain.md §8d). Every other answer still waits for a
+    curator: drinkable or not (a claim OSM may not make), out of order, closed,
+    not there anymore, and any tap on a place a row held before, because
+    somebody decided about that place once (a curator turned it down, or it was
+    reported gone). Pinned by `tests/Contribution/OsmConfirmTest.php`.
   - The name comes from OSM when there is one, and from the layer's own label
     when there is not ("Water & food"), because the title is what a curator
     reads first.

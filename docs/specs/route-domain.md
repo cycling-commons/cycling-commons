@@ -1183,7 +1183,8 @@ code's rule.
 operational region (catalog-data-model.md §2.4): a served `item` of a votable
 letter, or a `verified` route. An OpenStreetMap place that is not in the
 catalogue cannot get a vote; it joins the ballot once a rider confirms it into
-the catalogue. The ballot lists every candidate A to Z
+the catalogue. A rider's "still here" on a place we never held does that at
+once, with no curator (osm-data-architecture.md §6). The ballot lists every candidate A to Z
 (`BallotCandidates::alphabetical()`, owner 2026-10-03: "to make it fair it
 should be alphabetically and not related to people that have been there").
 The "No ranking yet" view lists rows most confirmed first (drawer
