@@ -5624,7 +5624,7 @@ changelog:
   v0918_scout_page: "<b>De Scout-pagina laat zien hoe verkeer wordt gemeten.</b> Een tekening toont hoe de tellingen van de radar rustige en drukke wegen worden. De winkelbadges van Garmin en Google Play staan nu naast elkaar."
   v0918_train_rule: "<b>De fiets in de trein, bij het station.</b> Een treinstation toont de regel van de spoorwegmaatschappij voor fietsen in de trein, met een link naar de pagina van die maatschappij."
   v0918_station_parking: "<b>Fietsparkeren bij het station.</b> Een treinstation toont de fietsenstallingen in de buurt, met bewaakte stallingen, overdekte stallingen in een gebouw en fietskluizen eerst."
-  v0918_osm_confirm: "<b>Bevestig een plek uit OpenStreetMap, en hij staat op de kaart.</b> Tik op Bevestig dat het er is bij een plek die we nog niet hadden, en hij komt er meteen bij. Daarna kan hij volgend seizoen stemmen krijgen."
+  v0918_osm_confirm: "<b>Bevestig een plek uit OpenStreetMap, en hij kan stemmen krijgen.</b> Veel plekken op de kaart komen uit OpenStreetMap, en nog geen fietser heeft ze hier bevestigd. Op die plekken kun je niet stemmen. Tik bij zo'n plek op Bevestig dat het er is, en hij telt meteen mee: volgend seizoen kan hij stemmen krijgen."
   v0918_icons_zoom: "<b>Iconen verschijnen meteen als je ingezoomd bent.</b> Een categorie die je dichtbij aanzet, toont haar iconen nu direct."
   v0918_contrast: "<b>Kleine grijze labels zijn beter leesbaar.</b> Op de pagina's voor regio's, dekking, bijdragers en Scout zijn ze nu donkerder."
   v0918_station_form: "<b>Verbeter het fietsparkeren bij een station.</b> Het formulier van een station opent met wat de kaart toont, en je kunt een stalling in een gebouw, een bewaakte stalling of fietskluizen aanvinken."
