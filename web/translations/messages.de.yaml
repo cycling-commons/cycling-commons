@@ -877,6 +877,7 @@ profile:
   public_pending_one: '%count% vorgeschlagene Route wartet auf Verifizierung'
   public_pending_many: '%count% vorgeschlagene Routen warten auf Verifizierung'
 settings:
+  vote_reminders: 'Schreib mir 3 Tage bevor die Abstimmung endet, wenn ich abgestimmt habe.'
   apps_label: "Scout-Apps"
   apps_none: "Keine Scout-App ist bei deinem Konto angemeldet."
   apps_help: "Diese Apps können Markierungen und Fotos an deinen Scout-Eingang senden. Meldest du eine ab, hört sie sofort auf."
@@ -4016,6 +4017,8 @@ a11y:
   footer_post: ' und es kommt auf die Liste.'
 
 meta:
+  vote_reminders_stopped_title: 'Abstimmungserinnerungen beendet · Cycling Commons'
+  vote_reminders_stopped_description: 'Du bekommst keine E-Mail mehr, bevor die Abstimmung endet.'
   report_title: 'Inhalt melden · Cycling Commons'
   report_description: 'Melde Inhalte auf der Cycling Commons, die dort nicht hingehören. Kein Konto nötig.'
   unsubscribed_title: 'Abgemeldet · Cycling Commons'
@@ -5750,6 +5753,23 @@ changelog:
   v080_accounts: '<b>Konten.</b> Optionales öffentliches Profil, Anmeldung mit zwei Faktoren, ein vollständiger Datenexport und eine Kontolöschung, die sofort greift.'
   v080_languages: '<b>Fünf Sprachen.</b> Englisch, Französisch, Niederländisch, Deutsch und Spanisch, mit einem Weg für Fahrerinnen und Fahrer, eine bessere Übersetzung vorzuschlagen.'
   v080_legal: '<b>Der Papierkram richtig gemacht.</b> Eine Datenschutzerklärung, die jeden Auftragsverarbeiter nennt, eine Barrierefreiheitserklärung, die aufzählt, was noch nicht geht, und ein Kontaktweg, der bei einem Menschen ankommt.'
+vote_reminders_stopped:
+  kicker: 'Abstimmungserinnerungen'
+  title: 'Keine Abstimmungserinnerungen mehr.'
+  body: 'Du bekommst keine E-Mail mehr, bevor die Abstimmung endet. Deine Stimmen zählen weiter.'
+  back_pre: 'Du kannst sie wieder einschalten in '
+  back_settings: 'deinen Einstellungen'
+  back_post: '.'
+vote_mail:
+  subject: 'Letzter Tag zum Abstimmen: %date%'
+  hello: 'Hallo %name%,'
+  intro: 'Die Abstimmung läuft bis einschließlich %date%. Deine Stimmen zählen schon. Bis dahin kannst du ihre Reihenfolge ändern, eine entfernen oder weitere hinzufügen.'
+  lists: 'Deine Stimmen:'
+  list_one: '%category% in %region%: 1 Stimme'
+  list_many: '%category% in %region%: %count% Stimmen'
+  open: 'Deinen Stimmzettel öffnen'
+  why: 'Du bekommst diese E-Mail, weil du abgestimmt hast, einmal pro Abstimmungsrunde.'
+  stop: 'Diese Erinnerungen beenden'
 unsubscribed:
   kicker: 'Abgemeldet'
   title: 'Du bekommst diese nicht mehr.'

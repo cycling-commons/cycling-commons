@@ -237,6 +237,11 @@ final class SettingsType extends AbstractType
                 'required' => true,
                 'expanded' => true,
                 'choice_label' => static fn (UpdatesCadence $c): string => $c->labelKey(),
+            ])
+            // On for every account: one email before voting closes, only to a rider who voted (route-domain.md §8d).
+            ->add('voteReminders', CheckboxType::class, [
+                'label' => 'settings.vote_reminders',
+                'required' => false,
             ]);
     }
 

@@ -1275,6 +1275,18 @@ A route list narrowed by a bike counts only votes cast on that bike, with its
 own threshold, handicap and history; a specialty bike also needs the route to
 declare it (route-domain.md §8.3). The list of every bike counts every vote.
 
+**Reminder** (`App\Vote\VoteReminder`, command `app:vote:remind`, a daily
+job in `App\Ops\DailyJobs`). Three days before a round's last voting day
+(`DAYS_BEFORE` 3), every account that cast a vote in that round gets one
+email in its own language: the last voting day, and per list how many votes
+it holds, for example "Climbs in North Holland: 2 votes". It skips an account
+with `users.vote_reminders` off, an unconfirmed email or an active
+suspension. Table `season_vote_reminder` (user, round start, sent at) keeps
+one mail per account and round, so the job is idempotent. Every mail carries a
+signed stop link, `GET /vote-reminders/stop` (HMAC over the account uuid),
+that turns `users.vote_reminders` off; the same switch is in Settings.
+Privacy notice version 6 covers it.
+
 **Privacy.** A vote is personal data while it is tied to an account. Only the
 voter sees what they voted for (the profile's votes pane, the data export,
 account-and-auth.md §11); pages show totals. On account deletion

@@ -875,6 +875,7 @@ profile:
   public_pending_one: '%count% itinéraire proposé en attente de vérification'
   public_pending_many: '%count% itinéraires proposés en attente de vérification'
 settings:
+  vote_reminders: 'M''écrire 3 jours avant la fin du vote, si j''ai voté.'
   apps_label: "Applications Scout"
   apps_none: "Aucune application Scout n'est connectée à votre compte."
   apps_help: "Ces applications peuvent envoyer des repères et des photos vers votre boîte Scout. Déconnectez-en une et elle s'arrête aussitôt."
@@ -4011,6 +4012,8 @@ a11y:
   footer_post: ' et cela ira sur la liste.'
 
 meta:
+  vote_reminders_stopped_title: 'Rappels de vote arrêtés · Cycling Commons'
+  vote_reminders_stopped_description: 'Vous ne recevrez plus d''email avant la fin du vote.'
   report_title: 'Signaler un contenu · Cycling Commons'
   report_description: 'Signalez un contenu du Cycling Commons qui ne devrait pas y être. Aucun compte requis.'
   unsubscribed_title: 'Désinscrit · Cycling Commons'
@@ -5745,6 +5748,23 @@ changelog:
   v080_accounts: '<b>Comptes.</b> Profil public facultatif, connexion à deux facteurs, export complet de vos données, et suppression de compte qui prend effet immédiatement.'
   v080_languages: '<b>Cinq langues.</b> Anglais, français, néerlandais, allemand et espagnol, avec un moyen de proposer une meilleure traduction.'
   v080_legal: '<b>Les papiers faits correctement.</b> Une politique de confidentialité qui nomme chaque sous-traitant, une déclaration d''accessibilité qui liste ce qui ne marche pas encore, et un contact qui arrive chez une personne.'
+vote_reminders_stopped:
+  kicker: 'Rappels de vote'
+  title: 'Plus de rappels de vote.'
+  body: 'Vous ne recevrez plus d''email avant la fin du vote. Vos votes comptent toujours.'
+  back_pre: 'Vous pouvez les réactiver dans '
+  back_settings: 'vos réglages'
+  back_post: '.'
+vote_mail:
+  subject: 'Dernier jour pour voter : %date%'
+  hello: 'Bonjour %name%,'
+  intro: 'Le vote est ouvert jusqu''au %date% inclus. Vos votes comptent déjà. D''ici là, vous pouvez changer leur ordre, en retirer un ou en ajouter.'
+  lists: 'Vos votes :'
+  list_one: '%category% en %region% : 1 vote'
+  list_many: '%category% en %region% : %count% votes'
+  open: 'Ouvrir votre bulletin'
+  why: 'Vous recevez cet email parce que vous avez voté, une fois par tour de vote.'
+  stop: 'Arrêter ces rappels'
 unsubscribed:
   kicker: 'Désinscrit'
   title: 'Vous ne les recevrez plus.'

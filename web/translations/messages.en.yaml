@@ -877,6 +877,7 @@ profile:
   public_pending_one: '%count% proposed route awaiting verification'
   public_pending_many: '%count% proposed routes awaiting verification'
 settings:
+  vote_reminders: 'Email me 3 days before voting closes, if I have voted.'
   apps_label: "Scout apps"
   apps_none: "No Scout app is signed in to your account."
   apps_help: "These apps can send tags and photos to your Scout inbox. Sign one out and it stops at once."
@@ -4030,6 +4031,8 @@ a11y:
   footer_post: ' and it goes on the list.'
 
 meta:
+  vote_reminders_stopped_title: 'Vote reminders stopped · Cycling Commons'
+  vote_reminders_stopped_description: 'You will no longer get an email before voting closes.'
   report_title: 'Report content · Cycling Commons'
   report_description: 'Tell us about content on the Cycling Commons that should not be there. No account needed.'
   unsubscribed_title: 'Unsubscribed · Cycling Commons'
@@ -5767,6 +5770,23 @@ changelog:
   v080_accounts: '<b>Accounts.</b> Optional public profile, two-factor sign-in, a full data export, and account deletion that takes effect immediately.'
   v080_languages: '<b>Five languages.</b> English, French, Dutch, German and Spanish, with a way for riders to propose a better translation.'
   v080_legal: '<b>The paperwork done properly.</b> A privacy notice that names every processor, an accessibility statement that lists what does not work yet, and a contact route that reaches a person.'
+vote_reminders_stopped:
+  kicker: 'Vote reminders'
+  title: 'No more vote reminders.'
+  body: 'You will not get an email before voting closes any more. Your votes still count.'
+  back_pre: 'You can turn them on again in '
+  back_settings: 'your settings'
+  back_post: '.'
+vote_mail:
+  subject: 'Last day to vote: %date%'
+  hello: 'Hello %name%,'
+  intro: 'Voting ends on %date%. Your votes already count. Until then you can change their order, remove one or add more.'
+  lists: 'Your votes:'
+  list_one: '%category% in %region%: 1 vote'
+  list_many: '%category% in %region%: %count% votes'
+  open: 'Open your ballot'
+  why: 'You get this email because you voted, once per voting round.'
+  stop: 'Stop these reminders'
 unsubscribed:
   kicker: 'Unsubscribed'
   title: 'You will not get these.'

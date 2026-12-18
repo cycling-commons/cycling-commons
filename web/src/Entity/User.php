@@ -266,6 +266,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(type: 'boolean', options: ['default' => false])]
     private bool $updatesOptIn = false;
 
+    /** One email before voting closes, for a rider who voted; on until they stop it (route-domain.md §8d). */
+    #[ORM\Column(name: 'vote_reminders', type: 'boolean', options: ['default' => true])]
+    private bool $voteReminders = true;
+
     /**
      * How often a rider on the release list agreed to hear from us
      * ({@see UpdatesCadence}). Kept while the flag is off, as the
@@ -1040,6 +1044,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     public function isUpdatesOptIn(): bool
     {
         return $this->updatesOptIn;
+    }
+
+    public function isVoteReminders(): bool
+    {
+        return $this->voteReminders;
+    }
+
+    public function setVoteReminders(bool $voteReminders): static
+    {
+        $this->voteReminders = $voteReminders;
+
+        return $this;
     }
 
     public function setUpdatesOptIn(bool $updatesOptIn): static

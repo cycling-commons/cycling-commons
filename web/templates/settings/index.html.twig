@@ -329,6 +329,18 @@
         {% include 'partials/_form_errors.html.twig' with {form: profileForm.updatesCadence} %}
       </div>
       <div class="field">
+        <div class="toggle">
+          <span class="lab">
+            <small>{{ 'settings.vote_reminders'|trans }}</small>
+          </span>
+          <label class="sw">
+            {{ form_widget(profileForm.voteReminders, {attr: {class: ''}}) }}
+            <span class="track"></span><span class="knob"></span>
+          </label>
+        </div>
+        {% include 'partials/_form_errors.html.twig' with {form: profileForm.voteReminders} %}
+      </div>
+      <div class="field">
         {# The link follows what is SAVED: the public page exists only once
            the switch is saved on. Flipping the switch says what Save profile
            will do (settings/public-profile.js); without script the saved

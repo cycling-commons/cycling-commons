@@ -877,6 +877,7 @@ profile:
   public_pending_one: '%count% voorgestelde route wacht op verificatie'
   public_pending_many: '%count% voorgestelde routes wachten op verificatie'
 settings:
+  vote_reminders: 'Mail me 3 dagen voordat de stemming sluit, als ik heb gestemd.'
   apps_label: "Scout-apps"
   apps_none: "Er is geen Scout-app ingelogd op je account."
   apps_help: "Deze apps kunnen markeringen en foto's naar je Scout-inbox sturen. Meld er een af en die stopt meteen."
@@ -4015,6 +4016,8 @@ a11y:
   footer_post: ' en het komt op de lijst.'
 
 meta:
+  vote_reminders_stopped_title: 'Stemherinneringen gestopt · Cycling Commons'
+  vote_reminders_stopped_description: 'Je krijgt geen mail meer voordat de stemming sluit.'
   report_title: 'Inhoud melden · Cycling Commons'
   report_description: 'Meld inhoud op de Cycling Commons die er niet hoort. Geen account nodig.'
   unsubscribed_title: 'Afgemeld · Cycling Commons'
@@ -5749,6 +5752,23 @@ changelog:
   v080_accounts: '<b>Accounts.</b> Optioneel openbaar profiel, inloggen met twee factoren, een volledige gegevensexport, en accountverwijdering die meteen ingaat.'
   v080_languages: '<b>Vijf talen.</b> Engels, Frans, Nederlands, Duits en Spaans, met een manier voor rijders om een betere vertaling voor te stellen.'
   v080_legal: '<b>Het papierwerk goed geregeld.</b> Een privacyverklaring die elke verwerker noemt, een toegankelijkheidsverklaring die opsomt wat nog niet werkt, en een contactroute die bij een mens uitkomt.'
+vote_reminders_stopped:
+  kicker: 'Stemherinneringen'
+  title: 'Geen stemherinneringen meer.'
+  body: 'Je krijgt geen mail meer voordat de stemming sluit. Je stemmen tellen nog steeds.'
+  back_pre: 'Je kunt ze weer aanzetten in '
+  back_settings: 'je instellingen'
+  back_post: '.'
+vote_mail:
+  subject: 'Laatste dag om te stemmen: %date%'
+  hello: 'Hallo %name%,'
+  intro: 'De stemming loopt tot en met %date%. Je stemmen tellen al. Tot dan kun je de volgorde veranderen, een stem weghalen of er meer toevoegen.'
+  lists: 'Je stemmen:'
+  list_one: '%category% in %region%: 1 stem'
+  list_many: '%category% in %region%: %count% stemmen'
+  open: 'Open je stembrief'
+  why: 'Je krijgt deze mail omdat je hebt gestemd, één keer per stemronde.'
+  stop: 'Stop deze herinneringen'
 unsubscribed:
   kicker: 'Afgemeld'
   title: 'Je krijgt deze niet meer.'

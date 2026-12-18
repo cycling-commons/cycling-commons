@@ -150,6 +150,14 @@ final class PrivacyNoticeVersionTest extends WebTestCase
         self::assertCount(1, $v5);
         self::assertSame(['privacy.change.v10_traffic_public'], $v5[0]['changes']);
         self::assertFalse($v5[0]['significant']);
-        self::assertSame(5, PrivacyNoticeVersions::CURRENT);
+        self::assertSame(6, PrivacyNoticeVersions::CURRENT);
+    }
+
+    public function testVoteRemindersAreVersionSix(): void
+    {
+        $v6 = array_values(array_filter(PrivacyNoticeVersions::all(), static fn (array $v): bool => 6 === $v['number']));
+        self::assertCount(1, $v6);
+        self::assertSame(['privacy.change.v11_vote_reminder'], $v6[0]['changes']);
+        self::assertFalse($v6[0]['significant']);
     }
 }

@@ -1,0 +1,22 @@
+{# SPDX-License-Identifier: AGPL-3.0-only #}
+{#
+  Three days before voting closes, to a rider who voted (App\Vote\VoteReminder):
+  the last day, the lists they voted in, the way to their ballot, and the stop
+  link. In the reader's language.
+
+  @see docs/specs/route-domain.md §8d
+#}
+{% extends 'emails/_base.html.twig' %}
+
+{% block title %}{{ 'vote_mail.subject'|trans({'%date%': date}, 'messages', locale) }}{% endblock %}
+
+{% block content %}
+  <p style="margin:0 0 8px">{{ 'vote_mail.hello'|trans({'%name%': name}, 'messages', locale) }}</p>
+  <p style="margin:0 0 8px">{{ 'vote_mail.intro'|trans({'%date%': date}, 'messages', locale) }}</p>
+  <p style="margin:16px 0 4px"><strong>{{ 'vote_mail.lists'|trans({}, 'messages', locale) }}</strong></p>
+  <ul style="margin:0 0 16px;padding-left:20px">
+    {% for l in lists %}<li style="margin:0 0 4px">{{ l }}</li>{% endfor %}
+  </ul>
+  <p style="margin:0 0 8px"><a href="{{ ballot_url }}">{{ 'vote_mail.open'|trans({}, 'messages', locale) }}</a></p>
+  <p style="margin:24px 0 0;font-size:13px;color:#5c5f52">{{ 'vote_mail.why'|trans({}, 'messages', locale) }} <a href="{{ stop_url }}">{{ 'vote_mail.stop'|trans({}, 'messages', locale) }}</a></p>
+{% endblock %}

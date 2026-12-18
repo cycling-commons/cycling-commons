@@ -1,0 +1,21 @@
+{# SPDX-License-Identifier: AGPL-3.0-only #}
+{# The page behind the stop link in a vote reminder: the same words whether the link worked or not (VoteReminderStopController). #}
+{% extends 'base.html.twig' %}
+
+{% block head_styles %}
+<link rel="stylesheet" href="{{ asset('styles/page/pages/unsubscribed.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="uhero"><div class="wrap">
+  <div class="kicker" style="color:var(--trail)">{% trans %}vote_reminders_stopped.kicker{% endtrans %}</div>
+  <h1 class="disp">{% trans %}vote_reminders_stopped.title{% endtrans %}</h1>
+</div></div>
+
+<section class="pad"><div class="wrap">
+  <div class="uwrap">
+    <p>{% trans %}vote_reminders_stopped.body{% endtrans %}</p>
+    <p>{% trans %}vote_reminders_stopped.back_pre{% endtrans %}<a href="{{ path('settings') }}">{% trans %}vote_reminders_stopped.back_settings{% endtrans %}</a>{% trans %}vote_reminders_stopped.back_post{% endtrans %}</p>
+  </div>
+</div></section>
+{% endblock %}

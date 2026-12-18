@@ -66,6 +66,8 @@ of drowning in data.
 - **One vote is worth 8.** A rider who knows one place votes for that one, and it gets 8 points: the
   ballot's 38 points spread over five. With two votes or more, each takes the points of its rank,
   because the rider then says which one is best.
+- **A reminder before voting closes.** Three days before the last voting day, every rider who voted
+  gets one email with their lists. Each mail has a link to stop these reminders, and Settings has the same switch.
 - **Who votes.** A confirmed email address, an account at least 14 days old, and one thing done
   on the map: a confirmed place, a ridden route, or a contribution sent in (one that was turned down
   does not count). With few voters, one fake account would otherwise decide a list.

@@ -292,6 +292,15 @@ which version each account has seen is kept.
   heading (`#changes`). `assets/js/legal-anchor.js` measures the sticky top bar
   (`--nav-h`) so the line lands below it, and jumps again once the fonts have
   loaded, unless the reader scrolled already.
+  Version 6 (18 December 2026, not significant) has one change,
+  `privacy.change.v11_vote_reminder`: we may email a reminder about something
+  the rider takes part in, such as a vote that closes soon (the first kind:
+  [route-domain.md](route-domain.md) section 8d, "Reminder");
+  `privacy.collect_account_email`. The copy names the purpose, not each mail,
+  so a new kind of reminder needs no new version as long as it is about
+  something the rider takes part in and carries its own stop link and switch
+  in Settings. Not significant: each reminder is about the rider's own
+  activity, with a stop link in every mail and a switch in Settings.
   Version 5 (17 December 2026, not significant) has one change,
   `privacy.change.v10_traffic_public`: the Scout app can send traffic
   summaries, as the ride review does, and once a road has enough of them we

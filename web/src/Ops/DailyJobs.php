@@ -24,6 +24,7 @@ final class DailyJobs
         'app:catalog:link-osm',
         'app:catalog:findings',
         'app:vote:freeze',
+        'app:vote:remind',
         'app:community:sync-contributors',
     ];
 
