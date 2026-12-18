@@ -169,3 +169,11 @@ ol.rank .hc,ol.rank .gone{font-family:var(--mono);font-size:.64rem;letter-spacin
 /* "No ranking yet" beside the region's name, like the "Your region" chip. */
 .nr-chip{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
   border:1px solid rgba(20,22,14,.3);color:#3d4034;padding:.1rem .45rem;border-radius:4px;margin-left:.4rem;vertical-align:middle}
+
+/* The row's vote: quiet beside the counts, outlined once the rider voted. */
+ol.rank .vt{flex:0 0 auto;margin:0}
+ol.rank .vt button,ol.rank a.vt{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:.35rem .7rem;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--paper);
+  cursor:pointer;text-decoration:none;white-space:nowrap}
+ol.rank a.vt.is-voted{background:transparent;color:var(--ink)}
+@media(max-width:640px){ol.rank .vt{margin-left:2.6rem}}

@@ -1183,6 +1183,8 @@ api:
   live_count: '%live% de %total% puntos finales responden hoy'
 
 best:
+  vote_row: "Votar"
+  voted: "Votado"
   kicker: 'Rondas de temporada %year%'
   title_spring: 'Lo mejor de la <em>primavera</em>'
   title_summer: 'Lo mejor del <em>verano</em>'
@@ -1228,8 +1230,8 @@ best:
   quiet_live_heading: 'Todavía no hay nada que votar en estas regiones:'
   quiet_live: 'Aún no tienen nada en «%what%» en el mapa. Añade algo en el mapa, o confirma algo que conozcas, y podrá recibir votos la próxima temporada.'
   quiet_live_cta: 'Abrir el mapa'
-  prep_heading: '¿Está tu top 5 en el mapa?'
-  prep_body: 'Solo puedes votar lo que está en el mapa. Añade ahora un lugar que falte, con su nombre. Cuando un curador lo acepte, estará en la papeleta de la próxima temporada.'
+  prep_heading: "Los ciclistas hacen esta lista"
+  prep_body: "En la papeleta están los lugares que los ciclistas ponen en el mapa. Abre un lugar en el mapa y toca Confirmar que está aquí: entra en la papeleta al momento y puedes votarlo. ¿Falta un lugar? Añádelo con su nombre."
   prep_map: 'Abrir el mapa'
   prep_add_climbs: 'Añadir un puerto'
   prep_add_stays: 'Añadir un alojamiento'

@@ -2218,6 +2218,8 @@ api:
   live_count: '%live% des %total% points de terminaison répondent aujourd''hui'
 
 best:
+  vote_row: "Voter"
+  voted: "Voté"
   kicker: 'Tours saisonniers %year%'
   title_spring: 'Le meilleur du <em>printemps</em>'
   title_summer: 'Le meilleur de l''<em>été</em>'
@@ -2263,8 +2265,8 @@ best:
   quiet_live_heading: 'Rien à voter pour l''instant dans ces régions :'
   quiet_live: 'Elles n''ont encore rien dans « %what% » sur la carte. Ajoutez-en un sur la carte, ou confirmez-en un que vous connaissez, et il pourra recevoir des votes la saison prochaine.'
   quiet_live_cta: 'Ouvrir la carte'
-  prep_heading: 'Votre top 5 est-il sur la carte ?'
-  prep_body: 'Vous ne pouvez voter que pour ce qui est sur la carte. Ajoutez dès maintenant un lieu qui manque, avec son nom. Une fois accepté par un curateur, il figure sur le bulletin de la saison prochaine.'
+  prep_heading: "Les cyclistes font cette liste"
+  prep_body: "Le bulletin contient les lieux que les cyclistes mettent sur la carte. Ouvrez un lieu sur la carte et touchez Confirmer que c'est là : il est aussitôt sur le bulletin, et vous pouvez voter pour lui. Un lieu manque ? Ajoutez-le avec son nom."
   prep_map: 'Ouvrir la carte'
   prep_add_climbs: 'Ajouter un col'
   prep_add_stays: 'Ajouter un hébergement'

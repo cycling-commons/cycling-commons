@@ -463,6 +463,48 @@ final class BestOfLiveTest extends WebTestCase
         self::assertCount(1, $crawler->filter('.rgroup.home'));
     }
 
+    /** A row votes with one tap for the round open now; one the rider voted for says so. */
+    public function testEachRowVotesAndShowsTheRidersOwnVote(): void
+    {
+        $rid = $this->region('xa-row', 'Row Vale');
+        $a = (int) $this->climb($rid, 'Col Voted')->getId();
+        $b = (int) $this->climb($rid, 'Col Open')->getId();
+        $this->voters($rid, 2, [$a, $b]);
+        $rider = (new User())->setEmail('best-row-'.bin2hex(random_bytes(3)).'@test.test')->setDisplayName('Rowan');
+        $rider->setEmailVerified(true)->setPassword('x');
+        $this->em->persist($rider);
+        $this->em->flush();
+        // Eligible: an account older than 14 days with one thing done on the map.
+        $this->db->executeStatement("UPDATE users SET created_at = '2027-03-01 09:00:00' WHERE id = ?", [$rider->getId()]);
+        $this->db->executeStatement("INSERT INTO route_ride (route_id, user_id, bike_type, created_at) VALUES (1, ?, 'Road', NOW())", [$rider->getId()]);
+        $this->em->refresh($rider);
+        // Summer's ballot is open on 10 April 2027.
+        $this->db->insert('season_vote', [
+            'user_id' => $rider->getId(), 'region_id' => $rid, 'category' => 'climbs', 'subject_id' => $a,
+            'bike_type' => 'Road', 'season' => 'summer', 'round_start' => '2027-06-01', 'slot' => 1, 'created_at' => '2027-04-09 10:00:00',
+        ]);
+
+        $guest = $this->client->request('GET', '/best?cc=XA');
+        $group = $guest->filter('.rgroup')->reduce(static fn ($n): bool => str_contains($n->text(), 'Row Vale'));
+        $openRow = $group->filter('li')->reduce(static fn ($n): bool => str_contains($n->text(), 'Col Open'));
+        self::assertSame('/vote?cat=climbs&pick='.$b, $openRow->filter('a.vt')->attr('href'), 'a guest votes through the login');
+        self::assertCount(0, $group->filter('form.vt'));
+        self::assertStringNotContainsString('0 rode it', $group->text());
+
+        $this->client->loginUser($rider);
+        $crawler = $this->client->request('GET', '/best?cc=XA');
+        $group = $crawler->filter('.rgroup')->reduce(static fn ($n): bool => str_contains($n->text(), 'Row Vale'));
+        $voted = $group->filter('li')->reduce(static fn ($n): bool => str_contains($n->text(), 'Col Voted'));
+        self::assertStringContainsString('You voted', $voted->filter('a.vt.is-voted')->text());
+        $open = $group->filter('li')->reduce(static fn ($n): bool => str_contains($n->text(), 'Col Open'));
+        self::assertSame((string) $b, $open->filter('form.vt input[name="id"]')->attr('value'));
+        self::assertSame('xa-row', $open->filter('form.vt input[name="region"]')->attr('value'));
+
+        $this->client->submit($open->filter('form.vt button')->form());
+        self::assertResponseRedirects('/vote?region=xa-row&cat=climbs', 303);
+        self::assertSame(2, (int) $this->db->fetchOne('SELECT COUNT(*) FROM season_vote WHERE user_id = ?', [$rider->getId()]));
+    }
+
     public function testAnAnonymousVisitorKeepsTheBarePage(): void
     {
         $this->client->request('GET', '/best');

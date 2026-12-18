@@ -2223,6 +2223,8 @@ api:
   live_count: '%live% von %total% Endpunkten antworten heute'
 
 best:
+  vote_row: "Abstimmen"
+  voted: "Abgestimmt"
   kicker: 'Saisonrunden %year%'
   title_spring: 'Das Beste im <em>Frühling</em>'
   title_summer: 'Das Beste im <em>Sommer</em>'
@@ -2268,8 +2270,8 @@ best:
   quiet_live_heading: 'In diesen Regionen gibt es noch nichts zum Abstimmen:'
   quiet_live: 'Sie haben noch nichts unter „%what%" auf der Karte. Füge etwas auf der Karte hinzu oder bestätige etwas, das du kennst, dann kann es in der nächsten Saison Stimmen bekommen.'
   quiet_live_cta: 'Karte öffnen'
-  prep_heading: 'Ist deine Top 5 auf der Karte?'
-  prep_body: 'Du kannst nur für das stimmen, was auf der Karte ist. Füge jetzt einen fehlenden Ort hinzu, mit seinem Namen. Sobald ein Kurator ihn annimmt, steht er auf dem Stimmzettel der nächsten Saison.'
+  prep_heading: "Radfahrende machen diese Liste"
+  prep_body: "Auf dem Stimmzettel stehen die Orte, die Radfahrende auf die Karte bringen. Öffne einen Ort auf der Karte und tippe auf Bestätigen, dass es da ist: Er steht sofort auf dem Stimmzettel, und du kannst für ihn stimmen. Fehlt ein Ort? Füge ihn mit seinem Namen hinzu."
   prep_map: 'Karte öffnen'
   prep_add_climbs: 'Anstieg hinzufügen'
   prep_add_stays: 'Unterkunft hinzufügen'

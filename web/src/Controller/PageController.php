@@ -32,6 +32,7 @@ use App\Settings\SettingsProviderInterface;
 use App\Settings\SettingsRegistry;
 use App\Vote\BallotRegions;
 use App\Vote\BallotRules;
+use App\Vote\BallotService;
 use App\Vote\BestOfResults;
 use App\Vote\Countdown;
 use App\Vote\Hemisphere;
@@ -507,7 +508,7 @@ final class PageController extends AbstractController
      * shared cache can hold each combination (page-caching.md §3.2).
      */
     #[Route(LocalizedPath::BEST_OF, name: 'best_of')]
-    public function bestOf(Request $request, BestOfPreview $preview, BestOfResults $results, BestOfFilters $filters, RegionRegistryProvider $regions, SettingsProviderInterface $settings, BallotRegions $ballotRegions, ClockInterface $clock, RegionSilhouette $silhouette): Response
+    public function bestOf(Request $request, BestOfPreview $preview, BestOfResults $results, BestOfFilters $filters, RegionRegistryProvider $regions, SettingsProviderInterface $settings, BallotRegions $ballotRegions, ClockInterface $clock, RegionSilhouette $silhouette, BallotService $ballot): Response
     {
         // One URL per filter state (BestOfFilters): any other spelling of the
         // same choice moves to it, so the page cache and a crawler see each
@@ -613,6 +614,8 @@ final class PageController extends AbstractController
             usort($byRegion['ranked'], static fn (array $a, array $b): int => (isset($home[$b['slug']]) ? 1 : 0) <=> (isset($home[$a['slug']]) ? 1 : 0));
         }
 
+        $viewer = $this->getUser();
+
         return $this->render('pages/best_of.html.twig', [
             'page_title' => 'meta.best_of_title',
             'page_description' => 'meta.best_of_description',
@@ -634,6 +637,8 @@ final class PageController extends AbstractController
             'ranking' => $ranking,
             'regions' => $byRegion,
             'rounds' => $rounds,
+            // Each row votes with one tap; a row the rider voted for in the open round says so (route-domain.md §8d).
+            'my_votes' => null !== $rounds && $viewer instanceof User ? $ballot->votedKeys($viewer, $clock->now()) : [],
             'current_season' => $currentSeason,
             'shown_round' => $shownRound,
             // The country's flag beside the title, as on /regions; none for Everywhere or a code without one.
