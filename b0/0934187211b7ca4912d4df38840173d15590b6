@@ -1,0 +1,41 @@
+web/tests/Vote/BestOfLiveTest.php
+  s_7ca6170b22c5fe::t_a313ee939111a5 466-473,475-476,481-488,491-507
+  s_7ca6170b22c5fe::t_9d1c7500749035 474,477-480
+  s_7ca6170b22c5fe::t_f615d71b71c661 489-490
+web/templates/pages/best_of.html.twig
+  s_7ca6170b22c5fe::t_502244f4f96efd 17,59-79,240,250,253,257
+web/translations/messages.nl.yaml
+  s_7ca6170b22c5fe::t_502244f4f96efd 2223-2224,2270-2271
+web/assets/styles/page/pages/best_of.css
+  s_7ca6170b22c5fe::t_502244f4f96efd 172-179
+web/translations/messages.fr.yaml
+  s_7ca6170b22c5fe::t_502244f4f96efd 2221-2222,2268-2269
+web/translations/messages.de.yaml
+  s_7ca6170b22c5fe::t_502244f4f96efd 2226-2227,2273-2274
+web/translations/messages.es.yaml
+  s_7ca6170b22c5fe::t_502244f4f96efd 1186-1187,1233-1234
+web/translations/messages.en.yaml
+  s_7ca6170b22c5fe::t_502244f4f96efd 1177-1178,1224-1225
+docs/specs/route-domain.md
+  s_7ca6170b22c5fe::t_0a51a436a257dc 1392-1394,1398-1405
+web/src/Controller/PageController.php
+  s_7ca6170b22c5fe::t_7e240644e2ff6c 35
+  s_7ca6170b22c5fe::t_128f9685f9ef43 617-618,641
+  s_7ca6170b22c5fe::t_502244f4f96efd 511,640
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b00934187211b7ca4912d4df38840173d15590b6",
+  "prompts": {},
+  "sessions": {
+    "s_7ca6170b22c5fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09596e59-9931-4912-8868-75cdbf36b94f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
