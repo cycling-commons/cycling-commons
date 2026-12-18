@@ -68,11 +68,7 @@
 .bempty{color:#595c4d;font-size:.90rem;padding:1rem 0}
 .vleft{font-family:var(--mono);font-size:.72rem;color:#595c4d;margin-top:1rem;line-height:1.5}
 /* Submit makes the ballot count and final (route-domain.md §8c). */
-.vsubmit{margin-top:1rem;display:flex;flex-direction:column;gap:.55rem;align-items:flex-start}
-.vsubmit-note{font-size:.85rem;color:#3d4034;line-height:1.45;margin:0}
-.vsubmit-btn{background:var(--trail);border-color:var(--trail);color:var(--ink)}
-.vsubmit-btn:disabled{background:none;border-color:rgba(20,22,14,.3);color:rgba(20,22,14,.45);cursor:not-allowed}
-.vsubmitted{margin-top:1rem;font-size:.9rem;line-height:1.45;color:var(--ink);border-left:3px solid var(--trail);padding-left:.7rem}
+.vcounts{font-size:.85rem;color:#3d4034;line-height:1.45;margin:.6rem 0 0}
 .vnote{font-size:.90rem;color:#595c4d;margin-top:1rem;line-height:1.5;border-left:2px solid var(--glacier);padding-left:.7rem}
 .vneeds h2{font-size:1rem;margin:0 0 .4rem}
 .vneeds ul{margin:0;padding-left:1.1rem}

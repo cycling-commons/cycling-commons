@@ -12,7 +12,7 @@ import { showPendingShape } from './pending-shape.js';
 import { escPend, curatorMayEdit } from './util.js';
 import { osmAnsweredHtml } from './osm-question.js';
 import { postConfirm } from './confirm-post.js';
-import { voteHref } from './vote-link.js';
+import { voteHref, voteLinkHtml, voteCategory, voteCastButtonHtml, voteDoneHtml, hasVoted, votedLinkHtml } from './vote-link.js';
 import { updateCoverageScopeFilter } from './coverage.js';
 
 const CC_BIKES=['Road','Gravel','MTB','E-bike','Handbike','Recumbent','Trike','Tandem'];
@@ -101,7 +101,25 @@ export function paintRouteField(box){
   slot.innerHTML = `<label class="cc-rc-l">${escPend(D.shouldBe||'What should it say?')}</label>` + fieldWidget(field, now[field.key]);
 }
 
-export function routeCommunityPanel(id, state, regionId){
+/** Casts a season vote in the background (route-domain.md §8d): the reply says where it landed, or why not. */
+function castVote(category, id){
+  const body=new URLSearchParams();
+  body.set('_token', window.CC_VOTE_TOKEN || ''); body.set('do', 'cast'); body.set('cat', category); body.set('id', String(id));
+  return fetch(window.CC_VOTE_URL, {method:'POST', credentials:'same-origin',
+    headers:{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'},
+    body:body.toString()})
+    .then(r=>r.json().then(j=>({ok:r.ok, j})))
+    .then(({ok, j})=>{
+      const voted = ok && j && j.voted;
+      const already = !!(j && j.reason==='already_voted');
+      if(voted || already) window.CC_MY_VOTES = (window.CC_MY_VOTES || []).concat(`${category}:${id}`);
+      if(voted) return voteDoneHtml(j.message, j.ballot, j.link, escPend);
+      if(already) return votedLinkHtml(`${window.CC_VOTE_URL}?cat=${encodeURIComponent(category)}&pick=${encodeURIComponent(String(id))}`, D.voted||'You voted for it · see your list', escPend);
+      return `<span class="cc-osmcf-done cc-d-voted" role="status">${escPend((j && j.error) || D.osmFailed || 'That could not be sent, try again.')}</span>`;
+    });
+}
+
+export function routeCommunityPanel(id, state, regionId, voteWords){
   const bikeL=I18N.bikes||{};
   const bikeOpts=CC_BIKES.map(b=>`<option value="${b}">${bikeL[b]||b}</option>`).join('');
   const bikePickOpts=`<option value="" selected disabled>${D.bikeTypePh||'Bike type…'}</option>`+bikeOpts;
@@ -109,7 +127,9 @@ export function routeCommunityPanel(id, state, regionId){
   const fieldOpts=routeFields().map(f=>`<option value="${escPend(f.key)}">${escPend(f.label)}</option>`).join('');
   // docs/specs/route-domain.md §8d: a verified route is voted for on the season ballot, picked there.
   const voteUrl = (window.CC_VOTING_LIVE && state==='verified') ? voteHref(window.CC_VOTE_URL, 'experience', id) : null;
-  const voteBlock = voteUrl ? `<a class="cc-d-act cc-d-vote" href="${escPend(voteUrl)}">▲ ${D.voteRound||'Vote for it for next season'}</a>` : '';
+  const voteBlock = !voteUrl ? ''
+    : hasVoted(window.CC_MY_VOTES, 'quality-rides', id) ? votedLinkHtml(voteUrl, D.voted||'You voted for it · see your list', escPend)
+    : voteLinkHtml(voteUrl, voteWords || D.voteRound || 'Vote for it for next season', escPend);
   const rideProgress = state==='unverified' ? `<span class="cc-rc-count" data-rc="rides">…</span>` : '';
   return `<div class="cc-rc" data-route="${id}" data-state="${state||''}">
     ${deskLink(id, regionId)}
@@ -222,6 +242,9 @@ function paintItemConfirm(box, s){
   const mineLabel = s.mine
     ? (defs.find(([v])=>v===s.mine)||[])[1] || s.mine
     : '';
+  const question = s.stanceKind==='potability' ? (D.waterQ||'Is the water drinkable?')
+    : s.stanceKind==='accuracy' ? (D.surfaceCfQ||'Is it as described?')
+    : (D.hereQ||'Is this still here?');
   const yours = s.mine
     ? `<div class="cc-cf-yours">${tpl(
         (s.mineSource === 'form' ? D.youAnsweredOnForm : D.youConfirmed)
@@ -233,7 +256,7 @@ function paintItemConfirm(box, s){
     : '';
   box.querySelector('[data-cf-body]').innerHTML = s.mine
     ? `<div class="cc-cf-h">${heading} ${total}</div>
-       <button type="button" class="cc-cf-change" data-cf-change>${D.changeAnswer||'Change my answer'}</button>
+       <button type="button" class="cc-cf-change" data-cf-change>${escPend(tpl(D.changeAnswer||'Change my answer to “{q}”', {q: question}))}</button>
        <div class="cc-cf-more" hidden>${yours}<div class="cc-cf-row">${btns}</div></div>${useEdit}`
     : `<div class="cc-cf-h">${heading} ${total}</div><div class="cc-cf-row">${btns}</div>`;
   box.querySelector('.cc-cf-login').hidden = authed;
@@ -480,10 +503,20 @@ export function initCommunity(){
         });
     });
     document.addEventListener('click', e=>{
+      const btn=e.target.closest('[data-vote-cast]'); if(!btn || btn.disabled) return;
+      btn.disabled=true;
+      castVote(btn.getAttribute('data-vote-cat'), btn.getAttribute('data-vote-id'))
+        .then(html=>{ btn.outerHTML = html; })
+        .catch(()=>{ btn.disabled=false; mapToast(D.osmFailed||'That could not be sent, try again.'); });
+    });
+    document.addEventListener('click', e=>{
       const btn=e.target.closest('[data-osm-stance]'); if(!btn) return;
       const box=btn.closest('.cc-osmcf'); if(!box) return;
       const ref=box.getAttribute('data-osm-ref');
       const itemId=box.getAttribute('data-item-cond');
+      const voteBtn=box.querySelector('[data-osm-vote]');
+      const voteWords=voteBtn ? voteBtn.textContent.replace(/^▲\s*/, '') : '';
+      const wantsVote=btn.hasAttribute('data-osm-vote');
       const url=itemId ? `/items/${encodeURIComponent(itemId)}/condition` : '/osm/confirm';
       const token = window.CC_CONFIRM_TOKEN;
       if(!token){ mapToast(D.toastLoginConfirm||'Please log in to confirm.'); return; }
@@ -500,10 +533,20 @@ export function initCommunity(){
             // A curator's own tap applied at once (moderation-and-contribution.md
             // §1.6): say so, and draw the served pin the reply carries.
             const applied = ok && j && j.applied;
+            const props = applied && j.item && j.item.feature ? j.item.feature.properties : null;
+            const cat = props && voteWords ? voteCategory(LETTER_KEY[j.item.letter]) : null;
+            const canVote = !!(cat && voteHref(window.CC_VOTE_URL, LETTER_KEY[j.item.letter], props.id) && window.CC_VOTE_TOKEN);
+            if(wantsVote && canVote){
+              castVote(cat, props.id)
+                .then(html=>{ box.innerHTML = html; })
+                .catch(()=>{ box.innerHTML=`<span class="cc-osmcf-done">${escPend(D.osmFailed||'That could not be sent, try again.')}</span>`; });
+              return;
+            }
             box.innerHTML=`<span class="cc-osmcf-done">${
               409===status ? (D.osmAlready||'Already sent — a curator is looking at it.')
               : applied ? (j.verified ? (D.osmAppliedVerified||'On the map, confirmed by you.') : (D.osmApplied||'On the map. Nobody has confirmed it yet.'))
-              : (D.osmSent||'Thanks — a curator will review it.')}</span>`;
+              : (D.osmSent||'Thanks, a curator will review it.')}</span>`
+              + (canVote ? voteCastButtonHtml(cat, props.id, voteWords, escPend) : '');
             if(applied && j.item && j.item.feature && LETTER_KEY[j.item.letter]){
               addCuratedFeature(LETTER_KEY[j.item.letter], j.item.feature);
             }

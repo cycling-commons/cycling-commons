@@ -52,12 +52,11 @@ final class RouteRankingServiceTest extends KernelTestCase
         return (int) $r->getId();
     }
 
-    private function vote(int $routeId, BikeType $bike, string $season = 'spring', string $start = '2027-03-01', string $at = '2027-04-01 10:00:00', int $slot = 1): void
+    private function vote(int $routeId, BikeType $bike, string $season = 'spring', string $start = '2027-03-01', string $at = '2027-04-01 10:00:00', int $slot = 1, ?int $user = null): void
     {
         $this->db->insert('season_vote', [
-            'user_id' => $this->user++, 'region_id' => 1, 'category' => 'quality-rides', 'subject_id' => $routeId,
+            'user_id' => $user ?? $this->user++, 'region_id' => 1, 'category' => 'quality-rides', 'subject_id' => $routeId,
             'bike_type' => $bike->value, 'season' => $season, 'round_start' => $start, 'slot' => $slot, 'created_at' => $at,
-            'submitted_at' => $at,
         ]);
     }
 
@@ -65,12 +64,33 @@ final class RouteRankingServiceTest extends KernelTestCase
     public function testRanksByPointsBeforeVoteCount(): void
     {
         $first = $this->route();
-        $thirds = $this->route();
-        $this->vote($first, BikeType::Road);
-        $this->vote($thirds, BikeType::Road, slot: 5);
-        $this->vote($thirds, BikeType::Road, slot: 5);
+        $fifths = $this->route();
+        $other = $this->route();
+        $u = $this->user++;
+        $this->vote($first, BikeType::Road, user: $u);
+        $this->vote($other, BikeType::Road, slot: 2, user: $u);
+        foreach ([$this->user++, $this->user++] as $v) {
+            $this->vote($other, BikeType::Road, user: $v);
+            $this->vote($fifths, BikeType::Road, slot: 5, user: $v);
+        }
 
-        self::assertSame([$first, $thirds], $this->ranking()->bestOf([Season::Spring], []));
+        // Other 10 + 15 + 15 = 40, first 15, fifths 2 + 2 = 4.
+        self::assertSame([$other, $first, $fifths], $this->ranking()->bestOf([Season::Spring], []));
+    }
+
+    /** A rider's only vote is worth 8: two lone votes (16) beat one first choice of two (15). */
+    public function testALoneVoteIsWorthEight(): void
+    {
+        $first = $this->route();
+        $lone = $this->route();
+        $other = $this->route();
+        $u = $this->user++;
+        $this->vote($first, BikeType::Road, user: $u);
+        $this->vote($other, BikeType::Road, slot: 2, user: $u);
+        $this->vote($lone, BikeType::Road);
+        $this->vote($lone, BikeType::Road);
+
+        self::assertSame([$lone, $first, $other], $this->ranking()->bestOf([Season::Spring], []));
     }
 
     /** In April riders vote for summer: those votes are on an open ballot and stay off the map. */

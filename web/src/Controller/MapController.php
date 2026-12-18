@@ -54,6 +54,9 @@ use App\Security\TwoFactorPolicy;
 use App\Service\BaseAreaResolver;
 use App\Settings\SettingsProviderInterface;
 use App\Settings\SettingsRegistry;
+use App\Vote\BallotService;
+use App\Vote\Hemisphere;
+use App\Vote\Round;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -74,7 +77,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final class MapController extends AbstractController
 {
-    public function __construct(private readonly DeskSeen $deskSeen, private readonly RegionLabels $regionLabels, private readonly CountryTimezones $timezones, private readonly MapPresets $mapPresets, private readonly ItemConfirmationService $confirmations)
+    public function __construct(private readonly DeskSeen $deskSeen, private readonly RegionLabels $regionLabels, private readonly CountryTimezones $timezones, private readonly MapPresets $mapPresets, private readonly ItemConfirmationService $confirmations, private readonly BallotService $ballot)
     {
     }
 
@@ -205,6 +208,8 @@ final class MapController extends AbstractController
             // The measured-traffic layer, for curators, once an admin switches it on (traffic-measurements.md §4.6).
             'traffic_layer_live' => 1 === $settings->get(SettingsRegistry::TRAFFIC_MAP_LAYER_LIVE),
             'vote_url' => $this->generateUrl('vote'),
+            'vote_labels' => self::voteLabels($translator, new \DateTimeImmutable()),
+            'my_votes' => $user instanceof User ? $this->ballot->votedKeys($user, new \DateTimeImmutable()) : [],
             'item_link_ref' => self::itemLinkRef($request, $db),
             'catalog_boot' => $this->catalogBoot($request, $catalogProvider),
         ];
@@ -448,6 +453,24 @@ final class MapController extends AbstractController
     }
 
     /**
+     * The vote button's words, naming the round open now in each half of the world.
+     *
+     * @see docs/specs/route-domain.md §8d
+     *
+     * @return array{north: string, south: string}
+     */
+    public static function voteLabels(TranslatorInterface $t, \DateTimeImmutable $now): array
+    {
+        $words = static function (Hemisphere $h) use ($t, $now): string {
+            $round = Round::votingAt($now, $h);
+
+            return $t->trans('map.d_vote_into_'.$round->season->value, ['%year%' => $round->yearLabel()]);
+        };
+
+        return ['north' => $words(Hemisphere::North), 'south' => $words(Hemisphere::South)];
+    }
+
+    /**
      * window.CC_I18N in the request locale.
      *
      * @see docs/specs/map-and-search.md §2
@@ -507,7 +530,7 @@ final class MapController extends AbstractController
             'source' => 'd_source', 'editItem' => 'd_edit_item', 'fixLocation' => 'd_fix_location',
             'planAdd' => 'd_plan_add', 'planInRide' => 'd_plan_in_ride',
             'covGroup' => 'd_cov_group', 'covGroupValue' => 'd_cov_group_value',
-            'voteRound' => 'd_vote_round', 'downloadGpx' => 'd_download_gpx',
+            'voteRound' => 'd_vote_round', 'voted' => 'd_voted', 'downloadGpx' => 'd_download_gpx',
             'proposedChange' => 'd_proposed_change', 'history' => 'd_history', 'initialEntry' => 'd_initial_entry',
             'historyAuto' => 'd_history_auto', 'riderRemoved' => 'd_rider_removed',
             'surfCycleway' => 'legend_cycleway', 'surfPaved' => 'legend_paved',

@@ -151,7 +151,7 @@ final class BallotPageTest extends WebTestCase
         self::assertSelectorTextContains('.ballot h3', 'Your ballot · Climbs');
         self::assertSelectorTextContains('.ballot .bitem', 'Mur de Ballot');
         self::assertSelectorTextContains('.ballot .bitem .brank', '1');
-        self::assertSelectorTextContains('.ballot .bitem .bpts', '15 points');
+        self::assertSelectorTextContains('.ballot .bitem .bpts', '8 points', 'a lone vote is worth 8');
         self::assertSelectorTextContains('.ballot .vleft', 'You have 4 votes left in this list.');
         self::assertSame(1, (int) $this->db->fetchOne('SELECT COUNT(*) FROM season_vote WHERE user_id = ? AND subject_id = ?', [$u->getId(), $climb]));
 
@@ -391,39 +391,55 @@ final class BallotPageTest extends WebTestCase
         self::assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM season_vote'));
     }
 
-    public function testARiderSubmitsAFullBallotAndItIsFinal(): void
+    /** route-domain.md §8c: each vote counts at once; the rider reorders until voting closes, with no submit. */
+    public function testAVoteCountsAtOnceAndTheBallotStaysOpen(): void
     {
         $this->openVoting();
         $rid = $this->region();
-        $ids = [];
-        foreach (['One', 'Two', 'Three', 'Four', 'Five'] as $name) {
-            $ids[] = $this->item($rid, $name);
-        }
+        [$one, $two] = [$this->item($rid, 'One'), $this->item($rid, 'Two')];
         $this->rider();
 
         $crawler = $this->client->request('GET', '/vote?region=xa-ballot');
-        $this->client->submit($crawler->filter('#c-'.$ids[0].' button[value="cast"]')->form());
+        $this->client->submit($crawler->filter('#c-'.$one.' button[value="cast"]')->form());
         $crawler = $this->client->request('GET', '/vote?region=xa-ballot');
-        self::assertNull($crawler->filter('.vsubmit button[value="submit"]')->attr('disabled'), 'one vote can be submitted');
-        self::assertSelectorTextContains('.vsubmit-note', 'You can submit fewer than 5.');
 
-        foreach (\array_slice($ids, 1) as $id) {
-            $crawler = $this->client->request('GET', '/vote?region=xa-ballot');
-            $this->client->submit($crawler->filter('#c-'.$id.' button[value="cast"]')->form());
-        }
-        $crawler = $this->client->request('GET', '/vote?region=xa-ballot');
-        self::assertNull($crawler->filter('.vsubmit button[value="submit"]')->attr('disabled'));
-        $this->client->submit($crawler->filter('.vsubmit button[value="submit"]')->form());
-        $crawler = $this->client->followRedirect();
-
-        self::assertSelectorTextContains('.flash-success', 'Your ballot is submitted.');
-        self::assertSelectorTextContains('.vsubmitted', 'Your ballot counts and is final.');
+        self::assertCount(0, $crawler->filter('button[value="submit"]'), 'no submit step');
+        self::assertSelectorTextContains('.vcounts', 'Your votes count now.');
+        self::assertSelectorTextContains('.ballot .bitem .bpts', '8 points');
         self::assertCount(1, $crawler->filter('.vtabs a.on .vdone'), 'the climbs tab carries a check');
-        self::assertCount(1, $crawler->filter('.vtabs a .vdone'), 'only the submitted category');
-        self::assertCount(1, $crawler->filter('.ballot h3 .vdone'));
-        self::assertCount(0, $crawler->filter('.ballot button'), 'no move, remove or submit after submitting');
-        self::assertCount(0, $crawler->filter('#cands button'), 'no new votes after submitting');
-        self::assertCount(5, $crawler->filter('#cands .add.in.mark'));
+        self::assertCount(1, $crawler->filter('.vtabs a .vdone'), 'only the category voted in');
+
+        $this->client->submit($crawler->filter('#c-'.$two.' button[value="cast"]')->form());
+        $crawler = $this->client->request('GET', '/vote?region=xa-ballot');
+        self::assertSame(['15 points', '10 points'], $crawler->filter('.ballot .bitem .bpts')->each(static fn ($n): string => trim($n->text())));
+        self::assertCount(1, $crawler->filter('.ballot .bitem')->last()->filter('button[value="up"]'), 'the order can still change');
+    }
+
+    /** The map drawer casts in the background and hears where the vote landed (route-domain.md §8d). */
+    public function testTheMapCastsAVoteAndHearsItsRank(): void
+    {
+        $this->openVoting();
+        $rid = $this->region();
+        $stay = $this->item($rid, 'Hostel');
+        $this->rider();
+        $crawler = $this->client->request('GET', '/vote?region=xa-ballot');
+        $token = (string) $crawler->filter('#c-'.$stay.' input[name="_token"]')->attr('value');
+
+        $this->client->request('POST', '/vote', ['_token' => $token, 'do' => 'cast', 'cat' => 'climbs', 'id' => (string) $stay], [], ['HTTP_ACCEPT' => 'application/json']);
+
+        self::assertResponseIsSuccessful();
+        $body = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
+        self::assertSame(true, $body['voted']);
+        self::assertSame(1, $body['rank']);
+        self::assertSame('Your vote counts. It is number 1 of your 5.', $body['message']);
+        self::assertSame('/vote?cat=climbs&region=xa-ballot', $body['ballot']);
+        self::assertSame('See your top 5', $body['link']);
+
+        $this->client->request('POST', '/vote', ['_token' => $token, 'do' => 'cast', 'cat' => 'climbs', 'id' => (string) $stay], [], ['HTTP_ACCEPT' => 'application/json']);
+        self::assertResponseStatusCodeSame(422);
+        $body = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
+        self::assertFalse($body['voted']);
+        self::assertIsString($body['error']);
     }
 
     /** Owner 2026-10-03: a ballot row says more than a name, in less space: one line from the catalogue, and a picture or the kind's icon. */

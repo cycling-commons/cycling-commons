@@ -59,12 +59,13 @@ of drowning in data.
   ballot is open no page shows any count, so nobody can read the standings and bet on them.
 - **A ranked top 5 per list.** Each rider picks up to five places in a list, at most one vote per place,
   and puts them in order: the number one gets 15 points, then 10, 7, 4 and 2.
-  Picks and their order can change until the rider submits the ballot. A route vote also says
-  which bike it was ridden on, so "best on a handbike" is a list of its own.
-- **Submit makes it count.** The rider submits the ballot with one pick or more. A rider who
-  knows one place picks that one, and it gets the number one's 15 points. Only a
-  submitted ballot counts, and it is final for that season. Picks never submitted count for
-  nothing and are deleted when voting closes.
+  A route vote also says which bike it was ridden on, so "best on a handbike" is a list of its own.
+- **A vote counts at once.** There is no submit step: a vote counts the moment it is cast, from the
+  ballot page or with one tap on a place's vote button on the map. The rider can change the order or
+  remove a vote until voting closes; then the list is final.
+- **One vote is worth 8.** A rider who knows one place votes for that one, and it gets 8 points: the
+  ballot's 38 points spread over five. With two votes or more, each takes the points of its rank,
+  because the rider then says which one is best.
 - **Who votes.** A confirmed email address, an account at least 14 days old, and one thing done
   on the map: a confirmed place, a ridden route, or a contribution sent in (one that was turned down
   does not count). With few voters, one fake account would otherwise decide a list.

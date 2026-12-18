@@ -46,6 +46,39 @@ final class BallotRules
     public const array POINTS_BY_SLOT = [1 => 15, 2 => 10, 3 => 7, 4 => 4, 5 => 2];
 
     /**
+     * A rider's only vote in a list says "good", not "the best of several":
+     * it is worth the full ballot's points spread over the list,
+     * (15 + 10 + 7 + 4 + 2) / 5 = 7.6, rounded to 8. A second vote gives
+     * both the points of their rank.
+     */
+    public const int LONE_VOTE_POINTS = 8;
+
+    /** The points a list's votes are worth, as SQL on a `season_vote` alias. */
+    public static function pointsSql(string $alias): string
+    {
+        $bySlot = 'CASE '.$alias.'.slot';
+        foreach (self::POINTS_BY_SLOT as $slot => $worth) {
+            $bySlot .= ' WHEN '.$slot.' THEN '.$worth;
+        }
+        $bySlot .= ' ELSE 0 END';
+
+        return 'CASE WHEN (SELECT COUNT(*) FROM season_vote lone'
+            .' WHERE lone.user_id = '.$alias.'.user_id AND lone.region_id = '.$alias.'.region_id'
+            .' AND lone.category = '.$alias.'.category AND lone.round_start = '.$alias.'.round_start) = 1'
+            .' THEN '.self::LONE_VOTE_POINTS.' ELSE '.$bySlot.' END';
+    }
+
+    /**
+     * The points of each rank on a ballot holding this many votes.
+     *
+     * @return array<int, int> rank => points
+     */
+    public static function pointsFor(int $votes): array
+    {
+        return 1 === $votes ? [1 => self::LONE_VOTE_POINTS] : self::POINTS_BY_SLOT;
+    }
+
+    /**
      * Scores are kept in quarter points, so x0.75 stays an integer: a point
      * is worth 4, a handicapped point 3.
      */

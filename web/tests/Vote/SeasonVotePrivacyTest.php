@@ -55,7 +55,6 @@ final class SeasonVotePrivacyTest extends KernelTestCase
         $this->db->insert('season_vote', [
             'user_id' => $u->getId(), 'region_id' => self::REGION, 'category' => $category, 'subject_id' => $subject,
             'bike_type' => $bike, 'season' => $season, 'round_start' => $start, 'slot' => $slot, 'created_at' => $start.' 10:00:00',
-            'submitted_at' => $start.' 10:05:00',
         ]);
     }
 

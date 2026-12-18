@@ -41,12 +41,11 @@ final class VoteFreezeCommandTest extends KernelTestCase
         parent::tearDown();
     }
 
-    private function vote(int $user, int $subject, string $start, string $category = 'climbs', ?string $bike = null, string $season = 'spring', int $slot = 1, bool $submitted = true): void
+    private function vote(int $user, int $subject, string $start, string $category = 'climbs', ?string $bike = null, string $season = 'spring', int $slot = 1): void
     {
         $this->db->insert('season_vote', [
             'user_id' => $user, 'region_id' => self::REGION, 'category' => $category, 'subject_id' => $subject,
             'bike_type' => $bike, 'season' => $season, 'round_start' => $start, 'slot' => $slot, 'created_at' => $start.' 10:00:00',
-            'submitted_at' => $submitted ? $start.' 10:05:00' : null,
         ]);
     }
 

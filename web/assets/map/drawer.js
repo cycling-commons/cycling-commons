@@ -38,7 +38,7 @@ import { routeClimbsSlot } from './route-climbs.js';
 import { routeRoadsSlot, hydrateRouteRoads, clearRouteRoads } from './route-roads.js';
 import { hydrateRouteClimbs, hydrateRouteAlong, releaseRouteList } from './listed-place.js';
 import { routeAlongSlot } from './along-list.js';
-import { voteHref } from './vote-link.js';
+import { voteHref, voteLabel, voteLinkHtml, osmVoteButtonHtml, voteCategory, voteCastButtonHtml, hasVoted, votedLinkHtml } from './vote-link.js';
 
 
 // Race-guard: bumped on every openDrawer() so a slow history fetch cannot paint a stale drawer.
@@ -587,7 +587,10 @@ function buildRecord(layer, f){
     ? (byUuid ? `<a href="/riders/${encodeURIComponent(byUuid)}">${escPend(byName)}</a>` : escPend(byName))
     : (hasBy ? (D.sharedAnon||'Shared anonymously') : '');
   const up = '';   // Edit-bridge: real DB id only (docs/specs/map-and-search.md §6, §8).
-  const ell = f.geom && f.geom.ll;                    
+  const ell = f.geom && f.geom.ll;
+  // The vote button names the open round of the place's half of the world (route-domain.md §8d).
+  const voteAt = f.route && f.route[0] ? f.route[0] : ell;
+  const voteWords = voteLabel(window.CC_VOTE_LABELS, voteAt ? Number(voteAt[0]) : null, D.voteRound||'Vote for it for next season');                    
   let edit = '';
   if(f.id!=null){
     if(layer.key==='experience'){
@@ -601,7 +604,7 @@ function buildRecord(layer, f){
         dominantSurface: f.dominantSurface, note: f.note,
         bikeTypes: f.bikeTypes, gradientLimited: f.gradientLimited, bestDirection: f.bestDirection,
       });
-      edit = f.state==='submitted' ? '' : routeCommunityPanel(f.id, f.state, f.rid);
+      edit = f.state==='submitted' ? '' : routeCommunityPanel(f.id, f.state, f.rid, voteWords);
     } else {
       // f.letter wins: mixed-letter layers must open each item's own form.
       const editQ = `item=${f.id}&name=${encodeURIComponent(f.name)}`
@@ -777,7 +780,11 @@ function buildRecord(layer, f){
   }
   // Vote CTA: a catalogue row of a votable kind, only while community.voting_live (route-domain.md §8d).
   const voteUrl = (window.CC_VOTING_LIVE && CC_VOTABLE.has(layer.key)) ? voteHref(window.CC_VOTE_URL, layer.key, f.id) : null;
-  const vote = voteUrl ? `<a class="cc-d-act cc-d-vote" href="${escPend(voteUrl)}">▲ ${D.voteRound||'Vote for it for next season'}</a>` : '';
+  // A signed-in rider votes with one tap; a guest's link goes through the login.
+  const vote = !voteUrl ? ''
+    : hasVoted(window.CC_MY_VOTES, voteCategory(layer.key), f.id) ? votedLinkHtml(voteUrl, D.voted||'You voted for it · see your list', escPend)
+    : window.CC_VOTE_TOKEN ? voteCastButtonHtml(voteCategory(layer.key), f.id, voteWords, escPend)
+    : voteLinkHtml(voteUrl, voteWords, escPend);
   // docs/specs/moderation-and-contribution.md §10 — confirmation panel, hydrated on open.
   const confirmPanel = (CC_CONFIRMABLE.has(layer.key) && f.id!=null)
     ? `<div class="cc-cf" data-item="${f.id}"><div class="cc-cf-body" data-cf-body></div><div class="cc-cf-login" hidden>${D.loginConfirm||'Log in to confirm'} · <a href="/login">${I18N.login||'Log in'}</a></div></div>`
@@ -797,16 +804,20 @@ function buildRecord(layer, f){
     : '';
   /* docs/specs/moderation-and-contribution.md §10 — one-tap OSM confirm (POST /osm/confirm). */
   // Surface tile lines keep their own confirm flow (mints the item).
+  // A vote on an OpenStreetMap place confirms it, then counts.
+  const osmVotable = window.CC_VOTING_LIVE && CC_VOTABLE.has(layer.key) && !!window.CC_VOTE_URL;
   const osmConfirm = (CC_CONFIRMABLE.has(layer.key) && layer.key!=='surface' && f.id==null && f.osmRef)
     ? (!window.CC_CONFIRM_TOKEN
         /* Anonymous: login line, not a dead button. */
-        ? `<div class="cc-osmcf"><span class="cc-cf-login">${D.loginConfirm||'Log in to confirm'} · <a href="/login">${I18N.login||'Log in'}</a></span></div>`
+        ? `<div class="cc-osmcf"><span class="cc-cf-login">${D.loginConfirm||'Log in to confirm'} · <a href="/login">${I18N.login||'Log in'}</a></span>`
+          + (osmVotable ? voteLinkHtml('/login', voteWords, escPend) : '') + '</div>'
         : `<div class="cc-osmcf" data-osm-ref="${escPend(f.osmRef)}">`
         // A food stop is confirmed as present, not as drinkable.
         + ('water' === layer.key && f.waterKind !== 'food'
             ? `<button type="button" class="cc-d-act confirm-osm" data-osm-stance="potable">✓ ${D.waterA||'Drinking water'}</button>`
               + `<button type="button" class="cc-d-act confirm-osm-no" data-osm-stance="not_potable">✕ ${D.notPotable||'Not potable'}</button>`
-            : `<button type="button" class="cc-d-act confirm-osm" data-osm-stance="exists">✓ ${D.confirmHere||'Confirm it\u2019s here'}</button>`)
+            : `<button type="button" class="cc-d-act confirm-osm" data-osm-stance="exists">✓ ${D.confirmHere||'Confirm it\u2019s here'}</button>`
+              + (osmVotable ? osmVoteButtonHtml(voteWords, escPend) : ''))
         + (hasCondition ? condButtons : '')
       + '</div>')
     : '';

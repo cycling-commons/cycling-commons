@@ -1257,6 +1257,8 @@ window.CC_VENDOR = {{ {
      It lives in the RIDERS block, not the curator one: every signed-in rider
      may answer, and its ABSENCE is the auth signal the drawer reads to show
      "log in to confirm" instead of a button that cannot work. #}
+  {# One tap on a vote button casts it (route-domain.md §8d): same token id as the ballot page. #}
+  window.CC_VOTE_TOKEN = {{ csrf_token('season-ballot')|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
   window.CC_CONFIRM_TOKEN = {{ csrf_token('item-confirm')|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
   {# "My area" base location (map-and-search.md §4.5): the stored
      coarse point + derived region/country set from MapController::map's
@@ -1315,6 +1317,8 @@ window.CC_VENDOR = {{ {
   {# Seasonal voting go-live (community.voting_live): false hides every vote
      call-to-action on the map. #}
   window.CC_VOTING_LIVE = {{ voting_live|default(false) ? 'true' : 'false' }};
+  window.CC_VOTE_LABELS = {{ vote_labels|default({})|json_encode|raw }};
+  window.CC_MY_VOTES = {{ my_votes|default([])|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }};
   {# The season ballot in the reader's language; the drawer adds the row to it. #}
   window.CC_VOTE_URL = {{ vote_url|default('')|json_encode(constant('JSON_UNESCAPED_SLASHES'))|raw }};
   {# A ?item= link to a place drawn as its OpenStreetMap point opens by that reference (MapController::itemLinkRef). #}

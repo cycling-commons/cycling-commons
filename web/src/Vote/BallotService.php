@@ -11,6 +11,7 @@ use App\Catalog\ItemType;
 use App\Entity\User;
 use App\Settings\SettingsProviderInterface;
 use App\Settings\SettingsRegistry;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Psr\Clock\ClockInterface;
@@ -24,9 +25,9 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
  * slot is the rider's rank: 1 is their first choice. A new vote takes the
  * lowest free slot, a remove closes the gap, and a move swaps two
  * neighbours. The unique index on the slot refuses a fourth vote that two
- * requests race to cast. The ballot is a draft until the rider submits it
- * with every vote filled; only a submitted ballot counts, and it is final. Writes go through DBAL, so a collision costs a
- * savepoint and not the entity manager.
+ * requests race to cast. A vote counts from the moment it is cast; the rider
+ * can reorder or remove it until voting closes. Writes go through DBAL, so a
+ * collision costs a savepoint and not the entity manager.
  *
  * @see docs/specs/route-domain.md §8c, §8d
  *
@@ -50,7 +51,7 @@ final class BallotService
     }
 
     /** @throws BallotRefused */
-    public function cast(User $user, ItemType $type, int $subjectId, ?BikeType $bike): Round
+    public function cast(User $user, ItemType $type, int $subjectId, ?BikeType $bike): CastVote
     {
         if (!$this->isOpen()) {
             throw new BallotRefused(BallotRefused::VOTING_CLOSED);
@@ -89,18 +90,15 @@ final class BallotService
 
         for ($attempt = 0; $attempt < BallotRules::VOTES_PER_LIST; ++$attempt) {
             try {
-                $this->db->transactional(static function (Connection $db) use ($row): bool {
-                    /** @var list<array{subject_id: int|string, slot: int|string, submitted_at: ?string}> $mine */
+                $slot = $this->db->transactional(static function (Connection $db) use ($row): int {
+                    /** @var list<array{subject_id: int|string, slot: int|string}> $mine */
                     $mine = $db->fetchAllAssociative(
-                        'SELECT subject_id, slot, submitted_at FROM season_vote
+                        'SELECT subject_id, slot FROM season_vote
                           WHERE user_id = :u AND region_id = :rid AND category = :cat AND round_start = :start',
                         ['u' => $row['user_id'], 'rid' => $row['region_id'], 'cat' => $row['category'], 'start' => $row['round_start']],
                     );
                     $taken = [];
                     foreach ($mine as $m) {
-                        if (null !== $m['submitted_at']) {
-                            throw new BallotRefused(BallotRefused::BALLOT_SUBMITTED);
-                        }
                         if ((int) $m['subject_id'] === $row['subject_id']) {
                             throw new BallotRefused(BallotRefused::ALREADY_VOTED);
                         }
@@ -112,10 +110,10 @@ final class BallotService
                     }
                     $db->insert('season_vote', $row + ['slot' => $free[0]]);
 
-                    return true;
+                    return $free[0];
                 });
 
-                return $round;
+                return new CastVote($slot, $subject['regionId']);
             } catch (UniqueConstraintViolationException) {
                 // Another request of this rider took that slot or this vote a
                 // moment earlier: read the ballot again and decide again.
@@ -143,9 +141,6 @@ final class BallotService
         $vote = $this->openVote($user, $type, $subjectId);
         if (null === $vote) {
             return false;
-        }
-        if ($vote['submitted']) {
-            throw new BallotRefused(BallotRefused::BALLOT_SUBMITTED);
         }
 
         return $this->db->transactional(static function (Connection $db) use ($vote): bool {
@@ -188,9 +183,6 @@ final class BallotService
         if (null === $vote) {
             return false;
         }
-        if ($vote['submitted']) {
-            throw new BallotRefused(BallotRefused::BALLOT_SUBMITTED);
-        }
 
         return $this->db->transactional(static function (Connection $db) use ($vote, $up): bool {
             $other = $db->fetchAssociative(
@@ -220,22 +212,21 @@ final class BallotService
     /**
      * The rider's vote for this row on a ballot that is still open.
      *
-     * @return array{id: int, user_id: int, region_id: int, category: string, round_start: string, slot: int, submitted: bool}|null
+     * @return array{id: int, user_id: int, region_id: int, category: string, round_start: string, slot: int}|null
      */
     private function openVote(User $user, ItemType $type, int $subjectId): ?array
     {
         $now = $this->clock->now();
-        /** @var list<array{id: int|string, user_id: int|string, region_id: int|string, category: string, season: string, round_start: string, slot: int|string, submitted_at: ?string}> $rows */
+        /** @var list<array{id: int|string, user_id: int|string, region_id: int|string, category: string, season: string, round_start: string, slot: int|string}> $rows */
         $rows = $this->db->fetchAllAssociative(
-            'SELECT id, user_id, region_id, category, season, round_start, slot, submitted_at FROM season_vote
+            'SELECT id, user_id, region_id, category, season, round_start, slot FROM season_vote
               WHERE user_id = :u AND category = :cat AND subject_id = :sid',
             ['u' => (int) $user->getId(), 'cat' => $type->value, 'sid' => $subjectId],
         );
         foreach ($rows as $r) {
             if (Round::fromStored($r['season'], $r['round_start'])->isVotingOpenAt($now)) {
                 return ['id' => (int) $r['id'], 'user_id' => (int) $r['user_id'], 'region_id' => (int) $r['region_id'],
-                    'category' => $r['category'], 'round_start' => $r['round_start'], 'slot' => (int) $r['slot'],
-                    'submitted' => null !== $r['submitted_at']];
+                    'category' => $r['category'], 'round_start' => $r['round_start'], 'slot' => (int) $r['slot']];
             }
         }
 
@@ -243,79 +234,36 @@ final class BallotService
     }
 
     /**
-     * Makes the rider's ballot for this list final: one vote or more, all
-     * stamped at once, and from then on it counts and cannot change. A rider
-     * who knows one place votes for that one; each vote keeps the points of
-     * its rank (owner 2026-10-04).
-     *
-     * @throws BallotRefused
-     */
-    public function submit(User $user, ItemType $type, int $regionId): Round
-    {
-        if (!$this->isOpen()) {
-            throw new BallotRefused(BallotRefused::VOTING_CLOSED);
-        }
-        $this->consume($user);
-
-        $now = $this->clock->now();
-        $userId = (int) $user->getId();
-
-        return $this->db->transactional(static function (Connection $db) use ($userId, $type, $regionId, $now): Round {
-            /** @var list<array{season: string, round_start: string, submitted_at: ?string}> $rows */
-            $rows = $db->fetchAllAssociative(
-                'SELECT season, round_start, submitted_at FROM season_vote
-                  WHERE user_id = :u AND region_id = :rid AND category = :cat
-                  FOR UPDATE',
-                ['u' => $userId, 'rid' => $regionId, 'cat' => $type->value],
-            );
-            $round = null;
-            foreach ($rows as $r) {
-                $candidate = Round::fromStored($r['season'], $r['round_start']);
-                if (!$candidate->isVotingOpenAt($now)) {
-                    continue;
-                }
-                if (null !== $r['submitted_at']) {
-                    throw new BallotRefused(BallotRefused::BALLOT_SUBMITTED);
-                }
-                $round = $candidate;
-            }
-            if (null === $round) {
-                throw new BallotRefused(BallotRefused::BALLOT_INCOMPLETE);
-            }
-            $db->executeStatement(
-                'UPDATE season_vote SET submitted_at = :at
-                  WHERE user_id = :u AND region_id = :rid AND category = :cat AND round_start = :start AND submitted_at IS NULL',
-                ['at' => $now->format('Y-m-d H:i:s'), 'u' => $userId, 'rid' => $regionId, 'cat' => $type->value, 'start' => $round->startDate()],
-            );
-
-            return $round;
-        });
-    }
-
-    /** When the rider submitted this list's ballot in this round; null while it is a draft. */
-    public function submittedAt(User $user, ItemType $type, int $regionId, Round $round): ?\DateTimeImmutable
-    {
-        $at = $this->db->fetchOne(
-            'SELECT MAX(submitted_at) FROM season_vote
-              WHERE user_id = :u AND region_id = :rid AND category = :cat AND round_start = :start',
-            ['u' => (int) $user->getId(), 'rid' => $regionId, 'cat' => $type->value, 'start' => $round->startDate()],
-        );
-
-        return \is_string($at) ? new \DateTimeImmutable($at, new \DateTimeZone('UTC')) : null;
-    }
-
-    /**
-     * The categories whose ballot the rider has submitted in this region and
-     * round: a ✓ on their tabs (owner 2026-10-03).
+     * The categories the rider has voted in, in this region and round: a ✓
+     * on their tabs.
      *
      * @return list<string> `ItemType` values
      */
-    public function submittedCategories(User $user, int $regionId, Round $round): array
+    public function votedCategories(User $user, int $regionId, Round $round): array
     {
         return array_map(strval(...), $this->db->fetchFirstColumn(
             'SELECT DISTINCT category FROM season_vote
-              WHERE user_id = :u AND region_id = :rid AND round_start = :start AND submitted_at IS NOT NULL',
+              WHERE user_id = :u AND region_id = :rid AND round_start = :start',
             ['u' => (int) $user->getId(), 'rid' => $regionId, 'start' => $round->startDate()],
+        ));
+    }
+
+    /**
+     * What the rider voted for in the rounds open now, as "category:id": the map shows those vote buttons as voted.
+     *
+     * @return list<string>
+     */
+    public function votedKeys(User $user, \DateTimeImmutable $now): array
+    {
+        $starts = array_values(array_unique(array_map(
+            static fn (Hemisphere $h): string => Round::votingAt($now, $h)->startDate(),
+            Hemisphere::cases(),
+        )));
+
+        return array_map(strval(...), $this->db->fetchFirstColumn(
+            "SELECT DISTINCT category || ':' || subject_id FROM season_vote WHERE user_id = :u AND round_start IN (:starts)",
+            ['u' => (int) $user->getId(), 'starts' => $starts],
+            ['starts' => ArrayParameterType::STRING],
         ));
     }
 

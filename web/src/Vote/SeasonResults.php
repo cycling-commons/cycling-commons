@@ -80,13 +80,11 @@ final class SeasonResults
      */
     public function freezeEveryClosed(): int
     {
-        $this->dropClosedDrafts();
-
         /** @var list<array{region_id: int|string, category: string, bike_type: ?string}> $rows */
         $rows = $this->db->fetchAllAssociative(
             "SELECT DISTINCT sv.region_id, sv.category, sv.bike_type
                FROM season_vote sv
-              WHERE sv.round_start <= :open AND sv.submitted_at IS NOT NULL
+              WHERE sv.round_start <= :open
                 AND (NOT EXISTS (SELECT 1 FROM season_result r
                                   WHERE r.region_id = sv.region_id AND r.category = sv.category
                                     AND r.bike_type = '' AND r.round_start = sv.round_start)
@@ -115,21 +113,6 @@ final class SeasonResults
         }
 
         return $stored;
-    }
-
-    /**
-     * Deletes the draft votes of every ballot that has closed: a ballot never
-     * submitted counts for nothing, and a vote is personal data
-     * (route-domain.md §8c, §8d privacy).
-     *
-     * @return int the draft votes deleted
-     */
-    public function dropClosedDrafts(): int
-    {
-        return (int) $this->db->executeStatement(
-            'DELETE FROM season_vote WHERE submitted_at IS NULL AND round_start <= :open',
-            ['open' => self::openStart($this->clock->now())],
-        );
     }
 
     /**
@@ -190,11 +173,7 @@ final class SeasonResults
         $params['start'] = $round->startDate();
 
         $voters = $this->countVoters($key, $round);
-        $points = 'CASE sv.slot';
-        foreach (BallotRules::POINTS_BY_SLOT as $slot => $worth) {
-            $points .= ' WHEN '.$slot.' THEN '.$worth;
-        }
-        $points .= ' ELSE 0 END';
+        $points = BallotRules::pointsSql('sv');
         /** @var list<array{subject_id: int|string, votes: int|string, points: int|string}> $rows */
         $rows = $this->db->fetchAllAssociative(
             "SELECT sv.subject_id, COUNT(*) AS votes, SUM($points) AS points FROM season_vote sv $join WHERE $where GROUP BY sv.subject_id",
@@ -308,8 +287,7 @@ final class SeasonResults
     private function scope(ListKey $key): array
     {
         $params = ['rid' => $key->regionId, 'cat' => $key->category->value];
-        // Only a submitted ballot counts; a draft counts for nothing (route-domain.md §8c).
-        $where = 'sv.region_id = :rid AND sv.category = :cat AND sv.submitted_at IS NOT NULL';
+        $where = 'sv.region_id = :rid AND sv.category = :cat';
         $join = '';
         if (null !== $key->bike) {
             $where .= ' AND sv.bike_type = :bike';

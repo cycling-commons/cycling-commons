@@ -149,9 +149,10 @@ final class BallotServiceTest extends KernelTestCase
         $climb = $this->item('N', $rid);
         $u = $this->voter();
 
-        $round = $this->service()->cast($u, ItemType::Climbs, $climb, BikeType::Road);
+        $vote = $this->service()->cast($u, ItemType::Climbs, $climb, BikeType::Road);
 
-        self::assertSame('2027-06-01', $round->startDate());
+        self::assertSame(1, $vote->slot);
+        self::assertSame($rid, $vote->regionId);
         $row = $this->row((int) $u->getId(), $climb);
         self::assertSame($rid, (int) $row['region_id']);
         self::assertSame('climbs', $row['category']);
@@ -352,73 +353,50 @@ final class BallotServiceTest extends KernelTestCase
         self::assertSame(BallotRefused::RATE_LIMITED, self::refusal(fn () => $s->cast($u, ItemType::Climbs, $climb, null)));
     }
 
-    /** route-domain.md §8c: Submit stamps every vote cast, and the ballot is then final. */
-    public function testASubmittedBallotIsFinal(): void
+    /** route-domain.md §8c: a vote counts once cast, and the rider keeps reordering and removing until voting closes. */
+    public function testAVoteCountsAtOnceAndStaysOpenToChange(): void
     {
         $rid = $this->region('xa-north', 'XA', 50.0);
         $u = $this->voter();
         $s = $this->service();
-        $ids = [];
-        for ($i = 0; $i <= BallotRules::VOTES_PER_LIST; ++$i) {
-            $ids[] = $this->item('N', $rid);
-        }
-        [$a, $b] = $ids;
-        $spare = $ids[BallotRules::VOTES_PER_LIST];
-        foreach (\array_slice($ids, 0, BallotRules::VOTES_PER_LIST - 1) as $id) {
-            $s->cast($u, ItemType::Climbs, $id, null);
-        }
+        [$a, $b, $c] = [$this->item('O', $rid), $this->item('O', $rid), $this->item('O', $rid)];
+        $summer = Round::of(Season::Summer, 2027, Hemisphere::North);
 
-        $s->cast($u, ItemType::Climbs, $ids[BallotRules::VOTES_PER_LIST - 1], null);
-        $round = $s->submit($u, ItemType::Climbs, $rid);
+        self::assertSame(1, $s->cast($u, ItemType::WhereToSleep, $a, null)->slot);
+        self::assertSame(2, $s->cast($u, ItemType::WhereToSleep, $b, null)->slot);
+        self::assertSame(['where-to-sleep'], $s->votedCategories($u, $rid, $summer));
 
-        self::assertSame('2027-06-01', $round->startDate());
-        self::assertSame(BallotRules::VOTES_PER_LIST, (int) $this->db->fetchOne('SELECT COUNT(*) FROM season_vote WHERE user_id = ? AND submitted_at IS NOT NULL', [$u->getId()]));
-        self::assertNotNull($s->submittedAt($u, ItemType::Climbs, $rid, $round));
-        self::assertSame(BallotRefused::BALLOT_SUBMITTED, self::refusal(fn () => $s->submit($u, ItemType::Climbs, $rid)));
-        self::assertSame(BallotRefused::BALLOT_SUBMITTED, self::refusal(fn () => $s->cast($u, ItemType::Climbs, $spare, null)));
-        self::assertSame(BallotRefused::BALLOT_SUBMITTED, self::refusal(fn () => $s->remove($u, ItemType::Climbs, $a)));
-        self::assertSame(BallotRefused::BALLOT_SUBMITTED, self::refusal(fn () => $s->move($u, ItemType::Climbs, $b, true)));
-        self::assertSame(BallotRules::VOTES_PER_LIST, (int) $this->db->fetchOne('SELECT COUNT(*) FROM season_vote WHERE user_id = ?', [$u->getId()]));
+        self::assertTrue($s->move($u, ItemType::WhereToSleep, $b, true));
+        self::assertSame([$b, $a], array_keys($s->mine($u, ItemType::WhereToSleep, $rid, $summer)));
+        self::assertSame(3, $s->cast($u, ItemType::WhereToSleep, $c, null)->slot);
+        self::assertTrue($s->remove($u, ItemType::WhereToSleep, $a));
+        self::assertSame([$b, $c], array_keys($s->mine($u, ItemType::WhereToSleep, $rid, $summer)));
     }
 
-    public function testSubmittingOneListLeavesTheOthersADraft(): void
+    /** A rider who knows one place votes for that one: its vote keeps the first place's points. */
+    public function testTheMapKnowsWhatTheRiderVotedForInTheOpenRound(): void
+    {
+        $rid = $this->region('xa-north', 'XA', 50.0);
+        $climb = $this->item('N', $rid);
+        $other = $this->item('N', $rid);
+        $u = $this->voter();
+        $service = $this->service();
+
+        self::assertSame([], $service->votedKeys($u, new \DateTimeImmutable(self::NOW)));
+        $service->cast($u, ItemType::Climbs, $climb, BikeType::Road);
+
+        self::assertSame(['climbs:'.$climb], $service->votedKeys($u, new \DateTimeImmutable(self::NOW)));
+        self::assertNotContains('climbs:'.$other, $service->votedKeys($u, new \DateTimeImmutable(self::NOW)));
+        // Once the next round opens, last round's votes no longer mark a button.
+        self::assertSame([], $service->votedKeys($u, new \DateTimeImmutable('2027-06-10T12:00:00+00:00')));
+    }
+
+    public function testOneVoteIsEnough(): void
     {
         $rid = $this->region('xa-north', 'XA', 50.0);
         $u = $this->voter();
-        $s = $this->service();
-        for ($i = 0; $i < BallotRules::VOTES_PER_LIST; ++$i) {
-            $s->cast($u, ItemType::Climbs, $this->item('N', $rid), null);
-        }
-        $s->cast($u, ItemType::ScenicViews, $view = $this->item('P', $rid), null);
+        $vote = $this->service()->cast($u, ItemType::WhereToSleep, $this->item('O', $rid), null);
 
-        $s->submit($u, ItemType::Climbs, $rid);
-
-        self::assertNull($this->row((int) $u->getId(), $view)['submitted_at']);
-        self::assertTrue($s->remove($u, ItemType::ScenicViews, $view));
-    }
-
-    /**
-     * A rider who knows one place votes for that one (owner 2026-10-04): a
-     * ballot of one is submitted, and its vote keeps the first place's points.
-     */
-    public function testABallotOfOneVoteIsSubmitted(): void
-    {
-        $rid = $this->region('xa-north', 'XA', 50.0);
-        $u = $this->voter();
-        $s = $this->service();
-        $s->cast($u, ItemType::WhereToSleep, $stay = $this->item('O', $rid), null);
-
-        $s->submit($u, ItemType::WhereToSleep, $rid);
-
-        $row = $this->row((int) $u->getId(), $stay);
-        self::assertNotNull($row['submitted_at']);
-        self::assertSame(1, (int) $row['slot']);
-        self::assertSame(15, BallotRules::POINTS_BY_SLOT[(int) $row['slot']]);
-    }
-
-    public function testNothingToSubmitIsIncomplete(): void
-    {
-        $rid = $this->region('xa-north', 'XA', 50.0);
-        self::assertSame(BallotRefused::BALLOT_INCOMPLETE, self::refusal(fn () => $this->service()->submit($this->voter(), ItemType::Climbs, $rid)));
+        self::assertSame(15, BallotRules::POINTS_BY_SLOT[$vote->slot]);
     }
 }

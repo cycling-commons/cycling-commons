@@ -109,8 +109,7 @@ final class BallotController extends AbstractController
             'mine' => [],
             'ballot' => [],
             'pick' => null,
-            'submitted_at' => null,
-            'submitted_categories' => [],
+            'voted_categories' => [],
         ];
 
         if (null !== $region) {
@@ -140,9 +139,10 @@ final class BallotController extends AbstractController
 
             $nameOf = array_column($candidates, 'name', 'id');
             $ballot = [];
+            $worth = BallotRules::pointsFor(\count($mine));
             foreach ($mine as $id => $bikeKey) {
                 $rank = \count($ballot) + 1;
-                $ballot[] = ['id' => $id, 'name' => $nameOf[$id] ?? '', 'bike' => $bikeKey, 'rank' => $rank, 'points' => BallotRules::POINTS_BY_SLOT[$rank] ?? 0];
+                $ballot[] = ['id' => $id, 'name' => $nameOf[$id] ?? '', 'bike' => $bikeKey, 'rank' => $rank, 'points' => $worth[$rank] ?? 0];
             }
 
             $view['round'] = $round;
@@ -159,8 +159,7 @@ final class BallotController extends AbstractController
             }
             $view['mine'] = $mine;
             $view['ballot'] = $ballot;
-            $view['submitted_at'] = $this->ballots->submittedAt($user, $type, $region['id'], $round);
-            $view['submitted_categories'] = $this->ballots->submittedCategories($user, $region['id'], $round);
+            $view['voted_categories'] = $this->ballots->votedCategories($user, $region['id'], $round);
         }
 
         return $this->render('vote/ballot.html.twig', $view);
@@ -182,20 +181,23 @@ final class BallotController extends AbstractController
                 if (self::wantsJson($request)) {
                     return new JsonResponse(['moved' => $moved]);
                 }
-            } elseif ('submit' === $do) {
-                $regionId = self::regionIdOf($this->regions->byCountry($request->getLocale()), \is_string($form['region'] ?? null) ? $form['region'] : '');
-                if (null === $regionId) {
-                    throw new BallotRefused(BallotRefused::BALLOT_INCOMPLETE);
-                }
-                $this->ballots->submit($user, $type, $regionId);
-                $this->addFlash('success', 'vote.submitted_flash');
             } elseif ('remove' === $do) {
                 if ($this->ballots->remove($user, $type, $id)) {
                     $this->addFlash('success', 'vote.removed');
                 }
             } else {
                 $bike = $form['bike'] ?? null;
-                $this->ballots->cast($user, $type, $id, \is_string($bike) ? BikeType::tryFrom($bike) : null);
+                $vote = $this->ballots->cast($user, $type, $id, \is_string($bike) ? BikeType::tryFrom($bike) : null);
+                // A vote from the map drawer counts at once and says where it landed (route-domain.md §8d).
+                if (self::wantsJson($request)) {
+                    return new JsonResponse([
+                        'voted' => true,
+                        'rank' => $vote->slot,
+                        'message' => $this->translator->trans('vote.cast_rank', ['%rank%' => $vote->slot, '%m%' => BallotRules::VOTES_PER_LIST]),
+                        'link' => $this->translator->trans('vote.see_top', ['%m%' => BallotRules::VOTES_PER_LIST]),
+                        'ballot' => $this->generateUrl('vote', ['cat' => $type->value] + self::regionSlug($this->regions->byCountry($request->getLocale()), $vote->regionId)),
+                    ]);
+                }
                 // No "your vote is in" line: it read as if voting were done. The
                 // ballot shows the vote, and the row just added fades in there
                 // (owner 2026-10-03). One page view only, like any flash.
@@ -203,7 +205,7 @@ final class BallotController extends AbstractController
             }
         } catch (BallotRefused $e) {
             if (self::wantsJson($request)) {
-                return new JsonResponse(['moved' => false, 'error' => $this->translator->trans($e->messageKey())], Response::HTTP_UNPROCESSABLE_ENTITY);
+                return new JsonResponse(['moved' => false, 'voted' => false, 'reason' => $e->reason, 'error' => $this->translator->trans($e->messageKey())], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
             $this->addFlash('error', $e->messageKey());
         }
@@ -222,18 +224,22 @@ final class BallotController extends AbstractController
         return \in_array('application/json', $request->getAcceptableContentTypes(), true);
     }
 
-    /** @param array<string, list<RegionRow>> $regions */
-    private static function regionIdOf(array $regions, string $slug): ?int
+    /**
+     * @param array<string, list<RegionRow>> $regions
+     *
+     * @return array{region?: string}
+     */
+    private static function regionSlug(array $regions, int $regionId): array
     {
         foreach ($regions as $list) {
             foreach ($list as $r) {
-                if ($r['slug'] === $slug) {
-                    return $r['id'];
+                if ($r['id'] === $regionId) {
+                    return ['region' => $r['slug']];
                 }
             }
         }
 
-        return null;
+        return [];
     }
 
     /** @param array<string, list<RegionRow>> $regions */

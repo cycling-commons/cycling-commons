@@ -39,7 +39,7 @@ final class SeasonResultsTest extends KernelTestCase
         return new SeasonResults($this->db, new MockClock(new \DateTimeImmutable($now)), new BallotCandidates($this->db));
     }
 
-    private function vote(int $user, int $subject, string $start, string $category = 'climbs', ?string $bike = null, string $season = 'spring', bool $submitted = true): void
+    private function vote(int $user, int $subject, string $start, string $category = 'climbs', ?string $bike = null, string $season = 'spring'): void
     {
         $slot = 1 + (int) $this->db->fetchOne(
             'SELECT COUNT(*) FROM season_vote WHERE user_id = ? AND region_id = ? AND category = ? AND round_start = ?',
@@ -48,7 +48,6 @@ final class SeasonResultsTest extends KernelTestCase
         $this->db->insert('season_vote', [
             'user_id' => $user, 'region_id' => self::REGION, 'category' => $category, 'subject_id' => $subject,
             'bike_type' => $bike, 'season' => $season, 'round_start' => $start, 'slot' => $slot, 'created_at' => $start.' 10:00:00',
-            'submitted_at' => $submitted ? $start.' 10:05:00' : null,
         ]);
     }
 
@@ -281,28 +280,26 @@ final class SeasonResultsTest extends KernelTestCase
         self::assertSame([false, false], array_column($gravel['entries'], 'handicapped'));
     }
 
-    /** route-domain.md §8c: a ballot never submitted counts for nothing. */
-    public function testADraftBallotIsNotCounted(): void
+    /** route-domain.md §8c: a vote counts once cast; there is no draft to leave out. */
+    public function testEveryVoteCastCounts(): void
     {
         $this->ballots([1 => [1001], 2 => [1001], 3 => [1001], 4 => [1002], 5 => [1002]], '2027-03-01');
-        $this->vote(6, 1003, '2027-03-01', submitted: false);
-        $this->vote(6, 1002, '2027-03-01', submitted: false);
+        $this->vote(6, 1003, '2027-03-01');
 
         $list = $this->results('2027-04-10T12:00:00+00:00')->list(new ListKey(self::REGION, ItemType::Climbs), self::spring(2027));
 
-        self::assertSame(5, $list['voters']);
-        self::assertSame([1001, 1002], array_column($list['entries'], 'subjectId'));
+        self::assertSame(6, $list['voters']);
+        self::assertContains(1003, array_column($list['entries'], 'subjectId'));
     }
 
-    public function testDraftsAreDeletedOnceTheirBallotCloses(): void
+    /** A rider's only vote in a list is worth 8, not 15: it says "good", not "the best of several". */
+    public function testALoneVoteIsWorthTheAverageOfTheBallot(): void
     {
-        $this->vote(1, 1001, '2027-03-01');                       // submitted, closed: kept
-        $this->vote(2, 1001, '2027-03-01', submitted: false);     // draft, closed: deleted
-        $this->vote(3, 1001, '2027-06-01', season: 'summer', submitted: false); // draft, still open: kept
+        // 1001: five lone votes, 5 x 8 = 40. 1002: three first places of two, 3 x 15 = 45. 1003: 3 x 10 = 30.
+        $this->ballots([1 => [1001], 2 => [1001], 3 => [1001], 4 => [1001], 5 => [1001], 6 => [1002, 1003], 7 => [1002, 1003], 8 => [1002, 1003]], '2027-03-01');
 
-        $dropped = $this->results('2027-04-10T12:00:00+00:00')->dropClosedDrafts();
+        $list = $this->results('2027-04-10T12:00:00+00:00')->list(new ListKey(self::REGION, ItemType::Climbs), self::spring(2027));
 
-        self::assertSame(1, $dropped);
-        self::assertSame([1, 3], array_map(intval(...), $this->db->fetchFirstColumn('SELECT user_id FROM season_vote WHERE region_id = ? ORDER BY user_id', [self::REGION])));
+        self::assertSame([1002, 1001, 1003], array_column($list['entries'], 'subjectId'));
     }
 }

@@ -65,8 +65,7 @@ final class RouteRankingService
 
         $params = ['cat' => ItemType::QualityRides->value, 'starts' => array_map(strval(...), array_keys($starts))];
         $types = ['starts' => ArrayParameterType::STRING];
-        // Only a submitted ballot counts (route-domain.md §8c).
-        $where = ["rr.state = 'verified'", 'sv.category = :cat', 'sv.round_start IN (:starts)', 'sv.submitted_at IS NOT NULL'];
+        $where = ["rr.state = 'verified'", 'sv.category = :cat', 'sv.round_start IN (:starts)'];
 
         if ([] !== $seasons) {
             $where[] = 'sv.season IN (:seasons)';
@@ -100,11 +99,7 @@ final class RouteRankingService
         // A started round's ballot has closed (Round::votingClosesAt()), so
         // nothing here counts a ballot riders can still vote in. Points by
         // the rider's rank, as the season list scores them.
-        $points = 'CASE sv.slot';
-        foreach (BallotRules::POINTS_BY_SLOT as $slot => $worth) {
-            $points .= ' WHEN '.$slot.' THEN '.$worth;
-        }
-        $points .= ' ELSE 0 END';
+        $points = BallotRules::pointsSql('sv');
         $sql = 'SELECT sv.subject_id
                 FROM season_vote sv
                 JOIN recommended_route rr ON rr.id = sv.subject_id

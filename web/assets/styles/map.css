@@ -1509,6 +1509,8 @@
   .cc-osmcf .cc-d-act{margin:0;border:1px solid transparent;cursor:pointer;padding:.55rem 1rem;
     font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:0;text-transform:none}
   .cc-osmcf .cc-d-act[disabled]{opacity:.5;cursor:default}
+  .cc-osmcf .cc-d-vote{order:1}
+  .cc-osmcf:has(.cc-d-vote)::after{content:'';flex-basis:100%;order:0}
   /* The receipt after a tap. Mono green on the drawer's dark green is a
      low-contrast pair, so it does not also get to be tiny (owner 2026-08-12):
      bigger, lighter, and with room to breathe under the buttons it replaces. */
@@ -1586,6 +1588,9 @@
   /* The vote CTA reads like the confirm buttons beside it (owner 2026-08-13):
      sans bold, sentence case — one family for the community band. */
   .cc-d-vote{font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:0;text-transform:none;padding:.55rem 1rem}
+  /* Voted: outlined, so it reads as done, not as a button still to press. */
+  .cc-d-act.cc-d-vote.is-voted{background:transparent;color:var(--chrome-green-hi);border:1px solid currentColor}
+  .cc-d-voted{display:block;margin-top:.7rem}
   .cc-cf{margin-top:.7rem}
   .cc-cf-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:rgb(var(--chrome-fg) / .8);margin-bottom:.45rem}
   .cc-cf-yours{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--chrome-head);margin-top:.45rem}

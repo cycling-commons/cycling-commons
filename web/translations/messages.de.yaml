@@ -1123,7 +1123,11 @@ vote:
   ballot_heading: 'Dein Stimmzettel'
   add: '▲ hinzufügen'
   on_ballot: '✓ auf dem Stimmzettel'
-  empty_ballot: 'Wähle bis zu %m% aus der Liste. Deine erste Wahl bekommt die meisten Punkte. Du kannst Auswahl und Reihenfolge ändern, bis du abgibst.'
+  empty_ballot: 'Wähle bis zu %m% aus der Liste. Deine erste Wahl bekommt die meisten Punkte. Jede Stimme zählt sofort, und du kannst die Reihenfolge ändern, bis die Abstimmung endet.'
+  tab_voted: 'abgestimmt'
+  counts_now: 'Deine Stimmen zählen jetzt. Du kannst die Reihenfolge ändern oder eine Stimme entfernen, bis zum %date%.'
+  cast_rank: 'Deine Stimme zählt. Sie ist Nummer %rank% von deinen %m%.'
+  see_top: 'Deine Top %m% ansehen'
   round: '◷ Abstimmung für %round% · offen bis %date%'
   round_label: '%season% %year%'
   hemi_north: 'Nördlich des Äquators'
@@ -1157,12 +1161,6 @@ vote:
   need_age: 'Dein Konto kann ab %date% abstimmen. Dafür muss ein Konto mindestens %days% Tage alt sein.'
   need_activity: 'Tu zuerst eine Sache auf der Karte: bestätige einen Ort, melde, dass du eine Route gefahren bist, oder schick einen Beitrag ein.'
   removed: 'Deine Stimme ist zurückgenommen.'
-  submit: 'Stimmzettel abgeben'
-  submit_note: 'Einmal abgegeben, zählt dein Stimmzettel und ist für diese Saison endgültig.'
-  submit_short: 'Du kannst weniger als %m% abgeben. Jede Wahl behält die Punkte ihres Platzes. Einmal abgegeben, zählt dein Stimmzettel und ist für diese Saison endgültig.'
-  submitted: 'Abgegeben am %date%. Dein Stimmzettel zählt und ist endgültig.'
-  tab_submitted: 'abgegeben'
-  submitted_flash: 'Dein Stimmzettel ist abgegeben.'
   stay_kind:
     hotel: 'Hotel'
     house: 'B&B / Pension'
@@ -1180,8 +1178,6 @@ vote:
     ballot_full: 'Du hast alle deine Stimmen in dieser Liste vergeben. Nimm zuerst eine zurück.'
     already_voted: 'Dafür hast du schon gestimmt.'
     rate_limited: 'Zu viele Änderungen in kurzer Zeit. Versuch es in einer Stunde noch einmal.'
-    ballot_submitted: 'Dein Stimmzettel für diese Liste ist schon abgegeben und kann sich nicht mehr ändern.'
-    ballot_incomplete: 'Wähle mindestens einen Ort, bevor du abgibst.'
 ride_check:
   title: 'Meine Tour prüfen'
   notice: 'Deine GPX-Datei wird im Speicher verarbeitet und niemals gespeichert.'
@@ -1792,6 +1788,10 @@ map:
   d_edit_item: 'Dieses Element bearbeiten'
   d_fix_location: 'Position korrigieren'
   d_vote_round: 'Stimme für die nächste Saison dafür'
+  d_vote_into_spring: 'Dafür stimmen: das Beste im Frühling %year%'
+  d_vote_into_summer: 'Dafür stimmen: das Beste im Sommer %year%'
+  d_vote_into_autumn: 'Dafür stimmen: das Beste im Herbst %year%'
+  d_vote_into_winter: 'Dafür stimmen: das Beste im Winter %year%'
   d_download_gpx: 'GPX herunterladen'
   d_reason_metadata: 'Ein Detail stimmt nicht'
   d_which_detail: 'Welches Detail?'
@@ -2203,7 +2203,8 @@ map:
   d_tip_closed: 'immer noch geschlossen? Schau es dir an, wenn du vorbeikommst'
   d_you_confirmed: 'Deine Antwort: {a}'
   d_you_answered_on_form: 'Du hast geantwortet: {a} — als du diesen Ort hinzugefügt hast'
-  d_change_answer: 'Meine Antwort ändern'
+  d_change_answer: "Meine Antwort auf „{q}“ ändern"
+  d_voted: "Du hast dafür gestimmt · deine Liste ansehen"
   d_state_field: 'Status'
   d_state_submitted: 'wartet auf Prüfung'
   d_state_unverified: 'auf der Karte, noch nicht bestätigt'
@@ -3438,7 +3439,6 @@ account:
   votes_season_h: 'Saisonstimmen'
   votes_places_h: 'Orts-Bestätigungen'
   votes_choice: 'Wahl %n%'
-  votes_draft: 'Nicht abgegeben, zählt nicht'
   stale_nearby_h: "Einen Blick wert, in deiner Nähe"
   stale_nearby_body: "Diese Orte hat länger niemand kontrolliert. Wenn du vorbeikommst, sagt ein einziger Tipp allen anderen, dass es sie noch gibt."
   stale_nearby_km: "%km% km entfernt"

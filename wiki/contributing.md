@@ -44,7 +44,7 @@ Hazards and closures rot if they never expire. Dynamic data therefore carries a 
   No movement data is collected today, so nothing downgrades a report except a rider.
 - **One-tap confirm.** A place's drawer asks *Is this still here?* with a single *Still here* answer
   that feeds confidence. On a place drawn from OpenStreetMap, that answer puts the place on the map at
-  once, so it can get votes next season. Such places also carry *Out of order*, *Closed* and *Not there
+  once. Its vote button works at the same time: one tap confirms the place and casts the vote. Such places also carry *Out of order*, *Closed* and *Not there
   anymore*; those go to a curator for review rather than changing the map directly.
 
 ## Giving back to OpenStreetMap

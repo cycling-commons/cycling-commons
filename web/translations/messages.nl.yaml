@@ -1120,7 +1120,11 @@ vote:
   ballot_heading: 'Jouw stembrief'
   add: '▲ toevoegen'
   on_ballot: '✓ op stembrief'
-  empty_ballot: 'Kies er tot %m% uit de lijst. Je eerste keuze krijgt de meeste punten. Je kunt je keuzes en hun volgorde wijzigen tot je indient.'
+  empty_ballot: 'Kies er tot %m% uit de lijst. Je eerste keuze krijgt de meeste punten. Elke stem telt meteen, en je kunt de volgorde veranderen tot de stemming sluit.'
+  tab_voted: 'gestemd'
+  counts_now: 'Je stemmen tellen nu. Je kunt de volgorde veranderen of een stem weghalen tot %date%.'
+  cast_rank: 'Je stem telt. Het is nummer %rank% van je %m%.'
+  see_top: 'Bekijk je top %m%'
   round: '◷ Stemmen voor %round% · open tot %date%'
   round_label: '%season% %year%'
   hemi_north: 'Ten noorden van de evenaar'
@@ -1154,12 +1158,6 @@ vote:
   need_age: 'Je account kan stemmen vanaf %date%. Stemmen kan met een account van minstens %days% dagen oud.'
   need_activity: 'Doe eerst één ding op de kaart: bevestig een plek, meld dat je een route reed, of stuur een bijdrage in.'
   removed: 'Je stem is weggehaald.'
-  submit: 'Stembrief indienen'
-  submit_note: 'Eenmaal ingediend telt je stembrief en ligt hij vast voor dit seizoen.'
-  submit_short: 'Je mag minder dan %m% keuzes indienen. Elke keuze houdt de punten van haar plaats. Eenmaal ingediend telt je stembrief en ligt hij vast voor dit seizoen.'
-  submitted: 'Ingediend op %date%. Je stembrief telt en ligt vast.'
-  tab_submitted: 'ingediend'
-  submitted_flash: 'Je stembrief is ingediend.'
   stay_kind:
     hotel: 'Hotel'
     house: 'B&B / gastenverblijf'
@@ -1177,8 +1175,6 @@ vote:
     ballot_full: 'Je hebt al je stemmen in deze lijst gebruikt. Haal er eerst een weg.'
     already_voted: 'Je stemde hier al op.'
     rate_limited: 'Te veel wijzigingen in korte tijd. Probeer het over een uur opnieuw.'
-    ballot_submitted: 'Je stembrief voor deze lijst is al ingediend en kan niet meer veranderen.'
-    ballot_incomplete: 'Kies minstens één plek voordat je indient.'
 ride_check:
   title: 'Controleer mijn rit'
   notice: 'Je GPX wordt in het geheugen verwerkt en nooit opgeslagen.'
@@ -1789,6 +1785,10 @@ map:
   d_edit_item: 'Dit element bewerken'
   d_fix_location: 'Locatie corrigeren'
   d_vote_round: 'Stem hierop voor volgend seizoen'
+  d_vote_into_spring: 'Stem erop: het beste van de lente %year%'
+  d_vote_into_summer: 'Stem erop: het beste van de zomer %year%'
+  d_vote_into_autumn: 'Stem erop: het beste van de herfst %year%'
+  d_vote_into_winter: 'Stem erop: het beste van de winter %year%'
   d_download_gpx: 'GPX downloaden'
   d_reason_metadata: 'Een detail klopt niet'
   d_which_detail: 'Welk detail?'
@@ -2200,7 +2200,8 @@ map:
   d_tip_closed: 'nog steeds gesloten? Check het als je langsrijdt'
   d_you_confirmed: 'Jouw antwoord: {a}'
   d_you_answered_on_form: 'Jij antwoordde: {a} — toen je deze plek toevoegde'
-  d_change_answer: 'Mijn antwoord wijzigen'
+  d_change_answer: "Mijn antwoord op ‘{q}’ wijzigen"
+  d_voted: "Je hebt erop gestemd · bekijk je lijst"
   d_state_field: 'Status'
   d_state_submitted: 'wacht op controle'
   d_state_unverified: 'op de kaart, nog niet bevestigd'
@@ -3437,7 +3438,6 @@ account:
   votes_season_h: 'Seizoensstemmen'
   votes_places_h: 'Plekbevestigingen'
   votes_choice: 'Keuze %n%'
-  votes_draft: 'Niet ingediend, telt niet'
   stale_nearby_h: "De moeite waard bij jou in de buurt"
   stale_nearby_body: "Niemand heeft deze plekken al een tijd gecontroleerd. Kom je er langs, dan vertelt één tik iedereen dat de plek er nog is."
   stale_nearby_km: "%km% km verderop"

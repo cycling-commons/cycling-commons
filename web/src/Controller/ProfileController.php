@@ -195,7 +195,7 @@ final class ProfileController extends AbstractController
                     'bike_label_key' => null !== $v['bike_type'] ? BikeType::from((string) $v['bike_type'])->labelKey() : null,
                 ];
             }, $db->fetchAllAssociative(
-                "SELECT sv.category, sv.subject_id, sv.season, sv.round_start, sv.slot, sv.bike_type, sv.created_at, sv.submitted_at,
+                "SELECT sv.category, sv.subject_id, sv.season, sv.round_start, sv.slot, sv.bike_type, sv.created_at,
                         COALESCE(i.name, rr.name, '') AS name
                    FROM season_vote sv
                    LEFT JOIN item i ON sv.category <> 'quality-rides' AND i.id = sv.subject_id

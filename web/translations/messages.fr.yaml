@@ -1118,7 +1118,11 @@ vote:
   ballot_heading: 'Votre bulletin'
   add: '▲ ajouter'
   on_ballot: '✓ sur le bulletin'
-  empty_ballot: 'Choisissez jusqu''à %m% lieux dans la liste. Votre premier choix reçoit le plus de points. Vous pouvez changer vos choix et leur ordre jusqu''à la validation.'
+  empty_ballot: 'Choisissez jusqu''à %m% lieux dans la liste. Votre premier choix reçoit le plus de points. Chaque vote compte tout de suite, et vous pouvez changer l''ordre jusqu''à la fin du vote.'
+  tab_voted: 'voté'
+  counts_now: 'Vos votes comptent déjà. Vous pouvez changer l''ordre ou retirer un vote jusqu''au %date%.'
+  cast_rank: 'Votre vote compte. C''est le numéro %rank% de vos %m%.'
+  see_top: 'Voir votre top %m%'
   round: '◷ Vote pour %round% · ouvert jusqu''au %date%'
   round_label: '%season% %year%'
   hemi_north: 'Au nord de l''équateur'
@@ -1152,12 +1156,6 @@ vote:
   need_age: 'Votre compte pourra voter à partir du %date%. Il faut un compte d''au moins %days% jours.'
   need_activity: 'Faites d''abord une chose sur la carte : confirmez un lieu, indiquez que vous avez parcouru un itinéraire, ou envoyez une contribution.'
   removed: 'Votre vote est retiré.'
-  submit: 'Valider mon bulletin'
-  submit_note: 'Une fois validé, votre bulletin compte et ne peut plus changer cette saison.'
-  submit_short: 'Vous pouvez valider moins de %m% choix. Chaque choix garde les points de sa place. Une fois validé, votre bulletin compte et ne peut plus changer cette saison.'
-  submitted: 'Validé le %date%. Votre bulletin compte et ne peut plus changer.'
-  tab_submitted: 'validé'
-  submitted_flash: 'Votre bulletin est validé.'
   stay_kind:
     hotel: 'Hôtel'
     house: 'Chambre d''hôtes / gîte'
@@ -1175,8 +1173,6 @@ vote:
     ballot_full: 'Vous avez utilisé tous vos votes dans cette liste. Retirez-en un d''abord.'
     already_voted: 'Vous avez déjà voté pour celui-ci.'
     rate_limited: 'Trop de changements en peu de temps. Réessayez dans une heure.'
-    ballot_submitted: 'Votre bulletin pour cette liste est déjà validé et ne peut plus changer.'
-    ballot_incomplete: 'Choisissez au moins un lieu avant de valider.'
 ride_check:
   title: 'Vérifier mon parcours'
   notice: 'Votre GPX est traité en mémoire et n''est jamais conservé.'
@@ -1787,6 +1783,10 @@ map:
   d_edit_item: 'Modifier cet élément'
   d_fix_location: 'Corriger l''emplacement'
   d_vote_round: 'Votez pour ce lieu pour la saison prochaine'
+  d_vote_into_spring: 'Votez : le meilleur du printemps %year%'
+  d_vote_into_summer: 'Votez : le meilleur de l''été %year%'
+  d_vote_into_autumn: 'Votez : le meilleur de l''automne %year%'
+  d_vote_into_winter: 'Votez : le meilleur de l''hiver %year%'
   d_download_gpx: 'Télécharger le GPX'
   d_reason_metadata: 'Un détail est incorrect'
   d_which_detail: 'Quel détail ?'
@@ -2198,7 +2198,8 @@ map:
   d_tip_closed: 'toujours fermé ? Vérifiez-le si vous passez par là'
   d_you_confirmed: 'Votre réponse : {a}'
   d_you_answered_on_form: 'Vous avez répondu : {a} — lors de lajout de ce lieu'
-  d_change_answer: 'Changer ma réponse'
+  d_change_answer: "Changer ma réponse à « {q} »"
+  d_voted: "Vous avez voté · voir votre liste"
   d_state_field: 'Statut'
   d_state_submitted: 'en attente de révision'
   d_state_unverified: 'sur la carte, pas encore confirmé'
@@ -3433,7 +3434,6 @@ account:
   votes_season_h: 'Votes de saison'
   votes_places_h: 'Confirmations de lieux'
   votes_choice: 'Choix %n%'
-  votes_draft: 'Non validé, ne compte pas'
   stale_nearby_h: "À vérifier près de chez vous"
   stale_nearby_body: "Personne n'a vérifié ces lieux depuis un moment. Si vous passez devant l'un d'eux, un seul geste indique à tous les autres qu'il est toujours là."
   stale_nearby_km: "à %km% km"

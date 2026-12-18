@@ -234,7 +234,7 @@ final class BestOfResults
         $rows = $this->db->fetchAllAssociative(
             "SELECT region_id, MAX(voters) AS voters FROM (
                  SELECT region_id, COUNT(DISTINCT user_id) AS voters FROM season_vote
-                  WHERE $lists$bikeVote AND submitted_at IS NOT NULL
+                  WHERE $lists$bikeVote
                   GROUP BY region_id HAVING COUNT(DISTINCT user_id) >= :min
                  UNION ALL
                  SELECT region_id, MAX(voters) AS voters FROM season_result

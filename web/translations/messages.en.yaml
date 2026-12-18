@@ -1114,7 +1114,11 @@ vote:
   ballot_heading: 'Your ballot'
   add: '▲ add'
   on_ballot: '✓ on ballot'
-  empty_ballot: 'Pick up to %m% from the list. Your first pick gets the most points. You can change your picks and their order until you submit.'
+  empty_ballot: 'Pick up to %m% from the list. Your first pick gets the most points. Each vote counts at once, and you can change the order until voting closes.'
+  tab_voted: 'voted'
+  counts_now: 'Your votes count now. You can change the order or remove a vote until %date%.'
+  cast_rank: 'Your vote counts. It is number %rank% of your %m%.'
+  see_top: 'See your top %m%'
   round: '◷ Voting for %round% · open until %date%'
   round_label: '%season% %year%'
   hemi_north: 'North of the equator'
@@ -1148,12 +1152,6 @@ vote:
   need_age: 'Your account can vote from %date%. Votes need an account that is at least %days% days old.'
   need_activity: 'Do one thing on the map first: confirm a place, say you rode a route, or send a contribution.'
   removed: 'Your vote is removed.'
-  submit: 'Submit my ballot'
-  submit_note: 'Once submitted, your ballot counts and is final for this season.'
-  submit_short: 'You can submit fewer than %m%. Each pick keeps the points of its place. Once submitted, your ballot counts and is final for this season.'
-  submitted: 'Submitted on %date%. Your ballot counts and is final.'
-  tab_submitted: 'submitted'
-  submitted_flash: 'Your ballot is submitted.'
   stay_kind:
     hotel: 'Hotel'
     house: 'B&B / guest house'
@@ -1171,8 +1169,6 @@ vote:
     ballot_full: 'You have used all your votes in this list. Remove one first.'
     already_voted: 'You already voted for this one.'
     rate_limited: 'Too many changes in a short time. Try again in an hour.'
-    ballot_submitted: 'Your ballot for this list is already submitted and cannot change.'
-    ballot_incomplete: 'Pick at least one place before you submit.'
 api:
   live_count: '%live% of %total% endpoints answer today'
 
@@ -2411,6 +2407,10 @@ map:
   d_edit_item: 'Edit this item'
   d_fix_location: 'Fix location'
   d_vote_round: 'Vote for it for next season'
+  d_vote_into_spring: 'Vote it into the best of Spring %year%'
+  d_vote_into_summer: 'Vote it into the best of Summer %year%'
+  d_vote_into_autumn: 'Vote it into the best of Autumn %year%'
+  d_vote_into_winter: 'Vote it into the best of Winter %year%'
   d_download_gpx: 'Download GPX'
   d_reason_metadata: 'A detail is wrong'
   d_which_detail: 'Which detail?'
@@ -2822,7 +2822,8 @@ map:
   d_tip_closed: 'still closed? Check it if you ride past'
   d_you_confirmed: 'You answered: {a}'
   d_you_answered_on_form: 'You answered: {a} — when you added this place'
-  d_change_answer: 'Change my answer'
+  d_change_answer: "Change my answer to “{q}”"
+  d_voted: "You voted for it · see your list"
   d_state_field: 'Status'
   d_state_submitted: 'waiting for review'
   d_state_unverified: 'on the map, not confirmed yet'
@@ -3452,7 +3453,6 @@ account:
   votes_season_h: 'Season votes'
   votes_places_h: 'Place confirmations'
   votes_choice: 'Choice %n%'
-  votes_draft: 'Not submitted, does not count'
   stale_nearby_h: "Worth a look near you"
   stale_nearby_body: "Nobody has checked these places for a while. If you ride past one, a single tap tells everyone else it is still there."
   stale_nearby_km: "%km% km away"

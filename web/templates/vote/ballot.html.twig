@@ -40,7 +40,7 @@
     {% for c in categories %}
       <a class="{{ c == category ? 'on' }}"{{ c == category ? ' aria-current="page"' }}
          href="{{ path('vote', region ? {region: region.slug, cat: c.value} : {cat: c.value}) }}">{{ c.labelKey|trans }}
-        {%- if c.value in submitted_categories %} <span class="vdone" aria-hidden="true">✓</span><span class="vh"> ({{ 'vote.tab_submitted'|trans }})</span>{% endif %}</a>
+        {%- if c.value in voted_categories %} <span class="vdone" aria-hidden="true">✓</span><span class="vh"> ({{ 'vote.tab_voted'|trans }})</span>{% endif %}</a>
     {% endfor %}
   </nav>
 
@@ -62,8 +62,8 @@
 
   {% if region %}
     {% set is_route = category.value == 'quality-rides' %}
-    {# A submitted ballot is final (route-domain.md §8c): no add, move or remove. #}
-    {% set can_vote = open and missing is empty and submitted_at is null %}
+    {# A vote counts once cast; add, move and remove stay open until voting closes (route-domain.md §8c). #}
+    {% set can_vote = open and missing is empty %}
     {% set left = per_list - mine|length %}
     {% set verb = category.value in ['climbs', 'quality-rides'] ? 'vote.confirmed_rode' : (category.value == 'where-to-sleep' ? 'vote.confirmed_stayed' : 'vote.confirmed_been') %}
     <div class="vgrid">
@@ -124,8 +124,7 @@
       {# The vote just cast fades in here, in place of a "your vote is in" line. #}
       {% set just_added = app.flashes('vote_added')|first %}
       <div class="ballot">
-        <h3>{{ 'vote.ballot_heading'|trans }} · {{ category.labelKey|trans }}
-          {%- if submitted_at %} <span class="vdone" aria-hidden="true">✓</span><span class="vh"> ({{ 'vote.tab_submitted'|trans }})</span>{% endif %}</h3>
+        <h3>{{ 'vote.ballot_heading'|trans }} · {{ category.labelKey|trans }}</h3>
         <div id="ballot" data-points="{{ points|keys|map(k => points[k])|json_encode }}"
              data-pts-many="{{ 'vote.points'|trans|e('html_attr') }}" data-pts-one="{{ 'vote.point'|trans|e('html_attr') }}">
           {# In the rider's order: the first choice scores the most
@@ -153,23 +152,11 @@
             <div class="bempty">{{ 'vote.empty_ballot'|trans({'%m%': per_list}) }}</div>
           {% endfor %}
         </div>
-        {% if submitted_at %}
-          <p class="vsubmitted" role="status">{{ 'vote.submitted'|trans({'%date%': submitted_at|cc_date}) }}</p>
-        {% else %}
-          <p class="vleft">
-            {{ (left <= 0 ? 'vote.left_none' : (left == 1 ? 'vote.left_one' : 'vote.left_many'))|trans({'%count%': left, '%m%': per_list}) }}
-          </p>
-          {# Only a submitted ballot counts. One vote is enough: each keeps the
-             points of its rank (owner 2026-10-04). #}
-          {% if can_vote and ballot is not empty %}
-            <form method="post" action="{{ path('vote') }}" class="vsubmit">
-              <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-              <input type="hidden" name="region" value="{{ region.slug }}">
-              <input type="hidden" name="cat" value="{{ category.value }}">
-              <p class="vsubmit-note">{{ (left > 0 ? 'vote.submit_short' : 'vote.submit_note')|trans({'%m%': per_list}) }}</p>
-              <button class="add vsubmit-btn" name="do" value="submit">{{ 'vote.submit'|trans }}</button>
-            </form>
-          {% endif %}
+        <p class="vleft">
+          {{ (left <= 0 ? 'vote.left_none' : (left == 1 ? 'vote.left_one' : 'vote.left_many'))|trans({'%count%': left, '%m%': per_list}) }}
+        </p>
+        {% if ballot is not empty %}
+          <p class="vcounts">{{ 'vote.counts_now'|trans({'%date%': round.lastVotingDay|cc_date}) }}</p>
         {% endif %}
       </div>
     </div>

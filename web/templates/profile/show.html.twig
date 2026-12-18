@@ -312,7 +312,7 @@
                   <span class="q-tag q-tag--kind">{{ v.label_key|trans }}</span>
                   <h3 class="q-title">{{ v.name }}</h3>
                 </div>
-                <div class="q-submitter"><span class="q-who">{% include 'vote/_hemisphere.html.twig' with {hemisphere: v.hemisphere} only %} {{ 'vote.round_label'|trans({'%season%': v.season_label_key|trans, '%year%': v.year_label}) }} · {{ 'account.votes_choice'|trans({'%n%': v.slot}) }}{% if v.submitted_at is null %} · <b>{{ 'account.votes_draft'|trans }}</b>{% endif %}{% if v.bike_label_key %} · {{ v.bike_label_key|trans }}{% endif %}</span><span class="q-age">&middot; <time datetime="{{ v.created_at|date('c') }}">{{ v.created_at|cc_date }}</time></span></div>
+                <div class="q-submitter"><span class="q-who">{% include 'vote/_hemisphere.html.twig' with {hemisphere: v.hemisphere} only %} {{ 'vote.round_label'|trans({'%season%': v.season_label_key|trans, '%year%': v.year_label}) }} · {{ 'account.votes_choice'|trans({'%n%': v.slot}) }}{% if v.bike_label_key %} · {{ v.bike_label_key|trans }}{% endif %}</span><span class="q-age">&middot; <time datetime="{{ v.created_at|date('c') }}">{{ v.created_at|cc_date }}</time></span></div>
               </div>
               <div class="q-acts">
                 <span class="q-links"><a class="q-link" href="{{ path('map') }}?{{ v.letter == 'R' ? 'route' : 'item' }}={{ v.subject_id }}"

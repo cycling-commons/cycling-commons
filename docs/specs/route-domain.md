@@ -101,7 +101,6 @@ Deskside display pseudonymizes contributors (`rider#<pseudonym>`,
 | `bike_type` | `BikeType`, set for routes only |
 | `season`, `round_start` | the round the vote counts in (route-domain.md §8d) |
 | `slot` | the rider's rank, 1 is the first choice; `CHECK (slot BETWEEN 1 AND 10)` (`season_vote_slot_range`), the ballot length of 5 being the code's rule (route-domain.md §8d) |
-| `submitted_at` | timestamp, nullable; set on all of a rider's votes in one list when they submit the ballot, and only submitted votes count (route-domain.md §8d) |
 | `created_at` | timestamp |
 | | **UNIQUE (`user_id`, `region_id`, `category`, `round_start`, `subject_id`)** and **UNIQUE (`user_id`, `region_id`, `category`, `round_start`, `slot`)**; index (`region_id`, `category`, `round_start`) (`idx_season_vote_list`, a list's votes); index (`category`, `subject_id`) (`idx_season_vote_subject`, a row's votes) |
 
@@ -947,7 +946,8 @@ materialization (regions hold ≤ the active cap):
   facet from the query entirely.
 - Order: by points (`BallotRules::POINTS_BY_SLOT`), then by votes, then
   `MAX(season_vote.created_at) DESC`, then `subject_id ASC` (ties by most-recent
-  matching vote, then id for determinism). Only submitted votes count
+  matching vote, then id for determinism). Every vote cast counts, and a
+  rider's only vote in a list is worth `BallotRules::LONE_VOTE_POINTS`
   (route-domain.md §8d).
 - At most `RouteRankingService::MAX_RESULTS` (200) ids; a region-scoped answer
   holds at most the active cap and is never truncated.
@@ -1058,7 +1058,8 @@ belongs to the vote (§8b); every rule below then applies to that narrowed list.
 | Rule | Value | Why |
 |---|---|---|
 | Ballot | a ranked **top 5** per rider per region, season and category, at most 1 vote per item: the first choice is worth **15 points**, then **10**, **7**, **4** and **2** | One keen rider cannot carry an item; a favourite counts for more than a third pick |
-| Submit | a ballot is a **draft** until the rider submits it, with **1 to 5 votes**; each vote keeps the points of its rank, so a ballot of one gives that place 15; only a submitted ballot counts, and it is **final** for that list and season. A draft left when voting closes counts for nothing and is deleted | A vote is a decision, not a click left behind; "make it definitive" (owner 2026-10-02). A rider who knows one place to sleep is not forced to pick four more (owner 2026-10-04) |
+| Lone vote | a rider's **only** vote in a list is worth **8 points**: the full ballot's 38 points spread over 5, rounded. With a second vote both take the points of their rank | One vote says "good"; two or more say which is best. A rider who stayed at one place still votes for it, without the weight of a ranked first |
+| Counting | a vote **counts the moment it is cast**; there is no draft and no submit. The rider adds, reorders and removes votes until voting closes; then the list is final | A vote left on a ballot page never submitted was a vote lost; the map's vote button casts with one tap |
 | When | votes are cast in the **season before**; the ballot closes when the season starts, and the list is published that day and shown all season | No standing is visible while riders vote, so nobody can bet on one |
 | Public numbers | a **published** (closed) ranked list shows each row's **points** (owner 2026-10-03); never a vote or voter count, and nothing at all for a ballot still open | Points of a closed season settle nothing more, and say how close the list was; counts of people identify voters |
 | Who may vote | confirmed email, account at least **14 days** old, at least one thing done on the site (a ride or "been there" confirmation, or a contribution) | With few voters one fake account would decide a list |
@@ -1184,7 +1185,35 @@ operational region (catalog-data-model.md §2.4): a served `item` of a votable
 letter, or a `verified` route. An OpenStreetMap place that is not in the
 catalogue cannot get a vote; it joins the ballot once a rider confirms it into
 the catalogue. A rider's "still here" on a place we never held does that at
-once, with no curator (osm-data-architecture.md §6). The ballot lists every candidate A to Z
+once, with no curator (osm-data-architecture.md §6). A vote vouches for the
+place too, so while voting is live the drawer of such a place offers the vote
+button beside "Confirm it's here", both working: a tap on the vote sends the
+same "still here" (`POST /osm/confirm`, stance `exists`) and, once that puts the
+place on the map, casts the vote. When the tap goes to a curator instead, the
+drawer says so and casts nothing. A "Confirm it's here" that puts the place on
+the map shows the vote button in its receipt.
+
+**One tap casts the vote.** For a signed-in rider the drawer's vote button on a
+place casts the vote in the background (`POST /vote`, `do=cast`, `Accept:
+application/json`, CSRF id `season-ballot` carried as `window.CC_VOTE_TOKEN`),
+and the drawer says where it landed: "Your vote counts. It is number 1 of your
+5." with a link to the rider's list for that region and category ("See your
+top 5"). A refusal (not eligible yet, already voted, list full) shows its reason
+there. A guest's button links to the ballot through the login. A route still
+links to the ballot page, where the rider names the bike.
+A row the rider already voted for in the round open now shows a voted link
+instead ("✓ You voted for it · see your list", `map.d_voted`), to their list,
+where they reorder or remove it: the map page carries the rider's votes as
+`category:id` keys (`window.CC_MY_VOTES`, `BallotService::votedKeys()`). A
+refusal `already_voted` (the JSON reply carries its `reason`) shows the same
+link.
+
+**The vote button names the list.** It reads "Vote it into the best of Spring
+2027": the round open now (`Round::votingAt`) in the place's half of the world
+(`Hemisphere::ofLatitude`, by its first point), one line per season in each
+language (`map.d_vote_into_<season>`). The map page carries both halves'
+words (`window.CC_VOTE_LABELS`, `MapController::voteLabels()`); the drawer
+picks one (`vote-link.js`). The ballot lists every candidate A to Z
 (`BallotCandidates::alphabetical()`, owner 2026-10-03: "to make it fair it
 should be alphabetically and not related to people that have been there").
 The "No ranking yet" view lists rows most confirmed first (drawer
@@ -1215,18 +1244,13 @@ neighbour above or below; the two rows are deleted and written again with
 their slots swapped, because the slot index is checked row by row. A closed
 ballot's votes are its result and cannot be changed.
 
-**Submitting** (`BallotService::submit()`, `season_vote.submitted_at`,
-`Version20261002150000`). The ballot is a draft until the rider submits it.
-Submit needs at least one vote in the list's open ballot (else
-`ballot_incomplete`; owner 2026-10-04: "If you only know about one stay you
-should not be forced to pick for others") and stamps `submitted_at` on all of them in one
-transaction. From then on a cast, move, remove or second submit of that list
-is refused with `ballot_submitted`. Each list is submitted on its own: the
-climbs ballot can be final while the views ballot is still a draft. Every
-count (the season lists, the map's best-of, the regions with voters, the
-Curated readiness count) reads only votes with `submitted_at`. A draft left
-when voting closes is deleted by `app:vote:freeze` before it stores the lists
-(`SeasonResults::dropClosedDrafts()`). Refusals are `App\Vote\BallotRefused` reasons: `voting_closed`,
+**Counting.** A vote counts once cast (`Version20261218010000` dropped the
+draft column `submitted_at`). `BallotService::cast()` answers a `CastVote`:
+the round, the vote's slot and the list's region. Every count (the season
+lists, the map's best-of, the regions with voters, the Curated readiness
+count) reads every vote, and scores it with `BallotRules::pointsSql()`: the
+points of its slot, or `LONE_VOTE_POINTS` (8) when it is the rider's only
+vote in that list and round. Refusals are `App\Vote\BallotRefused` reasons: `voting_closed`,
 `not_eligible`, `not_votable`, `not_candidate`, `bike_required`,
 `bike_not_declared`, `ballot_full`, `already_voted`, `rate_limited`.
 
@@ -1260,9 +1284,7 @@ which name nobody, and the open round loses the vote (the owner's 2026-07-30
 call for the ballot: past rounds keep the vote). Until then a rider's votes of
 closed rounds stay tied to the account, with no expiry: the closed result is
 already stored and does not need them, and they are what the votes pane and
-the data export show the rider. They go when the account goes. A vote never
-submitted is deleted once its ballot closes; until then the votes pane marks
-it "Not submitted, does not count", and the export carries `submitted_at`.
+the data export show the rider. They go when the account goes.
 
 **From the map.** The drawer of a catalogue row of a votable kind, and of a
 verified route, links to the ballot with the row picked
@@ -1323,13 +1345,10 @@ its rank, the points it is worth, an up and a down arrow (one form per row,
 `do=up` / `do=down`; the first row's up and the last row's down are hidden)
 and a remove form (the vote just cast fades in there; no "your vote is in"
 line, which read as if voting were done, owner 2026-10-03), how many votes
-are left, and **Submit my ballot**, active from the first vote, with "You can submit fewer
-than 5. Each pick keeps the points of its place." while votes are left and
-"Once submitted, your ballot counts and is final for this season." once all
-are used. A submitted ballot shows "Submitted on <date>. Your
-ballot counts and is final." and no buttons at all, and a green ✓ sits on its
-heading and on its category tab, read out as "submitted"
-(`BallotService::submittedCategories()`, owner 2026-10-03). It shows
+are left, and "Your votes count now. You can change the order or remove a
+vote until <date>." A lone vote shows its 8 points. A green ✓ sits on the
+tab of each category the rider voted in, read out as "voted"
+(`BallotService::votedCategories()`). It shows
 no count of anyone else's votes or voters. While voting is off or the rider
 cannot vote yet, the page says why there is nothing to press.
 

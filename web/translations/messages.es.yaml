@@ -1123,7 +1123,11 @@ vote:
   ballot_heading: 'Tu papeleta'
   add: '▲ añadir'
   on_ballot: '✓ en la papeleta'
-  empty_ballot: 'Elige hasta %m% de la lista. Tu primera elección recibe más puntos. Puedes cambiar tu elección y su orden hasta que la envíes.'
+  empty_ballot: 'Elige hasta %m% de la lista. Tu primera elección recibe más puntos. Cada voto cuenta al momento, y puedes cambiar el orden hasta que cierre la votación.'
+  tab_voted: 'votado'
+  counts_now: 'Tus votos ya cuentan. Puedes cambiar el orden o quitar un voto hasta el %date%.'
+  cast_rank: 'Tu voto cuenta. Es el número %rank% de tus %m%.'
+  see_top: 'Ver tu top %m%'
   round: '◷ Votación para %round% · abierta hasta el %date%'
   round_label: '%season% %year%'
   hemi_north: 'Al norte del ecuador'
@@ -1157,12 +1161,6 @@ vote:
   need_age: 'Tu cuenta podrá votar desde el %date%. Para votar, la cuenta debe tener al menos %days% días.'
   need_activity: 'Primero haz una cosa en el mapa: confirma un lugar, indica que recorriste una ruta o envía una aportación.'
   removed: 'Tu voto está retirado.'
-  submit: 'Enviar mi papeleta'
-  submit_note: 'Una vez enviada, tu papeleta cuenta y es definitiva para esta temporada.'
-  submit_short: 'Puedes enviar menos de %m%. Cada elección conserva los puntos de su puesto. Una vez enviada, tu papeleta cuenta y es definitiva para esta temporada.'
-  submitted: 'Enviada el %date%. Tu papeleta cuenta y es definitiva.'
-  tab_submitted: 'enviada'
-  submitted_flash: 'Tu papeleta está enviada.'
   stay_kind:
     hotel: 'Hotel'
     house: 'B&B / casa de huéspedes'
@@ -1180,8 +1178,6 @@ vote:
     ballot_full: 'Has usado todos tus votos en esta lista. Quita uno primero.'
     already_voted: 'Ya votaste por este.'
     rate_limited: 'Demasiados cambios en poco tiempo. Vuelve a intentarlo dentro de una hora.'
-    ballot_submitted: 'Tu papeleta para esta lista ya está enviada y no puede cambiar.'
-    ballot_incomplete: 'Elige al menos un lugar antes de enviar.'
 api:
   live_count: '%live% de %total% puntos finales responden hoy'
 
@@ -2418,6 +2414,10 @@ map:
   d_edit_item: 'Editar este elemento'
   d_fix_location: 'Corregir la ubicación'
   d_vote_round: 'Vótalo para la próxima temporada'
+  d_vote_into_spring: 'Vota: lo mejor de la primavera %year%'
+  d_vote_into_summer: 'Vota: lo mejor del verano %year%'
+  d_vote_into_autumn: 'Vota: lo mejor del otoño %year%'
+  d_vote_into_winter: 'Vota: lo mejor del invierno %year%'
   d_download_gpx: 'Descargar GPX'
   d_reason_metadata: 'Un detalle es incorrecto'
   d_which_detail: '¿Qué detalle?'
@@ -2829,7 +2829,8 @@ map:
   d_tip_closed: '¿sigue cerrado? Compruébalo si pasas por delante'
   d_you_confirmed: 'Respondiste: {a}'
   d_you_answered_on_form: 'Respondiste: {a} — cuando añadiste este lugar'
-  d_change_answer: 'Cambiar mi respuesta'
+  d_change_answer: "Cambiar mi respuesta a «{q}»"
+  d_voted: "Ya lo has votado · ver tu lista"
   d_state_field: 'Estado'
   d_state_submitted: 'esperando revisión'
   d_state_unverified: 'en el mapa, todavía sin confirmar'
@@ -3460,7 +3461,6 @@ account:
   votes_season_h: 'Votos de temporada'
   votes_places_h: 'Confirmaciones de lugares'
   votes_choice: 'Elección %n%'
-  votes_draft: 'Sin enviar, no cuenta'
   stale_nearby_h: "Merece un vistazo cerca de ti"
   stale_nearby_body: "Nadie ha comprobado estos lugares desde hace tiempo. Si pasas por uno, un solo toque le dice a todos que sigue ahí."
   stale_nearby_km: "a %km% km"
