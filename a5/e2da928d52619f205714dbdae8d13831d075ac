@@ -1,0 +1,44 @@
+web/src/Form/EmailSettingsType.php
+  s_7ca6170b22c5fe::t_d4c7a3a0326672 1-19,21,23-68
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 20,22
+web/templates/pages/unsubscribed.html.twig
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 26
+web/templates/pages/vote_reminders_stopped.html.twig
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 18
+web/templates/settings/index.html.twig
+  s_7ca6170b22c5fe::t_2fb2f8203b47f3 333-334
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 24-26,305-331,335-336,347,351,354,361,369,373,376-378,565
+  s_7ca6170b22c5fe::t_389b8c943faa3e 332
+web/translations/messages.fr.yaml
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 899-901,4354
+web/src/Controller/SettingsController.php
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 11,122-134,166-167,197
+web/translations/messages.nl.yaml
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 901-903,4358
+web/tests/Controller/SettingsUpdatesCadenceTest.php
+  s_7ca6170b22c5fe::t_7c6464085e045e 39,41,44,66,81-93,97-98,101,104
+web/translations/messages.es.yaml
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 904-906,4381
+web/translations/messages.de.yaml
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 901-903,4359
+docs/specs/account-and-auth.md
+  s_7ca6170b22c5fe::t_eaf905fc8074f2 1398,1415-1419,1432-1433
+web/translations/messages.en.yaml
+  s_7ca6170b22c5fe::t_65fd2fa30187fe 901-903,4373
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5e2da928d52619f205714dbdae8d13831d075ac",
+  "prompts": {},
+  "sessions": {
+    "s_7ca6170b22c5fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09596e59-9931-4912-8868-75cdbf36b94f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
