@@ -590,7 +590,7 @@ function buildRecord(layer, f){
   const ell = f.geom && f.geom.ll;
   // The vote button names the open round of the place's half of the world (route-domain.md §8d).
   const voteAt = f.route && f.route[0] ? f.route[0] : ell;
-  const voteWords = voteLabel(window.CC_VOTE_LABELS, voteAt ? Number(voteAt[0]) : null, D.voteRound||'Vote for it for next season');                    
+  const voteWords = voteLabel(window.CC_VOTE_LABELS, voteAt ? Number(voteAt[0]) : null, D.voteRound||'Vote for it for next season');
   let edit = '';
   if(f.id!=null){
     if(layer.key==='experience'){
