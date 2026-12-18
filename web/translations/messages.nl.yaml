@@ -898,6 +898,9 @@ settings:
   heading: 'Instellingen'
   tab_profile: 'Profiel'
   tab_security: 'Beveiliging'
+  tab_emails: "E-mails"
+  section_emails: "E-mails die we je sturen"
+  submit_emails: "E-mailinstellingen opslaan"
   tab_presets: "Kaartpresets"
   tab_data: "Je gegevens"
   section_identity: 'Identiteit'
@@ -4352,6 +4355,7 @@ flash:
   email_verified: 'Je e-mailadres is bevestigd. Je kunt nu inloggen.'
   password_reset: 'Je wachtwoord is opnieuw ingesteld. Je kunt nu inloggen met je nieuwe wachtwoord.'
   profile_saved: 'Profielinstellingen opgeslagen.'
+  emails_saved: "E-mailinstellingen opgeslagen."
   current_password_incorrect: 'Huidig wachtwoord is onjuist.'
   password_changed: 'Wachtwoord succesvol gewijzigd.'
   withdrawn: 'Inzending ingetrokken.'

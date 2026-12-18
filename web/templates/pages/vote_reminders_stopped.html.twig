@@ -15,7 +15,7 @@
 <section class="pad"><div class="wrap">
   <div class="uwrap">
     <p>{% trans %}vote_reminders_stopped.body{% endtrans %}</p>
-    <p>{% trans %}vote_reminders_stopped.back_pre{% endtrans %}<a href="{{ path('settings') }}">{% trans %}vote_reminders_stopped.back_settings{% endtrans %}</a>{% trans %}vote_reminders_stopped.back_post{% endtrans %}</p>
+    <p>{% trans %}vote_reminders_stopped.back_pre{% endtrans %}<a href="{{ path('settings', {tab: 'emails'}) }}">{% trans %}vote_reminders_stopped.back_settings{% endtrans %}</a>{% trans %}vote_reminders_stopped.back_post{% endtrans %}</p>
   </div>
 </div></section>
 {% endblock %}

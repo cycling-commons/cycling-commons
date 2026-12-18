@@ -36,12 +36,12 @@ final class SettingsUpdatesCadenceTest extends WebTestCase
 
         $html = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Keep me up to date.', $html);
-        self::assertSelectorExists('input[name="settings[updatesOptIn]"][data-updates-toggle]');
+        self::assertSelectorExists('input[name="emails[updatesOptIn]"][data-updates-toggle]');
 
-        $radios = $crawler->filter('fieldset[data-updates-cadence] input[type="radio"][name="settings[updatesCadence]"]');
+        $radios = $crawler->filter('fieldset[data-updates-cadence] input[type="radio"][name="emails[updatesCadence]"]');
         self::assertCount(2, $radios);
         self::assertSame(['big', 'every'], $radios->each(static fn ($r): string => (string) $r->attr('value')));
-        self::assertSame('big', $crawler->filter('input[name="settings[updatesCadence]"][checked]')->attr('value'));
+        self::assertSame('big', $crawler->filter('input[name="emails[updatesCadence]"][checked]')->attr('value'));
 
         $labels = $crawler->filter('fieldset[data-updates-cadence] label')->each(static fn ($l): string => trim($l->text()));
         self::assertSame(['Big news only: at most 4 times a year', 'Every update: at most 2 times a month'], $labels);
@@ -63,7 +63,7 @@ final class SettingsUpdatesCadenceTest extends WebTestCase
 
         // The saved choice comes back checked.
         $crawler = $client->request('GET', '/account/settings');
-        self::assertSame('every', $crawler->filter('input[name="settings[updatesCadence]"][checked]')->attr('value'));
+        self::assertSame('every', $crawler->filter('input[name="emails[updatesCadence]"][checked]')->attr('value'));
 
         // Changing how often while on is a new consent.
         $this->save($client, optIn: true, cadence: UpdatesCadence::Big);
@@ -78,17 +78,30 @@ final class SettingsUpdatesCadenceTest extends WebTestCase
         self::assertSame(['v2-big', 'v2-every'], $this->versions($user));
     }
 
+    public function testTheMailSwitchesHaveATabOfTheirOwn(): void
+    {
+        $client = static::createClient();
+        $this->signIn($client, 'cadence-tab@example.com');
+
+        $crawler = $client->request('GET', '/account/settings?tab=emails');
+
+        self::assertSame('true', $crawler->filter('#tabbtn-emails')->attr('aria-selected'));
+        self::assertCount(1, $crawler->filter('#tab-emails.on input[name="emails[voteReminders]"]'));
+        self::assertCount(1, $crawler->filter('#tab-emails input[name="emails[updatesOptIn]"]'));
+        self::assertCount(0, $crawler->filter('#tab-profile input[name^="emails["]'));
+    }
+
     private function save(KernelBrowser $client, bool $optIn, UpdatesCadence $cadence): void
     {
         $crawler = $client->request('GET', '/account/settings');
-        $form = $crawler->selectButton('Save profile')->form();
-        $box = $form['settings[updatesOptIn]'];
+        $form = $crawler->selectButton('Save email settings')->form();
+        $box = $form['emails[updatesOptIn]'];
         self::assertInstanceOf(ChoiceFormField::class, $box);
         $optIn ? $box->tick() : $box->untick();
-        $form['settings[updatesCadence]'] = $cadence->value;
+        $form['emails[updatesCadence]'] = $cadence->value;
         $client->submit($form);
 
-        self::assertResponseRedirects('/account/settings');
+        self::assertResponseRedirects('/account/settings?tab=emails');
     }
 
     private function signIn(KernelBrowser $client, string $email): void

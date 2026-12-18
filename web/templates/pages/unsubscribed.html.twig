@@ -23,7 +23,7 @@
     <p>{{ 'unsubscribed.body'|trans|rich }}</p>
     <p>{% trans %}unsubscribed.back_pre{% endtrans %}
       <a href="{{ path('changelog') }}">{% trans %}unsubscribed.back_changelog{% endtrans %}</a>{% trans %}unsubscribed.back_mid{% endtrans %}
-      <a href="{{ path('settings') }}">{% trans %}unsubscribed.back_settings{% endtrans %}</a>{% trans %}unsubscribed.back_post{% endtrans %}</p>
+      <a href="{{ path('settings', {tab: 'emails'}) }}">{% trans %}unsubscribed.back_settings{% endtrans %}</a>{% trans %}unsubscribed.back_post{% endtrans %}</p>
   </div>
 </div></section>
 {% endblock %}

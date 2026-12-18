@@ -1395,7 +1395,7 @@ and sign in the next day: `/account`.
 
 ### Settings (`App\Controller\SettingsController`, `/account/settings`)
 
-Four tabs:
+Five tabs:
 
 - **Profile** (default): account status; Identity section (display name,
   with under it the name others see (owner 2026-10-03): "Others see:" and,
@@ -1412,6 +1412,11 @@ Four tabs:
   on, the display name, contribution counts and verified routes are public;
   off, others see only the anonymous name. There is no per-contribution
   choice, so the notice never offers one.
+- **Emails**: every mail a rider can switch on or off, in their own form
+  (`App\Form\EmailSettingsType`, field prefix `emails[...]`): the release
+  list with its cadence (`UpdatesSubscription` records the consent) and the
+  vote reminder (`users.vote_reminders`, route-domain.md §8d), opened directly
+  by `?tab=emails`; the stop pages of both mails link to it.
 - **Map presets**: the rider's named sets of map switches, the editor and the
   default the map opens with ([map-presets.md](map-presets.md) section 4),
   opened directly by `?tab=presets`.
@@ -1424,7 +1429,8 @@ Contract points:
 
 - **Server picks the initial tab**: `?tab=security`, or a failed password-form
   submission (the 422 re-render must show the tab holding the errors);
-  `?tab=presets` opens Map presets, `?tab=data` Your data; everything else
+  `?tab=emails` or a submitted Emails form opens Emails, `?tab=presets` opens
+  Map presets, `?tab=data` Your data; everything else
   defaults to Profile. Pane switching itself is client-side.
 - Password-change redirects target `settings?tab=security`; the export and
   both deletion-flow redirects target `settings?tab=data`, so flashes land on

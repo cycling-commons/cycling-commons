@@ -21,6 +21,9 @@
     <button type="button" role="tab" id="tabbtn-profile" aria-controls="tab-profile"
             aria-selected="{{ active_tab == 'profile' ? 'true' : 'false' }}"
             tabindex="{{ active_tab == 'profile' ? '0' : '-1' }}">{{ 'settings.tab_profile'|trans }}</button>
+    <button type="button" role="tab" id="tabbtn-emails" aria-controls="tab-emails"
+            aria-selected="{{ active_tab == 'emails' ? 'true' : 'false' }}"
+            tabindex="{{ active_tab == 'emails' ? '0' : '-1' }}">{{ 'settings.tab_emails'|trans }}</button>
     <button type="button" role="tab" id="tabbtn-presets" aria-controls="map-presets"
             aria-selected="{{ active_tab == 'presets' ? 'true' : 'false' }}"
             tabindex="{{ active_tab == 'presets' ? '0' : '-1' }}">{{ 'settings.tab_presets'|trans }}</button>
@@ -299,48 +302,6 @@
         {% endif %}
       </div>
       <div class="field">
-        {# The release list. Beside the public-profile toggle because both are
-           "what do you want to be true about your account", and it is the only
-           mail we ever send that a rider chose rather than needed. #}
-        {# The sentence is App\Account\UpdatesConsent::TEXT_KEY and each radio's
-           is UpdatesCadence::labelKey(): together they are what a consent
-           record says was agreed. The radios hide while the switch is off
-           (settings/updates-cadence.js); without script they stay shown, and a
-           choice saved while off sends nothing. #}
-        <div class="toggle">
-          <span class="lab">
-            <small>{{ constant('App\\Account\\UpdatesConsent::TEXT_KEY')|trans }}</small>
-          </span>
-          <label class="sw">
-            {{ form_widget(profileForm.updatesOptIn, {attr: {class: '', 'data-updates-toggle': ''}}) }}
-            <span class="track"></span><span class="knob"></span>
-          </label>
-        </div>
-        {% include 'partials/_form_errors.html.twig' with {form: profileForm.updatesOptIn} %}
-        <fieldset class="updates-cadence" data-updates-cadence>
-          <legend class="vh">{{ 'settings.updates_cadence_legend'|trans }}</legend>
-          {% for child in profileForm.updatesCadence %}
-            <label>
-              {{ form_widget(child) }}
-              <span>{{ child.vars.label|trans }}</span>
-            </label>
-          {% endfor %}
-        </fieldset>
-        {% include 'partials/_form_errors.html.twig' with {form: profileForm.updatesCadence} %}
-      </div>
-      <div class="field">
-        <div class="toggle">
-          <span class="lab">
-            <small>{{ 'settings.vote_reminders'|trans }}</small>
-          </span>
-          <label class="sw">
-            {{ form_widget(profileForm.voteReminders, {attr: {class: ''}}) }}
-            <span class="track"></span><span class="knob"></span>
-          </label>
-        </div>
-        {% include 'partials/_form_errors.html.twig' with {form: profileForm.voteReminders} %}
-      </div>
-      <div class="field">
         {# The link follows what is SAVED: the public page exists only once
            the switch is saved on. Flipping the switch says what Save profile
            will do (settings/public-profile.js); without script the saved
@@ -363,6 +324,58 @@
   <div class="notice">{{ 'settings.notice'|trans|rich }}</div>
 
   </div>{# /#tab-profile #}
+
+  {# Every mail a rider can switch on or off, in a tab of its own. #}
+  <div class="dpane {{ active_tab == 'emails' ? 'on' }}" id="tab-emails" role="tabpanel" aria-labelledby="tabbtn-emails">
+  <h2 class="sec">{{ 'settings.section_emails'|trans }}</h2>
+  {{ form_start(emailForm, {attr: {novalidate: 'novalidate'}}) }}
+  {% include 'partials/_form_errors.html.twig' with {form: emailForm} %}
+    {# Two columns: the release list beside the vote reminder. #}
+    <div class="grid-2">
+      <div class="field">
+        {# The release list: the only mail we send that a rider chose rather than needed. #}
+        {# The sentence is App\Account\UpdatesConsent::TEXT_KEY and each radio's
+           is UpdatesCadence::labelKey(): together they are what a consent
+           record says was agreed. The radios hide while the switch is off
+           (settings/updates-cadence.js); without script they stay shown, and a
+           choice saved while off sends nothing. #}
+        <div class="toggle">
+          <span class="lab">
+            <small>{{ constant('App\\Account\\UpdatesConsent::TEXT_KEY')|trans }}</small>
+          </span>
+          <label class="sw">
+            {{ form_widget(emailForm.updatesOptIn, {attr: {class: '', 'data-updates-toggle': ''}}) }}
+            <span class="track"></span><span class="knob"></span>
+          </label>
+        </div>
+        {% include 'partials/_form_errors.html.twig' with {form: emailForm.updatesOptIn} %}
+        <fieldset class="updates-cadence" data-updates-cadence>
+          <legend class="vh">{{ 'settings.updates_cadence_legend'|trans }}</legend>
+          {% for child in emailForm.updatesCadence %}
+            <label>
+              {{ form_widget(child) }}
+              <span>{{ child.vars.label|trans }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+        {% include 'partials/_form_errors.html.twig' with {form: emailForm.updatesCadence} %}
+      </div>
+      <div class="field">
+        <div class="toggle">
+          <span class="lab">
+            <small>{{ 'settings.vote_reminders'|trans }}</small>
+          </span>
+          <label class="sw">
+            {{ form_widget(emailForm.voteReminders, {attr: {class: ''}}) }}
+            <span class="track"></span><span class="knob"></span>
+          </label>
+        </div>
+        {% include 'partials/_form_errors.html.twig' with {form: emailForm.voteReminders} %}
+      </div>
+    </div>
+    <div class="submit-row"><button type="submit" class="btn">{{ 'settings.submit_emails'|trans }}</button></div>
+  {{ form_end(emailForm) }}
+  </div>{# /#tab-emails #}
 
   {# Map presets, a tab of its own (owner 2026-10-15, docs/specs/map-presets.md section 4). #}
   <div class="dpane {{ active_tab == 'presets' ? 'on' }}" id="map-presets" role="tabpanel" aria-labelledby="tabbtn-presets">
@@ -549,7 +562,7 @@
         b.tabIndex = on ? 0 : -1;
       });
       document.querySelectorAll('.dpane[role=tabpanel]').forEach(p => p.classList.toggle('on', p.id === btn.getAttribute('aria-controls')));
-      history.replaceState(null, '', btn.id === 'tabbtn-security' ? '?tab=security' : btn.id === 'tabbtn-presets' ? '?tab=presets' : btn.id === 'tabbtn-data' ? '?tab=data' : location.pathname);
+      history.replaceState(null, '', btn.id === 'tabbtn-security' ? '?tab=security' : btn.id === 'tabbtn-emails' ? '?tab=emails' : btn.id === 'tabbtn-presets' ? '?tab=presets' : btn.id === 'tabbtn-data' ? '?tab=data' : location.pathname);
       if (focus) btn.focus();
     };
     tabs.forEach((btn, i) => {

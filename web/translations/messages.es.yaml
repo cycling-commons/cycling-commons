@@ -901,6 +901,9 @@ settings:
   heading: 'Ajustes'
   tab_profile: 'Perfil'
   tab_security: 'Seguridad'
+  tab_emails: "Correos"
+  section_emails: "Correos que te enviamos"
+  submit_emails: "Guardar ajustes de correo"
   tab_presets: "Preajustes del mapa"
   tab_data: "Tus datos"
   section_identity: 'Identidad'
@@ -4375,6 +4378,7 @@ flash:
   email_verified: 'Tu correo se ha verificado. Ya puedes iniciar sesión.'
   password_reset: 'Tu contraseña se ha restablecido. Ya puedes iniciar sesión con la nueva.'
   profile_saved: 'Ajustes del perfil guardados.'
+  emails_saved: "Ajustes de correo guardados."
   current_password_incorrect: 'La contraseña actual no es correcta.'
   password_changed: 'Contraseña cambiada correctamente.'
   withdrawn: 'Contribución retirada.'

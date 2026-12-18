@@ -8,6 +8,7 @@ use App\Account\DisplayNameCheck;
 use App\Account\RowsPerPage;
 use App\Account\UpdatesSubscription;
 use App\Entity\User;
+use App\Form\EmailSettingsType;
 use App\Form\SettingsPasswordType;
 use App\Form\SettingsType;
 use App\Map\MapPresets;
@@ -105,10 +106,6 @@ final class SettingsController extends AbstractController
                 $this->creditSync->resync($user);
             }
 
-            // Consent is proved by a record, not by a checkbox that used to be
-            // ticked. @see App\Account\UpdatesSubscription
-            $this->updates->applied($user, $wasSubscribed, $wasCadence);
-
             $this->em->flush();
 
             if (null !== $user->getLocale()) {
@@ -120,6 +117,19 @@ final class SettingsController extends AbstractController
             $this->addFlash('success', 'flash.profile_saved');
 
             return $this->redirectToRoute('settings');
+        }
+
+        $emailForm = $this->createForm(EmailSettingsType::class, $user);
+        $emailForm->handleRequest($request);
+
+        if ($emailForm->isSubmitted() && $emailForm->isValid()) {
+            // Consent is proved by a record, not by a checkbox that used to be
+            // ticked. @see App\Account\UpdatesSubscription
+            $this->updates->applied($user, $wasSubscribed, $wasCadence);
+            $this->em->flush();
+            $this->addFlash('success', 'flash.emails_saved');
+
+            return $this->redirectToRoute('settings', ['tab' => 'emails']);
         }
 
         $passwordForm = $this->createForm(SettingsPasswordType::class);
@@ -153,7 +163,8 @@ final class SettingsController extends AbstractController
         $activeTab = 'security' === $request->query->get('tab')
             || ($passwordForm->isSubmitted() && !$passwordForm->isValid())
             ? 'security'
-            : match ($request->query->get('tab')) {
+            : match ($emailForm->isSubmitted() ? 'emails' : $request->query->get('tab')) {
+                'emails' => 'emails',
                 'presets' => 'presets',
                 'data' => 'data',
                 default => 'profile',
@@ -183,6 +194,7 @@ final class SettingsController extends AbstractController
             'preset_catalog' => $this->presetCatalog->build(),
             'profileForm' => $profileForm,
             'passwordForm' => $passwordForm,
+            'emailForm' => $emailForm,
             'active_tab' => $activeTab,
             'base_region_slugs' => $baseRegionSlugs,
             // Scout app sign-ins (scout-app-link.md section 3.3): one row each, with Sign out.

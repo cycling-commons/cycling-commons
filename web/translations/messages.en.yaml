@@ -898,6 +898,9 @@ settings:
   heading: 'Settings'
   tab_profile: 'Profile'
   tab_security: 'Security'
+  tab_emails: "Emails"
+  section_emails: "Emails we send you"
+  submit_emails: "Save email settings"
   tab_presets: "Map presets"
   tab_data: "Your data"
   section_identity: 'Identity'
@@ -4367,6 +4370,7 @@ flash:
   email_verified: 'Your email has been verified. You can now sign in.'
   password_reset: 'Your password has been reset. You can now sign in with your new password.'
   profile_saved: 'Profile settings saved.'
+  emails_saved: "Email settings saved."
   current_password_incorrect: 'Current password is incorrect.'
   password_changed: 'Password changed successfully.'
   withdrawn: 'Submission withdrawn.'

@@ -896,6 +896,9 @@ settings:
   heading: 'Paramètres'
   tab_profile: 'Profil'
   tab_security: 'Sécurité'
+  tab_emails: "Emails"
+  section_emails: "Les emails que nous vous envoyons"
+  submit_emails: "Enregistrer les réglages email"
   tab_presets: "Préréglages de la carte"
   tab_data: "Vos données"
   section_identity: 'Identité'
@@ -4348,6 +4351,7 @@ flash:
   email_verified: 'Votre adresse e-mail a été vérifiée. Vous pouvez maintenant vous connecter.'
   password_reset: 'Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.'
   profile_saved: 'Paramètres du profil enregistrés.'
+  emails_saved: "Réglages email enregistrés."
   current_password_incorrect: 'Le mot de passe actuel est incorrect.'
   password_changed: 'Mot de passe modifié avec succès.'
   withdrawn: 'Contribution retirée.'
