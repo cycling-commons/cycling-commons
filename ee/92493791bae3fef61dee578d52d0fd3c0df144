@@ -1,0 +1,19 @@
+web/assets/map/drawer.js
+  s_7ca6170b22c5fe::t_eaf905fc8074f2 593
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ee92493791bae3fef61dee578d52d0fd3c0df144",
+  "prompts": {},
+  "sessions": {
+    "s_7ca6170b22c5fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09596e59-9931-4912-8868-75cdbf36b94f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
