@@ -1,0 +1,142 @@
+web/migrations/Version20261218010000.php
+  s_7ca6170b22c5fe::t_b8a8690acca243 1-40
+docs/specs/route-domain.md
+  s_7ca6170b22c5fe::t_494164db1f4e1f 949-950,1061-1062,1247-1253,1287,1348-1351
+  s_7ca6170b22c5fe::t_4773f66ec2916d 1192-1203
+  s_7ca6170b22c5fe::t_5a41131fac2df0 1204-1209
+  s_7ca6170b22c5fe::t_38f3258c980e86 1188-1191,1210-1216
+web/src/Catalog/CuratedReadiness.php
+  s_7ca6170b22c5fe::t_fe6aa9092181e9 164
+web/tests/js/vote-link.test.mjs
+  s_7ca6170b22c5fe::t_bb1ecfa4084982 41-69
+  s_7ca6170b22c5fe::t_5811bd1279c005 70-81
+  s_7ca6170b22c5fe::t_ce26a0f2a155e0 10,82-92
+web/src/Controller/ProfileController.php
+  s_7ca6170b22c5fe::t_fe6aa9092181e9 198
+web/src/Catalog/RouteRankingService.php
+  s_7ca6170b22c5fe::t_fe6aa9092181e9 68
+  s_7ca6170b22c5fe::t_1c7ef4ed172d0b 102
+web/src/Controller/BallotController.php
+  s_7ca6170b22c5fe::t_1c7ef4ed172d0b 142,145
+  s_7ca6170b22c5fe::t_6b73bb7362f981 208
+  s_7ca6170b22c5fe::t_e8192c56160c2e 197
+  s_7ca6170b22c5fe::t_dcc755461ce777 112,162,190-196,198-200,227-232,236-237,242
+web/tests/Vote/BestOfLiveTest.php
+  s_7ca6170b22c5fe::t_f1490779ce059b 95
+  s_7ca6170b22c5fe::t_dbbee401afae4f 113,130-131,321,330
+web/tests/Vote/SeasonResultsTest.php
+  s_7ca6170b22c5fe::t_f1490779ce059b 42,283-284,287,291-292
+  s_7ca6170b22c5fe::t_6f97a61c4db6cf 295-296,298-299,301,303
+web/translations/messages.es.yaml
+  s_7ca6170b22c5fe::t_dcc755461ce777 1126-1129
+  s_7ca6170b22c5fe::t_56f2aa2639646f 2417-2418
+  s_7ca6170b22c5fe::t_e8192c56160c2e 1130
+  s_7ca6170b22c5fe::t_cfdee71fa46427 2419-2420,2832-2833
+web/assets/styles/map.css
+  s_7ca6170b22c5fe::t_6b73bb7362f981 1591-1593
+  s_7ca6170b22c5fe::t_56f2aa2639646f 1512-1513
+web/translations/messages.en.yaml
+  s_7ca6170b22c5fe::t_dcc755461ce777 1117-1120
+  s_7ca6170b22c5fe::t_e8192c56160c2e 1121
+  s_7ca6170b22c5fe::t_56f2aa2639646f 2410-2411
+  s_7ca6170b22c5fe::t_0bf05a21ed15aa 2412-2413,2825-2826
+web/src/Vote/CastVote.php
+  s_7ca6170b22c5fe::t_0d1bb0675e1bce 1-9,12-22
+  s_7ca6170b22c5fe::t_0a860856ef64a8 10-11
+web/tests/Catalog/RouteRankingServiceTest.php
+  s_7ca6170b22c5fe::t_dbbee401afae4f 55,58,67-91,93
+web/translations/messages.fr.yaml
+  s_7ca6170b22c5fe::t_56f2aa2639646f 1786-1789
+  s_7ca6170b22c5fe::t_6b73bb7362f981 2201-2202
+  s_7ca6170b22c5fe::t_dcc755461ce777 1121-1124
+  s_7ca6170b22c5fe::t_e8192c56160c2e 1125
+web/templates/map/index.html.twig
+  s_7ca6170b22c5fe::t_56f2aa2639646f 1320
+  s_7ca6170b22c5fe::t_e8192c56160c2e 1260-1261
+  s_7ca6170b22c5fe::t_6b73bb7362f981 1321
+web/tests/Vote/BallotPageTest.php
+  s_7ca6170b22c5fe::t_dbbee401afae4f 154
+  s_7ca6170b22c5fe::t_2a508ac7415570 394-395,399,403,406-412,414-416,418-435,437-442
+  s_7ca6170b22c5fe::t_d1bb54a7e0f3c1 436
+web/src/Vote/BallotService.php
+  s_7ca6170b22c5fe::t_6b73bb7362f981 14,248,252,254,256,258-262,264-266
+  s_7ca6170b22c5fe::t_0d1bb0675e1bce 28-30,54,93-94,96,113,215,220,222,229,237-238,240,242,244-246
+  s_7ca6170b22c5fe::t_0a860856ef64a8 116
+  s_7ca6170b22c5fe::t_11e250a300648d 247
+web/translations/messages.nl.yaml
+  s_7ca6170b22c5fe::t_56f2aa2639646f 1788-1791
+  s_7ca6170b22c5fe::t_e8192c56160c2e 1127
+  s_7ca6170b22c5fe::t_dcc755461ce777 1123-1126
+  s_7ca6170b22c5fe::t_6b73bb7362f981 2203-2204
+web/translations/messages.de.yaml
+  s_7ca6170b22c5fe::t_e8192c56160c2e 1130
+  s_7ca6170b22c5fe::t_56f2aa2639646f 1791-1794
+  s_7ca6170b22c5fe::t_6b73bb7362f981 2206-2207
+  s_7ca6170b22c5fe::t_dcc755461ce777 1126-1129
+web/assets/map/vote-link.js
+  s_7ca6170b22c5fe::t_612d97683c9e5d 21,27-28,37
+  s_7ca6170b22c5fe::t_5811bd1279c005 38-48,59-62
+  s_7ca6170b22c5fe::t_6b73bb7362f981 49-58
+  s_7ca6170b22c5fe::t_e8192c56160c2e 34
+  s_7ca6170b22c5fe::t_446877b58bc4f6 22-26,29-33,35-36
+web/tests/Vote/BallotServiceTest.php
+  s_7ca6170b22c5fe::t_c109cbdfed999a 377,380-381,383,385-386,388-391
+  s_7ca6170b22c5fe::t_f1490779ce059b 152,154-155,356-357,362-363,365-373,376,394,398,400
+web/src/Vote/BallotRefused.php
+  s_7ca6170b22c5fe::t_6b73bb7362f981 10
+web/assets/map/drawer.js
+  s_7ca6170b22c5fe::t_6b73bb7362f981 41,784-787
+  s_7ca6170b22c5fe::t_56f2aa2639646f 590-593,607,808,812-813,819-820
+  s_7ca6170b22c5fe::t_e8192c56160c2e 783,807
+web/src/Vote/BestOfResults.php
+  s_7ca6170b22c5fe::t_fe6aa9092181e9 237
+web/src/Vote/BallotRules.php
+  s_7ca6170b22c5fe::t_1c7ef4ed172d0b 48-80
+web/templates/vote/ballot.html.twig
+  s_7ca6170b22c5fe::t_9d01d6a5d8b4d8 159
+  s_7ca6170b22c5fe::t_dcc755461ce777 43,65-66,127,155-158
+web/tests/Vote/MapVoteLinkTest.php
+  s_7ca6170b22c5fe::t_231447827e7d73 9,12,23-41,45
+  s_7ca6170b22c5fe::t_0d2fd4a8ace5a2 11,42-44
+wiki/contributing.md
+  s_7ca6170b22c5fe::t_eac07a8beba7e5 47
+web/assets/styles/page/contribute/vote.css
+  s_7ca6170b22c5fe::t_9d01d6a5d8b4d8 71
+web/templates/profile/show.html.twig
+  s_7ca6170b22c5fe::t_fe6aa9092181e9 315
+web/assets/map/community.js
+  s_7ca6170b22c5fe::t_6b73bb7362f981 15,112-119,130-132,245-247,259,511
+  s_7ca6170b22c5fe::t_b9dcf0c68cb4d4 548
+  s_7ca6170b22c5fe::t_e8192c56160c2e 104-111,120-121,505-510,537-544,549
+  s_7ca6170b22c5fe::t_56f2aa2639646f 122,517-519,536
+web/src/Controller/MapController.php
+  s_7ca6170b22c5fe::t_72d662e129ca8a 58-59
+  s_7ca6170b22c5fe::t_56f2aa2639646f 211,456-472
+  s_7ca6170b22c5fe::t_6b73bb7362f981 57,80,212,533
+  s_7ca6170b22c5fe::t_4597e7407457d4 455
+wiki/curation-and-voting.md
+  s_7ca6170b22c5fe::t_eac07a8beba7e5 62-68
+web/src/Vote/SeasonResults.php
+  s_7ca6170b22c5fe::t_1c7ef4ed172d0b 176
+  s_7ca6170b22c5fe::t_fe6aa9092181e9 87,290
+web/tests/Command/VoteFreezeCommandTest.php
+  s_7ca6170b22c5fe::t_f1490779ce059b 44
+web/src/Account/DataExportService.php
+  s_7ca6170b22c5fe::t_140ff873f7ad17 160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b0ddd8f9e87fb99ca38a4ccee65a4b4b8a1eac0",
+  "prompts": {},
+  "sessions": {
+    "s_7ca6170b22c5fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09596e59-9931-4912-8868-75cdbf36b94f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
