@@ -62,7 +62,7 @@ final class ReleaseNotes
     public const array RELEASES = [
         [
             'version' => '0.9.18-beta',
-            'date' => '2026-12-17',
+            'date' => '2026-12-18',
             'sections' => [
                 'public' => [
                     'changelog.v0918_scout_android',
@@ -71,11 +71,13 @@ final class ReleaseNotes
                     'changelog.v0918_train_rule',
                     'changelog.v0918_station_parking',
                     'changelog.v0918_osm_confirm',
+                    'changelog.v0918_votes_count',
                     'changelog.v0918_icons_zoom',
                     'changelog.v0918_contrast',
                     'changelog.v0918_privacy',
                 ],
                 'rider' => [
+                    'changelog.v0918_vote_reminder',
                     'changelog.v0918_station_form',
                     'changelog.v0918_long_date',
                 ],
@@ -90,9 +92,11 @@ final class ReleaseNotes
                 'changelog.v0918_train_rule' => 'new',
                 'changelog.v0918_station_parking' => 'new',
                 'changelog.v0918_osm_confirm' => 'improved',
+                'changelog.v0918_votes_count' => 'improved',
                 'changelog.v0918_icons_zoom' => 'fixed',
                 'changelog.v0918_contrast' => 'fixed',
                 'changelog.v0918_privacy' => 'improved',
+                'changelog.v0918_vote_reminder' => 'new',
                 'changelog.v0918_station_form' => 'improved',
                 'changelog.v0918_long_date' => 'fixed',
                 'changelog.v0918_curator_countries' => 'new',
