@@ -63,18 +63,18 @@
     {% endif %}
     {# One tap votes for the row in the round open now; a route names its bike on the ballot (route-domain.md §8d). #}
     {% if vote and r.onMap and r.id %}
-      {% if (vote.cat ~ ':' ~ r.id) in vote.mine %}
-        <a class="vt is-voted" href="{{ path('vote', {cat: vote.cat, region: vote.region}) }}">✓ {{ 'best.voted'|trans }}</a>
+      {% if (vote.category ~ ':' ~ r.id) in vote.mine %}
+        <a class="vt is-voted" href="{{ path('vote', {cat: vote.category, region: vote.region}) }}">✓ {{ 'best.voted'|trans }}</a>
       {% elseif vote.signed and r.letter != 'R' %}
         <form class="vt" method="post" action="{{ path('vote') }}">
           <input type="hidden" name="_token" value="{{ csrf_token('season-ballot') }}">
-          <input type="hidden" name="cat" value="{{ vote.cat }}">
+          <input type="hidden" name="cat" value="{{ vote.category }}">
           <input type="hidden" name="id" value="{{ r.id }}">
           <input type="hidden" name="region" value="{{ vote.region }}">
           <button name="do" value="cast">▲ {{ 'best.vote_row'|trans }}</button>
         </form>
       {% else %}
-        <a class="vt" href="{{ path('vote', {cat: vote.cat, pick: r.id}) }}">▲ {{ 'best.vote_row'|trans }}</a>
+        <a class="vt" href="{{ path('vote', {cat: vote.category, pick: r.id}) }}">▲ {{ 'best.vote_row'|trans }}</a>
       {% endif %}
     {% endif %}
     {# On the winners too (owner 2026-09-13). No vote or voter number is shown
@@ -237,7 +237,7 @@
     <div class="regions">
       {% for r in regions.ranked %}
         {% set mine = r.slug in home_regions %}
-        {% set vote = rounds ? {cat: category.value, region: r.slug, mine: my_votes, signed: app.user is not null} : null %}
+        {% set vote = rounds ? {category: category.value, region: r.slug, mine: my_votes, signed: app.user is not null} : null %}
         <section class="rgroup{{ mine ? ' home' }}" id="r-{{ r.slug }}">
           <h2><a href="{{ path('region_detail', {slug: r.slug}) }}">{{ r.name }}</a>{% if mine %} <small class="home-chip">{{ 'best.your_region'|trans }}</small>{% endif %}
             {%- if r.result and not r.result.ranked %} <small class="nr-chip">{{ 'best.no_ranking'|trans }}</small>{% endif %}</h2>
