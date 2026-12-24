@@ -5,11 +5,14 @@ a recorded seam returning the exit code each test scripts."""
 import contextlib
 import os
 
+import psycopg
 import pytest
 
-from coverage import dispatch
+from coverage import dispatch, run
 from coverage.load import ensure_schema
 from coverage.tracker import RunTracker
+
+_real_connect = psycopg.connect
 
 
 @pytest.fixture()
@@ -310,3 +313,92 @@ def test_a_line_extract_that_records_its_own_step_is_not_recorded_twice(db, nigh
         "SELECT step, count(*), min(detail) FROM coverage_run_step WHERE region = 'a' "
         "AND step IN ('routes_extract', 'surface_extract') GROUP BY step ORDER BY step").fetchall()
     assert rows == [("routes_extract", 1, "from the line run"), ("surface_extract", 1, "from the line run")]
+
+
+@pytest.fixture()
+def restart_database(db, monkeypatch):
+    """Real sessions for the code under test, and a call that ends them all, as a Postgres restart does."""
+    pids: list[int] = []
+
+    def recording_connect(dsn, **kwargs):
+        conn = _real_connect(dsn, options="-c search_path=coverage_pytest,public", **kwargs)
+        pids.append(conn.info.backend_pid)
+        return conn
+
+    def restart():
+        for pid in pids:
+            db.execute("SELECT pg_terminate_backend(%s, 5000)", (pid,))
+        db.commit()
+
+    db.commit()   # an open transaction here would block the real sessions
+    monkeypatch.setattr(psycopg, "connect", recording_connect)
+    return restart
+
+
+@pytest.mark.parametrize("during", ["--load-only", "--extract-only", "--roadpieces"])
+def test_a_database_restart_during_a_long_pass_does_not_lose_the_run(
+        night, db, restart_database, monkeypatch, during):
+    calls, _ = night
+    monkeypatch.setenv("COVERAGE_REGIONS", "a,b")
+    real = dispatch.run_main
+
+    def restarting_run_main(argv):
+        if during in argv:
+            restart_database()
+        return real(argv)
+
+    monkeypatch.setattr(dispatch, "run_main", restarting_run_main)
+    assert dispatch.main() == 0
+    assert _loads(calls) == ["a", "b"]
+    assert _run_status(db) == ("ok", 2, None)
+
+
+def test_the_dispatcher_waits_for_a_database_that_is_still_starting(db, night, monkeypatch):
+    monkeypatch.setenv("COVERAGE_REGIONS", "a")
+    refusals = iter([True, True])
+    waits: list[float] = []
+
+    def starting_connect(dsn):
+        if next(refusals, False):
+            raise psycopg.OperationalError("the database system is starting up")
+        return contextlib.nullcontext(db)
+
+    monkeypatch.setattr(dispatch.psycopg, "connect", starting_connect)
+    monkeypatch.setattr(dispatch.time, "sleep", waits.append)
+    assert dispatch.main() == 0
+    assert len(waits) == 2
+    assert _run_status(db) == ("ok", 1, None)
+
+
+def test_the_dispatcher_gives_up_on_a_database_that_stays_down(night, monkeypatch):
+    waits: list[float] = []
+
+    def refusing_connect(dsn):
+        raise psycopg.OperationalError("connection refused")
+
+    monkeypatch.setattr(dispatch.psycopg, "connect", refusing_connect)
+    monkeypatch.setattr(dispatch.time, "sleep", waits.append)
+    with pytest.raises(psycopg.OperationalError, match="connection refused"):
+        dispatch.main()
+    assert 30 <= sum(waits) <= 300
+
+
+def test_a_line_run_that_loses_its_lock_session_still_succeeds(restart_database, monkeypatch, capsys):
+    """The tiles are live by then: only the unlock meets the dead session."""
+    def published(*args, **kwargs):
+        restart_database()
+        return 0
+
+    monkeypatch.setattr(run, "_roadpieces_pass", published)
+    assert run._run_roadpieces(["a"], None, None) == 0
+    assert "[roadpieces] the run lock's session was lost" in capsys.readouterr().err
+
+
+def test_a_lost_lock_session_does_not_hide_the_error_of_the_line_run(restart_database, monkeypatch):
+    def failing(*args, **kwargs):
+        restart_database()
+        raise RuntimeError("tippecanoe died")
+
+    monkeypatch.setattr(run, "_roadpieces_pass", failing)
+    with pytest.raises(RuntimeError, match="tippecanoe died"):
+        run._run_roadpieces(["a"], None, None)

@@ -644,6 +644,12 @@ non-zero (2 when another run of its family holds the run lock), is logged and
 marks the night's publish failed; the remaining passes still run and the
 dispatcher's run row is always finished.
 
+The dispatcher holds no database session while a pass runs: it opens a short
+one for each read or write and waits up to two minutes for a Postgres that is
+restarting. A line run whose lock session is lost during the build still
+publishes and exits by its own result, because Postgres frees the lock with
+the session.
+
 ## 4. Tile artifact contract
 
 Thin tiles: enough to draw markers and run map-side filters; everything else

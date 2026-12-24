@@ -315,7 +315,11 @@ def _line_run_lock(family: str):
             yield got
         finally:
             if got:
-                conn.execute("SELECT pg_advisory_unlock(%s)", (key,))
+                try:
+                    conn.execute("SELECT pg_advisory_unlock(%s)", (key,))
+                except psycopg.OperationalError as exc:
+                    # Postgres freed the lock with the session.
+                    print(f"[{family}] the run lock's session was lost: {exc}", file=sys.stderr)
 
 
 def _complete_countries(regions: list[str], onboarded: dict[str, tuple[str, ...]]) -> dict[str, list[str]]:

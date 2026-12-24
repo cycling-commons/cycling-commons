@@ -28,6 +28,10 @@ from .tracker import RunTracker
 # on its OWN connection per call, so this connection never touches the lock.
 run_main = _run.main
 
+# How long a session waits for Postgres to come back from a restart or a reboot.
+_CONNECT_TRIES = 13
+_CONNECT_WAIT_S = 10
+
 _NEVER = datetime.min.replace(tzinfo=timezone.utc)
 
 
@@ -78,6 +82,33 @@ def _offline():
             os.environ["COVERAGE_PBF_OFFLINE"] = old
 
 
+@contextlib.contextmanager
+def _session(dsn: str):
+    """A short session, so a Postgres restart during a long pass meets none of ours."""
+    for left in reversed(range(_CONNECT_TRIES)):
+        try:
+            opened = psycopg.connect(dsn)
+            break
+        except psycopg.OperationalError as exc:
+            if not left:
+                raise
+            print(f"[dispatch] database not reachable, next try in {_CONNECT_WAIT_S} s: {exc}", file=sys.stderr)
+            time.sleep(_CONNECT_WAIT_S)
+    with opened as conn:
+        conn.autocommit = True
+        apply_session_budget(conn)
+        yield conn
+
+
+@contextlib.contextmanager
+def _tracked(dsn: str, run_id: int):
+    """The night's own run row, on a short session."""
+    with _session(dsn) as conn:
+        tracker = RunTracker(conn)
+        tracker.reopen(run_id)
+        yield tracker
+
+
 def main(argv=None) -> int:
     budget_s = 60 * float(os.environ.get("COVERAGE_BUDGET_MIN", "240"))
     max_regions = int(os.environ.get("COVERAGE_MAX_REGIONS", "6"))
@@ -85,92 +116,91 @@ def main(argv=None) -> int:
     started = time.monotonic()
     loaded: list[str] = []
     failed: list[str] = []
-    with psycopg.connect(dsn) as conn:
-        conn.autocommit = True
-        apply_session_budget(conn)
+    with _session(dsn) as conn:
         ensure_schema(conn)
         universe = env_regions() or onboarded(conn)
-        tracker = RunTracker(conn)
-        run_id = tracker.start("dispatcher", len(universe))
+        run_id = RunTracker(conn).start("dispatcher", len(universe))
         order = order_by_staleness(conn, universe)
-        print(f"[dispatch] run {run_id}: budget {_dur(budget_s)}, cap {max_regions}, "
-              f"{len(order)} regions, stalest first: {', '.join(order[:max_regions])}")
-        attempts = 0
-        for region in order:
-            if attempts >= max_regions:
-                print(f"[dispatch] cap of {max_regions} regions reached, "
-                      f"{len(order) - attempts} left for tomorrow")
-                break
+    print(f"[dispatch] run {run_id}: budget {_dur(budget_s)}, cap {max_regions}, "
+          f"{len(order)} regions, stalest first: {', '.join(order[:max_regions])}")
+    attempts = 0
+    for region in order:
+        if attempts >= max_regions:
+            print(f"[dispatch] cap of {max_regions} regions reached, "
+                  f"{len(order) - attempts} left for tomorrow")
+            break
+        with _session(dsn) as conn:
             estimate = estimate_seconds(conn, region)
-            elapsed = time.monotonic() - started
-            if attempts and elapsed + estimate > budget_s:
-                print(f"[dispatch] {region}: estimate {_dur(estimate)} does not fit the "
-                      f"{_dur(budget_s - elapsed)} left, stopping")
-                break
-            attempts += 1
-            print(f"[dispatch] {region}: loading (estimate "
-                  f"{_dur(estimate) if estimate else 'unknown'}, elapsed {_dur(elapsed)})")
-            rc = _call(region, ["--load-only", "--regions", region,
-                                "--run-id", str(run_id), "--trigger", "dispatcher"])
-            if rc == 0:
-                loaded.append(region)
-                # The PBF this load just fetched feeds the line extracts too, so the
-                # expensive pass runs once per region per night, and offline.
-                for family in ("--routes", "--surface", "--roadpieces"):
-                    step = family.lstrip("-") + "_extract"
-                    t0 = time.monotonic()
-                    with _offline():
-                        erc = _call(f"{region} {family} extract",
-                                    [family, "--extract-only", "--regions", region, "--run-id", str(run_id)])
-                    # The line run records its own step on this run; only one that
-                    # died before it could is recorded here, so none goes missing.
+        elapsed = time.monotonic() - started
+        if attempts and elapsed + estimate > budget_s:
+            print(f"[dispatch] {region}: estimate {_dur(estimate)} does not fit the "
+                  f"{_dur(budget_s - elapsed)} left, stopping")
+            break
+        attempts += 1
+        print(f"[dispatch] {region}: loading (estimate "
+              f"{_dur(estimate) if estimate else 'unknown'}, elapsed {_dur(elapsed)})")
+        rc = _call(region, ["--load-only", "--regions", region,
+                            "--run-id", str(run_id), "--trigger", "dispatcher"])
+        if rc == 0:
+            loaded.append(region)
+            # The PBF this load just fetched feeds the line extracts too, so the
+            # expensive pass runs once per region per night, and offline.
+            for family in ("--routes", "--surface", "--roadpieces"):
+                step = family.lstrip("-") + "_extract"
+                t0 = time.monotonic()
+                with _offline():
+                    erc = _call(f"{region} {family} extract",
+                                [family, "--extract-only", "--regions", region, "--run-id", str(run_id)])
+                # The line run records its own step on this run; only one that
+                # died before it could is recorded here, so none goes missing.
+                seconds = time.monotonic() - t0
+                with _tracked(dsn, run_id) as tracker:
                     if not tracker.has_step(region, step):
-                        tracker.record(region, step, time.monotonic() - t0,
+                        tracker.record(region, step, seconds,
                                        status="ok" if erc == 0 else "failed",
                                        detail=None if erc == 0 else f"rc {erc}")
-                    if erc != 0 and region not in failed:
-                        failed.append(region)
-            elif rc == 2:
-                print(f"[dispatch] {region}: another coverage run holds the lock, "
-                      "aborting tonight", file=sys.stderr)
+                if erc != 0 and region not in failed:
+                    failed.append(region)
+        elif rc == 2:
+            print(f"[dispatch] {region}: another coverage run holds the lock, "
+                  "aborting tonight", file=sys.stderr)
+            with _tracked(dsn, run_id) as tracker:
                 tracker.finish("failed", len(loaded))
-                return 2
-            else:
-                failed.append(region)
-                print(f"[dispatch] {region}: FAILED (rc {rc}), continuing", file=sys.stderr)
-        publish_failed = False
-        if loaded:
-            print(f"[dispatch] {len(loaded)} region(s) loaded, publishing the tiles")
-            rc = _call("--tiles-only", ["--tiles-only", "--regions", ",".join(universe), "--run-id", str(run_id)])
-            publish_failed = rc != 0
-            if publish_failed:
-                print(f"[dispatch] publish FAILED (rc {rc})", file=sys.stderr)
-            with _offline():
-                for family in ("--routes", "--surface", "--roadpieces"):
-                    rc = _call(family, [family, "--regions", ",".join(universe), "--run-id", str(run_id)])
-                    if rc == 2:
-                        print(f"[dispatch] {family}: another {family} run holds its run lock, "
-                              "not published tonight", file=sys.stderr)
-                    elif rc != 0:
-                        print(f"[dispatch] {family} publish FAILED (rc {rc})", file=sys.stderr)
-                    if rc != 0:
-                        publish_failed = True
+            return 2
         else:
-            print("[dispatch] nothing loaded, not publishing")
+            failed.append(region)
+            print(f"[dispatch] {region}: FAILED (rc {rc}), continuing", file=sys.stderr)
+    publish_failed = False
+    if loaded:
+        print(f"[dispatch] {len(loaded)} region(s) loaded, publishing the tiles")
+        rc = _call("--tiles-only", ["--tiles-only", "--regions", ",".join(universe), "--run-id", str(run_id)])
+        publish_failed = rc != 0
+        if publish_failed:
+            print(f"[dispatch] publish FAILED (rc {rc})", file=sys.stderr)
+        with _offline():
+            for family in ("--routes", "--surface", "--roadpieces"):
+                rc = _call(family, [family, "--regions", ",".join(universe), "--run-id", str(run_id)])
+                if rc == 2:
+                    print(f"[dispatch] {family}: another {family} run holds its run lock, "
+                          "not published tonight", file=sys.stderr)
+                elif rc != 0:
+                    print(f"[dispatch] {family} publish FAILED (rc {rc})", file=sys.stderr)
+                if rc != 0:
+                    publish_failed = True
+    else:
+        print("[dispatch] nothing loaded, not publishing")
+    status = ("partial" if loaded else "failed") if failed or publish_failed else "ok"
+    with _tracked(dsn, run_id) as tracker:
         # What run.main's upload step left in its detail: the countries it
         # rebuilt this run (comma-separated), or none when nothing changed.
-        rebuilt = conn.execute(
+        rebuilt = tracker.conn.execute(
             "SELECT detail FROM coverage_run_step WHERE run_id = %s AND step = 'upload' "
             "AND status = 'ok' ORDER BY started_at DESC LIMIT 1",
             (run_id,),
         ).fetchone()
-        if failed or publish_failed:
-            status = "partial" if loaded else "failed"
-        else:
-            status = "ok"
         tracker.finish(status, len(loaded), rebuilt[0] if rebuilt else None)
-        print(f"[dispatch] {status}: {len(loaded)} loaded, {len(failed)} failed, "
-              f"total {_dur(time.monotonic() - started)}")
+    print(f"[dispatch] {status}: {len(loaded)} loaded, {len(failed)} failed, "
+          f"total {_dur(time.monotonic() - started)}")
     return 1 if failed or publish_failed else 0
 
 
