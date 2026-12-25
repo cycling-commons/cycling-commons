@@ -32,6 +32,15 @@ final class TrainBikeRulesTest extends TestCase
         self::assertSame('be_sncb', TrainBikeRules::forPoint('F', 'BE', $train + ['operator' => 'Arriva'])['id'] ?? null);
     }
 
+    public function testCentralAndNorthernStationsTakeTheirCountrysRule(): void
+    {
+        $rules = ['CZ' => 'cz_cd', 'PL' => 'pl_ic', 'HU' => 'hu_mav', 'SE' => 'se_sj', 'DK' => 'dk_dsb', 'NO' => 'no_vy'];
+        foreach ($rules as $cc => $id) {
+            self::assertSame($id, TrainBikeRules::forPoint('F', $cc, ['railway' => 'halt', 'train' => 'yes'])['id'] ?? null, $cc);
+            self::assertSame($id, TrainBikeRules::forCountry($cc)['id'] ?? null, $cc);
+        }
+    }
+
     public function testMetroTramFerryAndUnknownStopsAndCountriesGetNoRule(): void
     {
         $train = ['railway' => 'station', 'train' => 'yes'];

@@ -14,7 +14,8 @@ namespace App\Coverage;
  * `operator` tag names when that company has its own rule. Each rule links the
  * company page that states it; the words are `map.train_rule.<id>` in the
  * translations. Metro, tram and funicular stops get none. Rules checked against
- * the companies' own pages on 2026-12-15.
+ * the companies' own pages on 2026-12-15 (CZ, PL, HU,
+ * SE, DK and NO on 2026-12-25).
  *
  * @api
  */
@@ -37,6 +38,12 @@ final class TrainBikeRules
         'es_renfe' => ['by' => 'Renfe', 'url' => 'https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patines'],
         'pt_cp' => ['by' => 'CP', 'url' => 'https://www.cp.pt/info/en/w/transport-bicycles'],
         'si_sz' => ['by' => 'Slovenske železnice', 'url' => 'https://potniski.sz.si/en/useful-information/take-your-bike-on-the-train/'],
+        'cz_cd' => ['by' => 'České dráhy', 'url' => 'https://www.cd.cz/en/dalsi-sluzby/psi-kola-a-jina-zavazadla/-27973/'],
+        'pl_ic' => ['by' => 'PKP Intercity', 'url' => 'https://www.intercity.pl/pl/site/dla-pasazera/oferty/krajowe/przewoz-rowerow.html'],
+        'hu_mav' => ['by' => 'MÁV', 'url' => 'https://www.mavcsoport.hu/mav-szemelyszallitas/szolgaltatasok/kerekparszallitas/belfold/szallitasi-feltetelek-jegyarak'],
+        'se_sj' => ['by' => 'SJ', 'url' => 'https://www.sj.se/om-sj/regler-och-villkor/bagageregler'],
+        'dk_dsb' => ['by' => 'DSB', 'url' => 'https://www.dsb.dk/en/all-about-the-journey/on-the-train/bike'],
+        'no_vy' => ['by' => 'Vy', 'url' => 'https://www.vy.no/en/travelling-with-vy/on-board-the-train/bikes-on-trains'],
     ];
 
     /**
@@ -59,6 +66,12 @@ final class TrainBikeRules
         'es_renfe' => [null, null],
         'pt_cp' => ['Allowed, free', 'No'],
         'si_sz' => ['Allowed with supplement', 'Yes'],
+        'cz_cd' => ['Allowed with supplement', 'Yes'],
+        'pl_ic' => [null, null],
+        'hu_mav' => ['Allowed with supplement', 'Yes'],
+        'se_sj' => [null, null],
+        'dk_dsb' => [null, null],
+        'no_vy' => ['Allowed with supplement', 'Yes'],
     ];
 
     /** Country code => the rule of its main rail company. Liechtenstein's line is ÖBB's, Monaco's is SNCF's. */
@@ -66,6 +79,7 @@ final class TrainBikeRules
         'NL' => 'nl_ns', 'BE' => 'be_sncb', 'DE' => 'de_db', 'FR' => 'fr_sncf', 'MC' => 'fr_sncf', 'LU' => 'lu_cfl',
         'GB' => 'gb_nr', 'IE' => 'ie_ir', 'CH' => 'ch_sbb', 'AT' => 'at_oebb', 'LI' => 'at_oebb',
         'IT' => 'it_trenitalia', 'ES' => 'es_renfe', 'PT' => 'pt_cp', 'SI' => 'si_sz',
+        'CZ' => 'cz_cd', 'PL' => 'pl_ic', 'HU' => 'hu_mav', 'SE' => 'se_sj', 'DK' => 'dk_dsb', 'NO' => 'no_vy',
     ];
 
     /** Country code => lower-case `operator` fragment => the rule of a company with its own. */

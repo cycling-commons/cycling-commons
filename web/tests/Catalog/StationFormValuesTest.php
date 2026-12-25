@@ -26,6 +26,13 @@ final class StationFormValuesTest extends TestCase
         self::assertSame(['bikesOnBoard' => 'Restricted at peak', 'bikeTicket' => 'Yes'], StationFormValues::of([], 'nl_ns'));
         self::assertSame(['bikesOnBoard' => 'Allowed, free', 'bikeTicket' => 'No'], StationFormValues::of([], 'lu_cfl'));
         self::assertSame([], StationFormValues::of([], 'fr_sncf'), 'a rule that differs by train fills in nothing');
+        foreach (['cz_cd', 'hu_mav', 'no_vy'] as $id) {
+            self::assertSame(['bikesOnBoard' => 'Allowed with supplement', 'bikeTicket' => 'Yes'], StationFormValues::of([], $id), $id);
+        }
+        foreach (['pl_ic', 'se_sj', 'dk_dsb'] as $id) {
+            self::assertArrayHasKey($id, TrainBikeRules::RULES);
+            self::assertSame([], StationFormValues::of([], $id), $id);
+        }
     }
 
     public function testAnOsmAnswerWinsOverTheRuleAsInTheDrawer(): void

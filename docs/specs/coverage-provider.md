@@ -1240,13 +1240,14 @@ Rules:
   Keolis); the station's `operator` alone cannot choose, because it often
   names the station owner (DB InfraGO, SNCF Gares & Connexions) or is missing
   (about 400 of 530 Dutch stations). Rules exist for NL, BE, DE, FR (and MC),
-  LU, GB, IE, CH, AT (and LI), IT, ES, PT and SI, each checked against the
-  company's own page and linked to it; the words are `map.train_rule_<id>` in
+  LU, GB, IE, CH, AT (and LI), IT, ES, PT, SI, CZ, PL, HU, SE, DK and NO, each
+  checked against the company's own page and linked to it; the words are `map.train_rule_<id>` in
   all five languages. The drawer shows the rule under Bikes on board, with a
   "{by} rules" link that opens the company page in a new tab, only when the
   station has no `bicycle` answer of its own. Left out until their companies'
   pages agree: Portugal's Intercidades, the Qbuzz MerwedeLingelijn (no bikes
-  until at least 2027-04-21) and Connexxion.
+  until at least 2027-04-21) and Connexxion. Slovakia has no rule yet: ZSSK's
+  page could not be read on 2026-12-25.
 - **A dock's inherited answer says where it came from.** A ferry dock with no
   `bicycle` tag may carry the answer of its ferry routes (§3); a dock with its
   own tag shows that tag's answer with no source words. `bikeAccess` in
