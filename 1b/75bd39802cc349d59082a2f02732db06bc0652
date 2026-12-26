@@ -1,0 +1,21 @@
+tools/wikimedia/out/region-context.json
+  s_eb9508e18da235::t_83b760f69fbd07 5536-5562,6088-6114,6142-6168,6412-6438,9404-9430,9863-9889,9971-9997,10187-10213
+tools/wikimedia/out/region-population.json
+  s_eb9508e18da235::t_7482ab0b5bf572 1097-1101,1217-1221,1227-1231,1277-1281,1852-1856,1937-1941,1957-1961,1997-2001
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1b75bd39802cc349d59082a2f02732db06bc0652",
+  "prompts": {},
+  "sessions": {
+    "s_eb9508e18da235": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f4d875d-3990-4b93-ac8a-992894b8252f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
