@@ -5533,6 +5533,33 @@
    "url": "https://nl.wikipedia.org/wiki/M%C4%81rupes_novads"
   }
  },
+ "massachusetts": {
+  "de": {
+   "extract": "Massachusetts ist ein Bundesstaat der Vereinigten Staaten von Amerika und Teil von Neuengland.",
+   "title": "Massachusetts",
+   "url": "https://de.wikipedia.org/wiki/Massachusetts"
+  },
+  "en": {
+   "extract": "Massachusetts, officially the Commonwealth of Massachusetts, is a state in the New England region of the Northeastern United States. It borders the Atlantic Ocean and the Gulf of Maine to its east, Connecticut and Rhode Island to its south, New Hampshire and Vermont to its north, and New York to its west. Massachusetts is the seventh-smallest state by land area. With an estimated population of over 7.1 million, it is the most populous state in New England, the 16th-most-populous in the United States, and the third-most densely populated U.S. state after New Jersey and Rhode Island.",
+   "title": "Massachusetts",
+   "url": "https://en.wikipedia.org/wiki/Massachusetts"
+  },
+  "es": {
+   "extract": "Massachusetts o Masachusets, oficialmente Mancomunidad de Massachusetts (en inglés Commonwealth of Massachusetts), es uno de los cincuenta estados que, junto con Washington D. C., forman los Estados Unidos de América. Su capital y ciudad más poblada es Boston.",
+   "title": "Massachusetts",
+   "url": "https://es.wikipedia.org/wiki/Massachusetts"
+  },
+  "fr": {
+   "extract": "Le Massachusetts, officiellement le Commonwealth du Massachusetts, est un État des États-Unis qui fait partie de la région de la Nouvelle-Angleterre, au nord-est des États-Unis. Le Massachusetts partage ses frontières avec le New Hampshire et le Vermont au nord, l'État de New York à l'ouest, le Connecticut et le Rhode Island au sud, et l'océan Atlantique à l'est. La capitale et la métropole de l'État est Boston. Il s'agit de l'un des quatre États des États-Unis à porter le titre de Commonwealth.",
+   "title": "Massachusetts",
+   "url": "https://fr.wikipedia.org/wiki/Massachusetts"
+  },
+  "nl": {
+   "extract": "Massachusetts is een van de staten van de Verenigde Staten en ligt in de regio New England. De bijnaam van de staat is de \"Bay State\" (\"baaistaat\"), naar Massachusetts Bay, het deel van de Atlantische Oceaan voor de kust van Massachusetts. De hoofdstad is Boston.",
+   "title": "Massachusetts",
+   "url": "https://nl.wikipedia.org/wiki/Massachusetts"
+  }
+ },
  "maule": {
   "de": {
    "extract": "Die Region Maule ist die VII. Region Chiles. Sie liegt in Zentralchile und beginnt rund 180 km südlich der Landeshauptstadt Santiago de Chile. Die Südgrenze befindet sich rund 50 km nordöstlich von Concepción, der zweitgrößten Stadt Chiles.",
@@ -6058,6 +6085,33 @@
    "url": "https://nl.wikipedia.org/wiki/Neuch%C3%A2tel_(kanton)"
   }
  },
+ "new-mexico": {
+  "de": {
+   "extract": "New Mexico eingedeutscht bzw. veraltet auch Neu-Mexiko oder Neumexiko ist ein Bundesstaat im Südwesten der Vereinigten Staaten. Der Name stammt von den spanischen Eroberern, die damit das Land westlich und nördlich des Rio Grande bezeichneten. New Mexico wird auch als engl. Land of Enchantment bzw. span. Tierra de Encanto bezeichnet.",
+   "title": "New Mexico",
+   "url": "https://de.wikipedia.org/wiki/New_Mexico"
+  },
+  "en": {
+   "extract": "New Mexico is a landlocked state in the Southwestern region of the United States. It is one of the Mountain States of the southern Rocky Mountains, sharing the Four Corners region with Utah, Colorado, and Arizona. It also borders the state of Texas to the east and southeast, Oklahoma to the northeast, and shares an international border with the Mexican states of Chihuahua and Sonora to the south. New Mexico's largest city is Albuquerque, and its state capital is Santa Fe, the oldest state capital in the U.S.—founded in 1610 as the government seat of Nuevo México in New Spain—and the highest in elevation, at 7,000 feet (2,134 m).",
+   "title": "New Mexico",
+   "url": "https://en.wikipedia.org/wiki/New_Mexico"
+  },
+  "es": {
+   "extract": "Nuevo México es uno de los cincuenta estados que, junto con Washington D. C., forman los Estados Unidos. Su capital es Santa Fe y su ciudad más poblada, Albuquerque.",
+   "title": "Nuevo México",
+   "url": "https://es.wikipedia.org/wiki/Nuevo_M%C3%A9xico"
+  },
+  "fr": {
+   "extract": "Le Nouveau-Mexique est un État du Sud-Ouest des États-Unis, bordé à l'ouest par l'Arizona, au nord par le Colorado, à l'est par le Texas et au sud par les États mexicains de Chihuahua et de Sonora. Faisant partie des quatre États des Four Corners, le Nouveau-Mexique a une superficie de 314 926 km2 et est peuplé de 2 096 829 habitants (2019). Sa forme est proche d'un carré de 550 km de côté. La capitale de l'État est Santa Fe et la plus grande ville est Albuquerque.",
+   "title": "Nouveau-Mexique",
+   "url": "https://fr.wikipedia.org/wiki/Nouveau-Mexique"
+  },
+  "nl": {
+   "extract": "New Mexico is een van de staten van de Verenigde Staten.",
+   "title": "New Mexico",
+   "url": "https://nl.wikipedia.org/wiki/New_Mexico"
+  }
+ },
  "new-south-wales": {
   "de": {
    "extract": "New South Wales [ˈnjuː ˌsaʊθ ˈweɪlz] ist ein Bundesstaat im Südosten Australiens mit Sydney als Hauptstadt. Er grenzt an Victoria im Süden, South Australia im Westen und Queensland im Norden. Im südöstlichen Teil umschließt New South Wales das Australian Capital Territory. Mit rund 8,2 Millionen Einwohnern, knapp einem Drittel der Bevölkerung Australiens, ist er der bevölkerungsreichste Bundesstaat Australiens.",
@@ -6083,6 +6137,33 @@
    "extract": "New South Wales, vaak afgekort tot NSW, is een deelstaat van Australië. De hoofdstad is Sydney, de grootste stad in Oceanië.",
    "title": "New South Wales",
    "url": "https://nl.wikipedia.org/wiki/New_South_Wales"
+  }
+ },
+ "new-york": {
+  "de": {
+   "extract": "New York ist ein Bundesstaat im Nordosten der Vereinigten Staaten von Amerika. Neben New Jersey, Pennsylvania, Delaware und Maryland wird New York den Mittelatlantikstaaten zugerechnet. New York ist mit einer Fläche von 141.299 Quadratkilometern der 27.-größte und mit über 20,2 Millionen Einwohnern nach Kalifornien, Texas und Florida der viertbevölkerungsreichste Bundesstaat der USA.",
+   "title": "New York (Bundesstaat)",
+   "url": "https://de.wikipedia.org/wiki/New_York_(Bundesstaat)"
+  },
+  "en": {
+   "extract": "New York, also called New York State (NYS), is a state located in the Northeastern United States. Bordering New England to its east, Pennsylvania and New Jersey to the south, and Canada to its north, New York extends into both the Atlantic Ocean and the Great Lakes. It is the fourth-most populous state in the United States, with over 19 million residents, and the 27th-largest state by area, with a total area of 54,556 square miles (141,300 km2).",
+   "title": "New York (state)",
+   "url": "https://en.wikipedia.org/wiki/New_York_(state)"
+  },
+  "es": {
+   "extract": "Nueva York es uno de los cincuenta estados que, junto con Washington D. C., forman los Estados Unidos. Su capital es Albany y su ciudad más poblada, la homónima Nueva York.",
+   "title": "Nueva York (estado)",
+   "url": "https://es.wikipedia.org/wiki/Nueva_York_(estado)"
+  },
+  "fr": {
+   "extract": "L'État de New York est un État des États-Unis, le quatrième plus peuplé du pays avec 20 millions d'habitants en 2025. Il se trouve dans le nord-est du pays et a pour capitale la ville d'Albany, située dans le nord-est de l'État. Vers le nord et l'ouest, son territoire s'élargit et partage une longue frontière avec le Canada, dont une grande partie est constituée par les lacs Érié et Ontario. À l'est, il est bordé par le Vermont, le Massachusetts, le Connecticut, tandis qu'au sud, il partage une frontière avec le New Jersey et la Pennsylvanie.",
+   "title": "État de New York",
+   "url": "https://fr.wikipedia.org/wiki/%C3%89tat_de_New_York"
+  },
+  "nl": {
+   "extract": "New York is een van de staten van de Verenigde Staten. De standaardafkorting voor de \"Empire State\", zoals de bijnaam luidt, is NY. De hoofdstad is Albany. De staat behoort tot de Midden-Atlantische en noordoostelijke regio's van de Verenigde Staten en is de op zes na dichtstbevolkte staat van het land. New York deelt zijn grenzen met de staten New Jersey en Pennsylvania in het zuiden en Connecticut, Massachusetts en Vermont in het oosten. De staat heeft ook een maritieme grens met de staat Rhode Island ten oosten van Long Island. Verder grenst New York aan de Canadese provincies Ontario in het westen en Quebec in het noorden. Vaak verwijst men naar de staat met New York State om onderscheid te maken met de gelijknamige stad New York, die dan als New York City wordt aangeduid.",
+   "title": "New York (staat)",
+   "url": "https://nl.wikipedia.org/wiki/New_York_(staat)"
   }
  },
  "new-zealand": {
@@ -6326,6 +6407,33 @@
    "extract": "Norte de Santander is een departement in het noorden van Colombia aan de grens met Venezuela. De hoofdstad van het departement is Cúcuta.",
    "title": "Norte de Santander",
    "url": "https://nl.wikipedia.org/wiki/Norte_de_Santander"
+  }
+ },
+ "north-carolina": {
+  "de": {
+   "extract": "North Carolina ist ein an der Atlantikküste gelegener Bundesstaat im Osten der Vereinigten Staaten von Amerika. Er grenzt im Süden an South Carolina und Georgia, im Westen an Tennessee und im Norden an Virginia. Der Staat lässt sich aufgrund seiner geografischen Lage in drei klimatische Zonen aufteilen, die gemäßigte Küstenregion im Osten, das Piedmontplateau und die kühlere Bergregion der Appalachen. Die Flora und Fauna ist vielfältig und reicht vom flachwurzelnden Bewuchs der Küste und den dort lebenden amerikanischen Alligatoren bis hin zu den von Schwarzbären und Weißwedelhirschen bewohnten Nadelwäldern im Westen.",
+   "title": "North Carolina",
+   "url": "https://de.wikipedia.org/wiki/North_Carolina"
+  },
+  "en": {
+   "extract": "North Carolina is a state in the Southeastern and South Atlantic regions of the United States. It is bordered by Virginia to the north, the Atlantic Ocean to the east, South Carolina to the south, Georgia to the southwest, and Tennessee to the west. The state is the 28th-largest and ninth-most populous of the United States. Along with South Carolina, it makes up the Carolinas region of the East Coast. At the 2020 census, the state had a population of 10,439,388. Raleigh is the state's capital and Charlotte is its most populous and one of the fastest growing cities in the United States. The Charlotte metropolitan area, with an estimated population of 2,883,370 in 2024, is the most populous metropolitan area in North Carolina, the 21st-most populous in the United States, and the largest banking center in the nation after New York City. The Research Triangle, with an estimated population of 2,368,947 in 2023, is the second-most populous combined metropolitan area in the state, 31st-most populous in the United States, and is home to the largest research park in the United States, Research Triangle Park.",
+   "title": "North Carolina",
+   "url": "https://en.wikipedia.org/wiki/North_Carolina"
+  },
+  "es": {
+   "extract": "Carolina del Norte es uno de los cincuenta estados que, junto con Washington D. C., forman los Estados Unidos de América. Su capital es Raleigh y su ciudad más poblada, Charlotte.",
+   "title": "Carolina del Norte",
+   "url": "https://es.wikipedia.org/wiki/Carolina_del_Norte"
+  },
+  "fr": {
+   "extract": "La Caroline du Nord est un État du Sud des États-Unis. Sa capitale est Raleigh, et sa plus grande ville est Charlotte et son agglomération (Metrolina). Avec 9 535 483 habitants en 2010, estimée à 10,8 millions habitants en 2024, sur une superficie de 139 509 km2, l'État est le 9e du pays par sa population et le 28e par sa taille. Longeant l'océan Atlantique à l'est, elle est bordée par la Caroline du Sud et la Géorgie au sud, le Tennessee à l'ouest, et la Virginie au nord. Territoire colonisé et occupé par les Européens dès le XVIe siècle, la Caroline du Nord est l'une des Treize Colonies qui fondèrent les États-Unis d'Amérique. Elle est divisée en cent comtés. En grande partie rurale, elle présente des paysages divers, entre les plateaux du Piedmont, les îles des Outer Banks et le cap Hatteras, et les montagnes Blue Ridge, partie de la chaîne des Appalaches. Le mont Mitchell, point culminant de l'est des États-Unis, se trouve dans l'ouest de l'État.",
+   "title": "Caroline du Nord",
+   "url": "https://fr.wikipedia.org/wiki/Caroline_du_Nord"
+  },
+  "nl": {
+   "extract": "North Carolina is een van de zuidelijke staten van de Verenigde Staten. Het was een van de oorspronkelijke dertien staten die de Unie hebben opgericht en zich hebben vrijgevochten van het Britse koloniale gezag. De staat wordt begrensd door Virginia in het noorden, Tennessee in het westen aan de andere kant van de bergen en Georgia en South Carolina in het zuiden. North Carolina ligt in het oosten aan de kust van de Atlantische Oceaan. De beide Carolina's werden oorspronkelijk vernoemd naar koning Karel I van Engeland. De hoofdstad van North Carolina is Raleigh.",
+   "title": "North Carolina",
+   "url": "https://nl.wikipedia.org/wiki/North_Carolina"
   }
  },
  "north-west": {
@@ -9293,6 +9401,33 @@
    "url": "https://nl.wikipedia.org/wiki/Uri_(kanton)"
   }
  },
+ "utah": {
+  "de": {
+   "extract": "Utah ist ein Bundesstaat der Vereinigten Staaten von Amerika. Die Hauptstadt Utahs ist Salt Lake City. Die Abkürzung ist UT, der Beiname des Staates lautet The Beehive State. Der Beiname erklärt sich daraus, dass die gründenden Mormonen den Bienenkorb als Symbol des Fleißes zum Symbol des Staates bzw. Territoriums machten. Auch die neue Flagge stellt dieses Symbol sehr prominent zur Schau. Weitere Staatssymbole sind die Möwe als Staatsvogel, die Kirsche als Staatsobst, der Allosaurus als Staatsfossil und der Colt M1911 als Staatswaffe. Utah war der erste Bundesstaat, in dem eine Waffe diesen Status bekam.",
+   "title": "Utah",
+   "url": "https://de.wikipedia.org/wiki/Utah"
+  },
+  "en": {
+   "extract": "Utah is a landlocked state in the Mountain West subregion of the Western United States. It is one of the Four Corners states, sharing a border with Arizona, Colorado, and New Mexico. It also borders Wyoming to the northeast, Idaho to the north, and Nevada to the west. In comparison to all the U.S. states and territories, Utah, with a population of just over three million, is the 13th-largest by area, the 30th-most populous, and the 11th-least densely populated. Urban development is mostly concentrated in two regions: the Wasatch Front in the north-central part of the state, which includes the state capital, Salt Lake City, and is home to roughly two-thirds of the population; and Washington County in the southwest, which has approximately 180,000 residents. Most of the western half of Utah lies in the Great Basin.",
+   "title": "Utah",
+   "url": "https://en.wikipedia.org/wiki/Utah"
+  },
+  "es": {
+   "extract": "Utah es uno de los cincuenta estados que, junto con Washington D. C., forman los Estados Unidos de América. Su capital y ciudad más poblada es Salt Lake City.",
+   "title": "Utah",
+   "url": "https://es.wikipedia.org/wiki/Utah"
+  },
+  "fr": {
+   "extract": "L'Utah est un État de l'Ouest des États-Unis. Sa capitale est Salt Lake City, centre d'une zone urbaine où vivent 88 % des 3 205 958 habitants de l'État. L'Utah est connu pour sa grande diversité géologique, avec des montagnes enneigées, des vallées aux fortes rivières et des déserts arides aux formes géologiques spectaculaires. Un des emblèmes de cet État est ainsi une arche naturelle.",
+   "title": "Utah",
+   "url": "https://fr.wikipedia.org/wiki/Utah"
+  },
+  "nl": {
+   "extract": "Utah is een van de staten van de Verenigde Staten. De staat bevindt zich in de Westelijke Verenigde Staten en de hoofdstad is Salt Lake City. De standaardafkorting is UT en de bijnaam is de Beehive State (\"Bijenkorfstaat\"), verwijzend naar de ijver en de onderlinge samenwerking van de inwoners van Utah, de \"Utahns\".",
+   "title": "Utah",
+   "url": "https://nl.wikipedia.org/wiki/Utah"
+  }
+ },
  "utrecht": {
   "de": {
    "extract": "Die Provinz Utrecht mit der Hauptstadt Utrecht ist die kleinste Provinz der Niederlande. Sie liegt relativ zentral in den Niederlanden und macht den östlichen Teil der Randstad aus. Dieses Ballungsgebiet im Westen der Niederlande zählt etwa ein Drittel der Einwohner des Landes. Viele Behörden und Unternehmen haben ihren Sitz in der Randstad. 1. Januar 2026 hatte die Provinz 1.415.322 Einwohner.",
@@ -9725,6 +9860,33 @@
    "url": "https://nl.wikipedia.org/wiki/Ventspils_novads"
   }
  },
+ "vermont": {
+  "de": {
+   "extract": "Vermont ist ein Bundesstaat der Vereinigten Staaten von Amerika und Teil von Neuengland. Die Hauptstadt ist Montpelier.",
+   "title": "Vermont",
+   "url": "https://de.wikipedia.org/wiki/Vermont"
+  },
+  "en": {
+   "extract": "Vermont is a landlocked state in the New England region of the Northeastern United States. It borders Massachusetts to the south, New Hampshire to the east, New York to the west, and the Canadian province of Quebec to the north. According to the most recent U.S. census estimates, the state has an estimated population of 644,663, making it the second-least populated of all U.S. states. It is the nation's sixth-smallest state by total area. The state's capital, Montpelier, is the least populous U.S. state capital. No other U.S. state has a most populous city with fewer residents than Vermont's most populous city, Burlington.",
+   "title": "Vermont",
+   "url": "https://en.wikipedia.org/wiki/Vermont"
+  },
+  "es": {
+   "extract": "Vermont es uno de los cincuenta estados que, junto con el distrito federal de Washington D. C., forman los Estados Unidos de América. Su capital es Montpelier y su ciudad más poblada, Burlington. Está ubicado en la región Noreste del país, división Nueva Inglaterra, limitando al norte con Canadá, al este con el río Connecticut que lo separa de Nuevo Hampshire, al sur con Massachusetts y al oeste con el estado de Nueva York. Con 24 906 km² es el sexto estado menos extenso —después de Nuevo Hampshire, Nueva Jersey, Connecticut, Delaware y Rhode Island, el menos extenso— y con 643 503 habitantes, el segundo menos poblado, por detrás de Wyoming. Fue admitido en la Unión el 4 de marzo de 1791, como el estado número 14.",
+   "title": "Vermont",
+   "url": "https://es.wikipedia.org/wiki/Vermont"
+  },
+  "fr": {
+   "extract": "Le Vermont est un État du nord-est des États-Unis. Sa capitale est Montpelier et sa plus grande ville est Burlington. Il est l'un des plus petits États du pays, tant en superficie qu'en nombre d'habitants. Très rural, son territoire est recouvert à 75 % de forêts dont les montagnes Vertes et seules sept villes dépassent les 10 000 habitants. Seul État de la Nouvelle-Angleterre à ne pas avoir accès à l'océan Atlantique, il est bordé au nord par la province canadienne de Québec, à l'est par le New Hampshire, au sud par le Massachusetts et à l'ouest par l'État de New York. Son climat est de type continental et ses paysages alternent entre les champs agricoles, les prés d’élevage bovin, les vastes forêts verdoyantes, étendues lacustres et montagnes Vertes.",
+   "title": "Vermont",
+   "url": "https://fr.wikipedia.org/wiki/Vermont"
+  },
+  "nl": {
+   "extract": "Vermont is een van de vijftig staten van de Verenigde Staten van Amerika, gelegen in New England in het noordoosten. Het is de op vijf na kleinste staat naar oppervlakte en met 625.000 inwoners de op een na kleinste naar bevolkingsaantal. Na de dertien oorspronkelijke lidstaten is het de veertiende staat die lid werd van de Verenigde Staten van Amerika. De afkorting van de staat is VT.",
+   "title": "Vermont",
+   "url": "https://nl.wikipedia.org/wiki/Vermont"
+  }
+ },
  "vichada": {
   "de": {
    "extract": "Das Departamento del Vichada ist ein Departamento im Osten Kolumbiens. Das damals größtenteils von Tropenwald bedeckte Gebiet wurde 1913 als so genanntes „Kommissariat“ (Comisaría) errichtet und 1991 in den Rang eines Departamento erhoben. Es grenzt im Norden und Osten an Venezuela, im Süden an die Departamentos Guainía und Guaviare, im Westen an Meta und nordwestlich liegen Casanare und Arauca.",
@@ -9804,6 +9966,33 @@
    "extract": "Viljandimaa is een van de vijftien provincies van Estland. Het ligt in het zuiden van het land en grenst aan de provincies Pärnumaa, Järvamaa, Jõgevamaa, Tartumaa en Valgamaa. De provincie had 45.637 inwoners op 1 januari 2023.",
    "title": "Viljandimaa",
    "url": "https://nl.wikipedia.org/wiki/Viljandimaa"
+  }
+ },
+ "virginia": {
+  "de": {
+   "extract": "Virginia, offiziell Commonwealth of Virginia, ist ein Bundesstaat der Vereinigten Staaten von Amerika, der Teile der südatlantischen Küstenebene, des Piedmont und der Südappalachen umfasst. Nach über 150 Jahren als englisch-britische Kolonie erlangte die Colony of Virginia zusammen mit zwölf anderen Kolonien die Unabhängigkeit. 1788 war Virginia der zehnte Staat, der die Verfassung der USA ratifizierte. Während des Amerikanischen Bürgerkriegs spalteten sich die nordwestlichen Bezirke ab und wurden am 20. Juni 1863 zum eigenständigen Bundesstaat West Virginia.",
+   "title": "Virginia",
+   "url": "https://de.wikipedia.org/wiki/Virginia"
+  },
+  "en": {
+   "extract": "Virginia, officially the Commonwealth of Virginia, is a state in the Southeastern and Mid-Atlantic regions of the United States between the Atlantic Coast and the Appalachian Mountains. It borders Kentucky to the west, Tennessee to the south-west, North Carolina to the south, West Virginia to the north-west, and Maryland to the north. The state's capital is Richmond and its most populous city is Virginia Beach. With a population of 8.8 million, it is the 12th-most populous and 15th-most densely populated state. More than one-third of Virginia's population lives in Northern Virginia, which includes the most populous jurisdiction in the state, Fairfax County.",
+   "title": "Virginia",
+   "url": "https://en.wikipedia.org/wiki/Virginia"
+  },
+  "es": {
+   "extract": "Virginia (pronunciación en inglés: /vəɹˈdʒɪnjə/ , oficialmente Mancomunidad de Virginia, es uno de los cincuenta estados que, junto con Washington D. C., forman los Estados Unidos de América. Su capital es Richmond y su ciudad más poblada, Virginia Beach.",
+   "title": "Virginia",
+   "url": "https://es.wikipedia.org/wiki/Virginia"
+  },
+  "fr": {
+   "extract": "La Virginie, officiellement le Commonwealth de Virginie est un État des États-Unis. Il s'agit de l'un des quatre États des États-Unis à porter le titre de Commonwealth. Elle est historiquement rattachée au Sud des États-Unis, et sa capitale est Richmond. Elle est limitrophe, au nord, du Maryland et du district de Columbia, au sud, de la Caroline du Nord et du Tennessee, à l'ouest, du Kentucky et de la Virginie-Occidentale, et est bordée à l'est par la baie de Chesapeake et l'océan Atlantique",
+   "title": "Virginie (États-Unis)",
+   "url": "https://fr.wikipedia.org/wiki/Virginie_(%C3%89tats-Unis)"
+  },
+  "nl": {
+   "extract": "Virginia, officieel het Gemenebest Virginia, is een van de staten van de Verenigde Staten. De naam is een verwijzing naar koningin Elizabeth I van Engeland, The Virgin Queen. Virginia is de oudste van de dertien koloniën die in de 18e eeuw de Verenigde Staten zouden vormen en speelde een belangrijke rol in de vroege geschiedenis van het land. De bijnaam van de staat is \"Old Dominion\". De hoofdstad is Richmond.",
+   "title": "Virginia (staat)",
+   "url": "https://nl.wikipedia.org/wiki/Virginia_(staat)"
   }
  },
  "viroviticko-podravska-zupanija": {
@@ -9993,6 +10182,33 @@
    "extract": "Wallonië is de zuidelijke deelstaat van België en is in hoofdzaak Franstalig. De inwoners worden Walen genoemd. Wallonië beslaat met 16.901 km² in oppervlakte ruim de helft van het land. Het is met 3.713.450 inwoners – iets minder dan één derde van de Belgische bevolking – aanzienlijk dunner bevolkt dan Vlaanderen, het noordelijke deel van België. De inwoners zijn overwegend Franstalig, met als streektalen Waals en Picardisch, in het uiterste oosten spreekt men echter Duits.",
    "title": "Wallonië",
    "url": "https://nl.wikipedia.org/wiki/Walloni%C3%AB"
+  }
+ },
+ "washington": {
+  "de": {
+   "extract": "Washington ist ein Bundesstaat der Vereinigten Staaten von Amerika. Er liegt im Nordwesten der USA an der Küste des Pazifischen Ozeans, nördlich von Oregon, westlich von Idaho und südlich von British Columbia in Kanada.",
+   "title": "Washington (Bundesstaat)",
+   "url": "https://de.wikipedia.org/wiki/Washington_(Bundesstaat)"
+  },
+  "en": {
+   "extract": "Washington is a state in the Pacific Northwest region of the United States. It is commonly referred to as Washington state to distinguish it from the national capital; both are named after George Washington, a U.S. Founding Father and the first U.S. president. Washington borders the Pacific Ocean to the west, Oregon to the south, and Idaho to the east; it shares an international border with the Canadian province of British Columbia to the north. Olympia is the state capital, and the state's most populous city is Seattle.",
+   "title": "Washington (state)",
+   "url": "https://en.wikipedia.org/wiki/Washington_(state)"
+  },
+  "es": {
+   "extract": "Washington, también llamado estado de Washington para diferenciarlo de Washington D. C., es uno de los cincuenta estados que, junto con el Distrito de Columbia, forman los Estados Unidos. Su capital es Olympia y su ciudad más poblada, Seattle. Está ubicado en la región Oeste del país, división Pacífico, limitando al norte con Canadá, al este con Idaho, al sur con Oregón y al oeste con el océano Pacífico. Fue admitido en la Unión el 11 de noviembre de 1889, como el estado número 42.",
+   "title": "Washington (estado)",
+   "url": "https://es.wikipedia.org/wiki/Washington_(estado)"
+  },
+  "fr": {
+   "extract": "Le Washington, plus couramment nommé sous la locution « État de Washington » pour le distinguer de la ville de Washington, est un État de l'Ouest des États-Unis. Il est situé à l'extrême nord-ouest des États-Unis contigus, il est bordé par les États américains de l'Idaho à l'est et de l'Oregon au sud, par le Canada (Colombie-Britannique) au nord et par l'océan Pacifique à l'ouest.",
+   "title": "Washington (État)",
+   "url": "https://fr.wikipedia.org/wiki/Washington_(%C3%89tat)"
+  },
+  "nl": {
+   "extract": "Washington is een van de staten van de Verenigde Staten, gelegen in de Pacific Northwest. De staat wordt gevormd door het overblijvend westelijke deel van het vroegere Washingtonterritorium. Het gebied werd toegelaten tot de Unie als de 42e staat in 1889. Het United States Census Bureau schatte het inwonersaantal in 2025 op 7.958.180. De standaardafkorting voor de \"Evergreen State\", zoals de bijnaam luidt, is WA. De hoofdstad is Olympia, de grootste stad is Seattle.",
+   "title": "Washington (staat)",
+   "url": "https://nl.wikipedia.org/wiki/Washington_(staat)"
   }
  },
  "wellington": {
