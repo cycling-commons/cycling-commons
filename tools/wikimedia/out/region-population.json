@@ -9,15 +9,30 @@
   "qid": "Q1284",
   "year": 2019
  },
+ "adazu-novads": {
+  "population": 24141,
+  "qid": "Q97233421",
+  "year": 2026
+ },
  "aichi": {
   "population": 7521192,
   "qid": "Q80434",
   "year": 2021
  },
+ "aizkraukles-novads": {
+  "population": 27825,
+  "qid": "Q97229842",
+  "year": 2026
+ },
  "akita": {
   "population": 946380,
   "qid": "Q81863",
   "year": 2021
+ },
+ "aluksnes-novads": {
+  "population": 12894,
+  "qid": "Q3393445",
+  "year": 2026
  },
  "amajyaruguru": {
   "population": 2038511,
@@ -89,10 +104,20 @@
   "qid": "Q230882",
   "year": 2020
  },
+ "attica": {
+  "population": 3814064,
+  "qid": "Q758056",
+  "year": 2021
+ },
  "auckland": {
   "population": 1816000,
   "qid": "Q726917",
   "year": 2025
+ },
+ "augsdaugavas-novads": {
+  "population": 23443,
+  "qid": "Q97230083",
+  "year": 2026
  },
  "australia": {
   "population": 27614411,
@@ -119,6 +144,11 @@
   "qid": "Q985",
   "year": 2022
  },
+ "balvu-novads": {
+  "population": 17163,
+  "qid": "Q97230143",
+  "year": 2026
+ },
  "basel-landschaft": {
   "population": 298837,
   "qid": "Q12146",
@@ -133,6 +163,11 @@
   "population": 547579,
   "qid": "Q1452",
   "year": 2020
+ },
+ "bauskas-novads": {
+  "population": 40006,
+  "qid": "Q97230156",
+  "year": 2026
  },
  "bay-of-plenty": {
   "population": 351500,
@@ -163,6 +198,11 @@
   "population": 1613059,
   "qid": "Q2170",
   "year": 2024
+ },
+ "bjelovarsko-bilogorska-zupanija": {
+  "population": 119764,
+  "qid": "Q58060",
+  "year": 2011
  },
  "bogota": {
   "population": 8034649,
@@ -203,6 +243,11 @@
   "population": 5000879,
   "qid": "Q1973",
   "year": 2021
+ },
+ "brodsko-posavska-zupanija": {
+  "population": 158575,
+  "qid": "Q58129",
+  "year": 2011
  },
  "brussels": {
   "population": 1255795,
@@ -289,6 +334,16 @@
   "qid": "Q187402",
   "year": 2011
  },
+ "central-greece": {
+  "population": 508254,
+  "qid": "Q199580",
+  "year": 2021
+ },
+ "central-macedonia": {
+  "population": 1795669,
+  "qid": "Q17152",
+  "year": 2021
+ },
  "centre-val-de-loire": {
   "population": 2587031,
   "qid": "Q13947",
@@ -298,6 +353,11 @@
   "population": 1295387,
   "qid": "Q234916",
   "year": 2020
+ },
+ "cesu-novads": {
+  "population": 40963,
+  "qid": "Q97230394",
+  "year": 2026
  },
  "ceuta": {
   "population": 83595,
@@ -359,10 +419,35 @@
   "qid": "Q14112",
   "year": 2023
  },
+ "crete": {
+  "population": 624408,
+  "qid": "Q1267522",
+  "year": 2021
+ },
+ "croatia": {
+  "population": 3871833,
+  "qid": "Q224",
+  "year": 2021
+ },
  "cundinamarca": {
   "population": 3242999,
   "qid": "Q232564",
   "year": 2020
+ },
+ "daugavpils": {
+  "population": 77486,
+  "qid": "Q80021",
+  "year": 2026
+ },
+ "dienvidkurzemes-novads": {
+  "population": 32450,
+  "qid": "Q97230452",
+  "year": 2026
+ },
+ "dobeles-novads": {
+  "population": 27100,
+  "qid": "Q97230466",
+  "year": 2026
  },
  "drenthe": {
   "population": 491792,
@@ -374,10 +459,20 @@
   "qid": "Q173500",
   "year": 2011
  },
+ "dubrovacko-neretvanska-zupanija": {
+  "population": 115862,
+  "qid": "Q58289",
+  "year": 2021
+ },
  "eastern-cape": {
   "population": 7230204,
   "qid": "Q130840",
   "year": 2022
+ },
+ "eastern-macedonia-and-thrace": {
+  "population": 562201,
+  "qid": "Q171314",
+  "year": 2021
  },
  "ehime": {
   "population": 1321580,
@@ -394,10 +489,40 @@
   "qid": "Q21",
   "year": 2022
  },
+ "epirus": {
+  "population": 319991,
+  "qid": "Q180484",
+  "year": 2021
+ },
+ "estonia": {
+  "population": 1369995,
+  "qid": "Q191",
+  "year": 2025
+ },
+ "etela-karjala": {
+  "population": 124238,
+  "qid": "Q5691",
+  "year": 2025
+ },
+ "etela-pohjanmaa": {
+  "population": 189474,
+  "qid": "Q5692",
+  "year": 2025
+ },
+ "etela-savo": {
+  "population": 128144,
+  "qid": "Q5693",
+  "year": 2025
+ },
  "extremadura": {
   "population": 1052790,
   "qid": "Q5777",
   "year": 2024
+ },
+ "finland": {
+  "population": 5652881,
+  "qid": "Q33",
+  "year": 2025
  },
  "flanders": {
   "population": 6864766,
@@ -494,6 +619,11 @@
   "qid": "Q11922",
   "year": 2024
  },
+ "grad-zagreb": {
+  "population": 767131,
+  "qid": "Q1435",
+  "year": 2021
+ },
  "grand-est": {
   "population": 5563378,
   "qid": "Q18677983",
@@ -503,6 +633,11 @@
   "population": 204888,
   "qid": "Q11925",
   "year": 2024
+ },
+ "greece": {
+  "population": 10482487,
+  "qid": "Q41",
+  "year": 2021
  },
  "groningen": {
   "population": 582728,
@@ -519,6 +654,11 @@
   "qid": "Q272885",
   "year": 2018
  },
+ "gulbenes-novads": {
+  "population": 18215,
+  "qid": "Q209187",
+  "year": 2026
+ },
  "gunma": {
   "population": 1934920,
   "qid": "Q129499",
@@ -528,6 +668,11 @@
   "population": 1869473,
   "qid": "Q1055",
   "year": 2025
+ },
+ "harju-maakond": {
+  "population": 646315,
+  "qid": "Q180200",
+  "year": 2024
  },
  "hauts-de-france": {
   "population": 5992194,
@@ -543,6 +688,11 @@
   "population": 6207278,
   "qid": "Q1199",
   "year": 2022
+ },
+ "hiiu-maakond": {
+  "population": 8418,
+  "qid": "Q1466462",
+  "year": 2024
  },
  "hiroshima": {
   "population": 2790804,
@@ -579,6 +729,11 @@
   "qid": "Q737354",
   "year": 2022
  },
+ "ida-viru-maakond": {
+  "population": 133358,
+  "qid": "Q189963",
+  "year": 2023
+ },
  "ile-de-france": {
   "population": 12463067,
   "qid": "Q13917",
@@ -589,6 +744,11 @@
   "qid": "Q5765",
   "year": 2024
  },
+ "ioanian-islands": {
+  "population": 204532,
+  "qid": "Q1147674",
+  "year": 2021
+ },
  "ireland": {
   "population": 5149139,
   "qid": "Q27",
@@ -598,6 +758,11 @@
   "population": 1132497,
   "qid": "Q131281",
   "year": 2020
+ },
+ "istarska-zupanija": {
+  "population": 195237,
+  "qid": "Q58268",
+  "year": 2021
  },
  "italy": {
   "population": 58850717,
@@ -614,10 +779,40 @@
   "qid": "Q17",
   "year": 2024
  },
+ "jarva-maakond": {
+  "population": 30072,
+  "qid": "Q188068",
+  "year": 2023
+ },
+ "jekabpils-novads": {
+  "population": 38134,
+  "qid": "Q97231194",
+  "year": 2026
+ },
+ "jelgava": {
+  "population": 54408,
+  "qid": "Q179830",
+  "year": 2026
+ },
+ "jelgavas-novads": {
+  "population": 31718,
+  "qid": "Q97231093",
+  "year": 2026
+ },
+ "jogeva-maakond": {
+  "population": 27739,
+  "qid": "Q189974",
+  "year": 2023
+ },
  "jura": {
   "population": 74548,
   "qid": "Q12755",
   "year": 2024
+ },
+ "jurmala": {
+  "population": 52926,
+  "qid": "Q178382",
+  "year": 2026
  },
  "kagawa": {
   "population": 949358,
@@ -629,15 +824,45 @@
   "qid": "Q15701",
   "year": 2021
  },
+ "kainuu": {
+  "population": 69193,
+  "qid": "Q5694",
+  "year": 2025
+ },
  "kanagawa": {
   "population": 9216009,
   "qid": "Q127513",
   "year": 2020
  },
+ "kanta-hame": {
+  "population": 168957,
+  "qid": "Q5695",
+  "year": 2025
+ },
+ "karlovacka-zupanija": {
+  "population": 128899,
+  "qid": "Q57071",
+  "year": 2011
+ },
+ "kekavas-novads": {
+  "population": 31668,
+  "qid": "Q97233440",
+  "year": 2026
+ },
  "kerry": {
   "population": 147707,
   "qid": "Q184469",
   "year": 2016
+ },
+ "keski-pohjanmaa": {
+  "population": 67498,
+  "qid": "Q5696",
+  "year": 2025
+ },
+ "keski-suomi": {
+  "population": 273731,
+  "qid": "Q5697",
+  "year": 2025
  },
  "kigali": {
   "population": 1745555,
@@ -659,6 +884,26 @@
   "qid": "Q134093",
   "year": 2021
  },
+ "koprivnicko-krizevacka-zupanija": {
+  "population": 115584,
+  "qid": "Q58026",
+  "year": 2011
+ },
+ "krapinsko-zagorska-zupanija": {
+  "population": 120702,
+  "qid": "Q57056",
+  "year": 2021
+ },
+ "kraslavas-novads": {
+  "population": 19040,
+  "qid": "Q97231555",
+  "year": 2026
+ },
+ "kuldigas-novads": {
+  "population": 26386,
+  "qid": "Q97231583",
+  "year": 2026
+ },
  "kumamoto": {
   "population": 1732644,
   "qid": "Q130308",
@@ -668,6 +913,11 @@
   "population": 12423907,
   "qid": "Q81725",
   "year": 2022
+ },
+ "kymenlaakso": {
+  "population": 156198,
+  "qid": "Q5698",
+  "year": 2025
  },
  "kyoto": {
   "population": 2563192,
@@ -689,10 +939,30 @@
   "qid": "Q5727",
   "year": 2024
  },
+ "laane-maakond": {
+  "population": 20625,
+  "qid": "Q189968",
+  "year": 2024
+ },
+ "laane-viru-maakond": {
+  "population": 59608,
+  "qid": "Q189952",
+  "year": 2023
+ },
  "laois": {
   "population": 67012,
   "qid": "Q55299",
   "year": 2016
+ },
+ "lappi": {
+  "population": 176215,
+  "qid": "Q5700",
+  "year": 2025
+ },
+ "latvia": {
+  "population": 1845096,
+  "qid": "Q211",
+  "year": 2026
  },
  "lazio": {
   "population": 5720536,
@@ -704,10 +974,25 @@
   "qid": "Q107397",
   "year": 2022
  },
+ "licko-senjska-zupanija": {
+  "population": 42748,
+  "qid": "Q58081",
+  "year": 2021
+ },
+ "liepaja": {
+  "population": 66746,
+  "qid": "Q167668",
+  "year": 2026
+ },
  "liguria": {
   "population": 1550640,
   "qid": "Q1256",
   "year": 2019
+ },
+ "limbazu-novads": {
+  "population": 27276,
+  "qid": "Q97231916",
+  "year": 2026
  },
  "limburg-nl": {
   "population": 1120006,
@@ -723,6 +1008,11 @@
   "population": 6572720,
   "qid": "Q134907",
   "year": 2022
+ },
+ "livanu-novads": {
+  "population": 9897,
+  "qid": "Q2277489",
+  "year": 2026
  },
  "lombardia": {
   "population": 10067494,
@@ -749,6 +1039,11 @@
   "qid": "Q183539",
   "year": 2016
  },
+ "ludzas-novads": {
+  "population": 19659,
+  "qid": "Q97231943",
+  "year": 2026
+ },
  "luxembourg": {
   "population": 690959,
   "qid": "Q32",
@@ -758,6 +1053,11 @@
   "population": 432744,
   "qid": "Q12121",
   "year": 2024
+ },
+ "madonas-novads": {
+  "population": 29466,
+  "qid": "Q97231990",
+  "year": 2026
  },
  "madrid": {
   "population": 7001715,
@@ -789,6 +1089,11 @@
   "qid": "Q140083",
   "year": 2025
  },
+ "marupes-novads": {
+  "population": 38132,
+  "qid": "Q97232200",
+  "year": 2026
+ },
  "maule": {
   "population": 1123008,
   "qid": "Q2166",
@@ -808,6 +1113,11 @@
   "population": 1570817,
   "qid": "Q1196",
   "year": 2022
+ },
+ "medimurska-zupanija": {
+  "population": 105250,
+  "qid": "Q58330",
+  "year": 2021
  },
  "melilla": {
   "population": 86780,
@@ -843,6 +1153,11 @@
   "population": 60483,
   "qid": "Q184760",
   "year": 2011
+ },
+ "mount-athos": {
+  "population": 1746,
+  "qid": "Q780149",
+  "year": 2021
  },
  "mpumalanga": {
   "population": 5143324,
@@ -949,6 +1264,11 @@
   "qid": "Q165956",
   "year": 2022
  },
+ "northern-aegean": {
+  "population": 194943,
+  "qid": "Q173620",
+  "year": 2021
+ },
  "northern-cape": {
   "population": 1355946,
   "qid": "Q132418",
@@ -999,6 +1319,11 @@
   "qid": "Q184445",
   "year": 2016
  },
+ "ogres-novads": {
+  "population": 57165,
+  "qid": "Q97232220",
+  "year": 2026
+ },
  "oita": {
   "population": 1121589,
   "qid": "Q133924",
@@ -1014,6 +1339,11 @@
   "qid": "Q766445",
   "year": 2021
  },
+ "olaines-novads": {
+  "population": 21062,
+  "qid": "Q2451375",
+  "year": 2026
+ },
  "oregon": {
   "population": 4237256,
   "qid": "Q824",
@@ -1023,6 +1353,16 @@
   "population": 8826684,
   "qid": "Q122723",
   "year": 2021
+ },
+ "osjecko-baranjska-zupanija": {
+  "population": 305032,
+  "qid": "Q58159",
+  "year": 2011
+ },
+ "osterbotten": {
+  "population": 179555,
+  "qid": "Q5702",
+  "year": 2025
  },
  "otago": {
   "population": 253900,
@@ -1034,20 +1374,75 @@
   "qid": "Q773",
   "year": 2015
  },
+ "paijat-hame": {
+  "population": 204522,
+  "qid": "Q5708",
+  "year": 2025
+ },
  "pais-vasco": {
   "population": 2230452,
   "qid": "Q3995",
   "year": 2024
+ },
+ "parnu-maakond": {
+  "population": 87418,
+  "qid": "Q185036",
+  "year": 2023
  },
  "pays-de-la-loire": {
   "population": 3907156,
   "qid": "Q16994",
   "year": 2023
  },
+ "peloponnese": {
+  "population": 539535,
+  "qid": "Q202484",
+  "year": 2021
+ },
  "piemonte": {
   "population": 4341375,
   "qid": "Q1216",
   "year": 2019
+ },
+ "pirkanmaa": {
+  "population": 548910,
+  "qid": "Q5701",
+  "year": 2025
+ },
+ "pohjois-karjala": {
+  "population": 161418,
+  "qid": "Q5703",
+  "year": 2025
+ },
+ "pohjois-pohjanmaa": {
+  "population": 417939,
+  "qid": "Q5704",
+  "year": 2025
+ },
+ "pohjois-savo": {
+  "population": 248512,
+  "qid": "Q5706",
+  "year": 2025
+ },
+ "polva-maakond": {
+  "population": 24036,
+  "qid": "Q191813",
+  "year": 2023
+ },
+ "pozesko-slavonska-zupanija": {
+  "population": 64084,
+  "qid": "Q58111",
+  "year": 2021
+ },
+ "preilu-novads": {
+  "population": 15238,
+  "qid": "Q97232413",
+  "year": 2026
+ },
+ "primorsko-goranska-zupanija": {
+  "population": 265419,
+  "qid": "Q58071",
+  "year": 2021
  },
  "provence-alpes-cote-d-azur": {
   "population": 5218960,
@@ -1079,20 +1474,45 @@
   "qid": "Q13995",
   "year": 2020
  },
+ "rapla-maakond": {
+  "population": 34038,
+  "qid": "Q192352",
+  "year": 2023
+ },
  "region-metropolitana": {
   "population": 7400741,
   "qid": "Q2131",
   "year": 2024
+ },
+ "rezekne": {
+  "population": 25978,
+  "qid": "Q180379",
+  "year": 2026
+ },
+ "rezeknes-novads": {
+  "population": 27268,
+  "qid": "Q97232589",
+  "year": 2026
  },
  "rheinland-pfalz": {
   "population": 4094169,
   "qid": "Q1200",
   "year": 2022
  },
+ "riga": {
+  "population": 588911,
+  "qid": "Q1773",
+  "year": 2026
+ },
  "risaralda": {
   "population": 961055,
   "qid": "Q13993",
   "year": 2020
+ },
+ "ropazu-novads": {
+  "population": 35540,
+  "qid": "Q97232560",
+  "year": 2026
  },
  "roscommon": {
   "population": 64436,
@@ -1103,6 +1523,11 @@
   "population": 14569341,
   "qid": "Q1037",
   "year": 2025
+ },
+ "saare-maakond": {
+  "population": 32021,
+  "qid": "Q203272",
+  "year": 2024
  },
  "saarland": {
   "population": 1006864,
@@ -1129,6 +1554,16 @@
   "qid": "Q128186",
   "year": 2021
  },
+ "salaspils-novads": {
+  "population": 23915,
+  "qid": "Q2140753",
+  "year": 2026
+ },
+ "saldus-novads": {
+  "population": 26192,
+  "qid": "Q97232673",
+  "year": 2026
+ },
  "san-andres-y-providencia": {
   "population": 63692,
   "qid": "Q26855",
@@ -1143,6 +1578,16 @@
   "population": 1628384,
   "qid": "Q1462",
   "year": 2020
+ },
+ "satakunta": {
+  "population": 210112,
+  "qid": "Q5709",
+  "year": 2025
+ },
+ "saulkrastu-novads": {
+  "population": 10113,
+  "qid": "Q97232692",
+  "year": 2026
  },
  "schaffhausen": {
   "population": 87111,
@@ -1179,10 +1624,25 @@
   "qid": "Q131320",
   "year": 2021
  },
+ "sibensko-kninska-zupanija": {
+  "population": 109375,
+  "qid": "Q58194",
+  "year": 2011
+ },
  "sicilia": {
   "population": 4983478,
   "qid": "Q1460",
   "year": 2019
+ },
+ "siguldas-novads": {
+  "population": 31546,
+  "qid": "Q97232700",
+  "year": 2026
+ },
+ "sisacko-moslavacka-zupanija": {
+  "population": 185387,
+  "qid": "Q57060",
+  "year": 2001
  },
  "sligo": {
   "population": 65393,
@@ -1194,10 +1654,20 @@
   "qid": "Q215",
   "year": 2018
  },
+ "smiltenes-novads": {
+  "population": 17306,
+  "qid": "Q97232760",
+  "year": 2026
+ },
  "solothurn": {
   "population": 286844,
   "qid": "Q11929",
   "year": 2024
+ },
+ "south-aegean": {
+  "population": 327820,
+  "qid": "Q173616",
+  "year": 2021
  },
  "south-africa": {
   "population": 62027503,
@@ -1219,6 +1689,11 @@
   "qid": "Q29",
   "year": 2024
  },
+ "splitsko-dalmatinska-zupanija": {
+  "population": 423407,
+  "qid": "Q58253",
+  "year": 2021
+ },
  "st-gallen": {
   "population": 535114,
   "qid": "Q12746",
@@ -1234,6 +1709,11 @@
   "qid": "Q39",
   "year": 2025
  },
+ "talsu-novads": {
+  "population": 34264,
+  "qid": "Q97232890",
+  "year": 2026
+ },
  "taranaki": {
   "population": 130300,
   "qid": "Q140207",
@@ -1244,6 +1724,11 @@
   "qid": "Q2114",
   "year": 2024
  },
+ "tartu-maakond": {
+  "population": 162390,
+  "qid": "Q192370",
+  "year": 2023
+ },
  "tasman": {
   "population": 59900,
   "qid": "Q666142",
@@ -1253,6 +1738,11 @@
   "population": 539590,
   "qid": "Q34366",
   "year": 2020
+ },
+ "thessaly": {
+  "population": 688255,
+  "qid": "Q22807284",
+  "year": 2021
  },
  "thurgau": {
   "population": 295220,
@@ -1314,6 +1804,11 @@
   "qid": "Q1237",
   "year": 2019
  },
+ "tukuma-novads": {
+  "population": 42991,
+  "qid": "Q97232977",
+  "year": 2026
+ },
  "umbria": {
   "population": 852085,
   "qid": "Q1280",
@@ -1339,10 +1834,25 @@
   "qid": "Q776",
   "year": 2013
  },
+ "uusimaa": {
+  "population": 1799629,
+  "qid": "Q5711",
+  "year": 2025
+ },
  "valais": {
   "population": 365844,
   "qid": "Q834",
   "year": 2024
+ },
+ "valga-maakond": {
+  "population": 27924,
+  "qid": "Q192362",
+  "year": 2024
+ },
+ "valkas-novads": {
+  "population": 7501,
+  "qid": "Q1945263",
+  "year": 2026
  },
  "valle-d-aosta": {
   "population": 125666,
@@ -1354,10 +1864,25 @@
   "qid": "Q13990",
   "year": 2020
  },
+ "valmieras-novads": {
+  "population": 50324,
+  "qid": "Q97233086",
+  "year": 2026
+ },
  "valparaiso": {
   "population": 1896053,
   "qid": "Q219458",
   "year": 2024
+ },
+ "varazdinska-zupanija": {
+  "population": 175951,
+  "qid": "Q57967",
+  "year": 2011
+ },
+ "varsinais-suomi": {
+  "population": 497800,
+  "qid": "Q5712",
+  "year": 2025
  },
  "vaud": {
   "population": 845870,
@@ -1374,6 +1899,16 @@
   "qid": "Q1243",
   "year": 2021
  },
+ "ventspils": {
+  "population": 32479,
+  "qid": "Q104036",
+  "year": 2026
+ },
+ "ventspils-novads": {
+  "population": 10161,
+  "qid": "Q1345325",
+  "year": 2026
+ },
  "vichada": {
   "population": 112958,
   "qid": "Q268729",
@@ -1383,6 +1918,26 @@
   "population": 7074468,
   "qid": "Q36687",
   "year": 2025
+ },
+ "viljandi-maakond": {
+  "population": 45637,
+  "qid": "Q192061",
+  "year": 2023
+ },
+ "viroviticko-podravska-zupanija": {
+  "population": 84836,
+  "qid": "Q58092",
+  "year": 2011
+ },
+ "voru-maakond": {
+  "population": 34049,
+  "qid": "Q188076",
+  "year": 2024
+ },
+ "vukovarsko-srijemska-zupanija": {
+  "population": 179521,
+  "qid": "Q58225",
+  "year": 2011
  },
  "waikato": {
   "population": 532100,
@@ -1429,6 +1984,16 @@
   "qid": "Q127167",
   "year": 2021
  },
+ "western-greece": {
+  "population": 648220,
+  "qid": "Q170291",
+  "year": 2021
+ },
+ "western-macedonia": {
+  "population": 254595,
+  "qid": "Q165408",
+  "year": 2021
+ },
  "westmeath": {
   "population": 88396,
   "qid": "Q182633",
@@ -1458,6 +2023,16 @@
   "population": 803963,
   "qid": "Q132720",
   "year": 2021
+ },
+ "zadarska-zupanija": {
+  "population": 159766,
+  "qid": "Q58146",
+  "year": 2021
+ },
+ "zagrebacka-zupanija": {
+  "population": 317642,
+  "qid": "Q27038",
+  "year": 2011
  },
  "zeeland": {
   "population": 386707,

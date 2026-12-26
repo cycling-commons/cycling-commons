@@ -52,6 +52,10 @@ OUT = pathlib.Path(__file__).resolve().parent / "out" / "region-context.json"
 # the Balearic Islands articles live on Q5765.
 QID_OVERRIDES = {"ES-IB": "Q5765"}
 
+# Text only, and always used: the code's own item has articles, but not the one a reader wants.
+# GR-M's English article is about an administration office; its population stays the region's.
+TEXT_QID_OVERRIDES = {"GR-M": "Q34374"}
+
 # One query for every ISO code at once: P300 is unique per item, and asking
 # region-by-region is 271 round trips against a rate-limited endpoint.
 QUERY = """
@@ -100,12 +104,13 @@ def sitelinks_by_iso(isos: list[str]) -> dict[str, dict[str, str]]:
         for row in _get(url)["results"]["bindings"]:
             iso = row["iso"]["value"]
             titles = {lc: row[lc]["value"] for lc in LOCALES if lc in row}
-            if titles:
+            # An abolished region can keep the code of its successor (Latvia 2021): most articles wins.
+            if len(titles) > len(out.get(iso, {})):
                 out[iso] = titles
         time.sleep(1)
     # Reviewed overrides fill in via sitelinks on the named item.
-    for iso, qid in QID_OVERRIDES.items():
-        if iso in out or iso not in isos:
+    for iso, qid in (QID_OVERRIDES | TEXT_QID_OVERRIDES).items():
+        if iso not in isos or (iso in out and iso not in TEXT_QID_OVERRIDES):
             continue
         url = API + "?" + urllib.parse.urlencode({
             "action": "wbgetentities", "ids": qid, "props": "sitelinks", "format": "json",
