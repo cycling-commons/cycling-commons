@@ -1,0 +1,19 @@
+web/composer.lock
+  s_eb9508e18da235::t_5017027946fcac 9685,9689,9693-9694,9749,9761-9762
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "22acee338fb94429bbfa417d682437ba3f99d4e4",
+  "prompts": {},
+  "sessions": {
+    "s_eb9508e18da235": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f4d875d-3990-4b93-ac8a-992894b8252f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
