@@ -61,6 +61,22 @@ final class ReleaseNotes
      */
     public const array RELEASES = [
         [
+            'version' => '0.9.19-beta',
+            'date' => '2026-12-27',
+            'sections' => [
+                'public' => [
+                    'changelog.v0919_countries',
+                    'changelog.v0919_us_states',
+                    'changelog.v0919_train_rule',
+                ],
+            ],
+            'kinds' => [
+                'changelog.v0919_countries' => 'new',
+                'changelog.v0919_us_states' => 'new',
+                'changelog.v0919_train_rule' => 'improved',
+            ],
+        ],
+        [
             'version' => '0.9.18-beta',
             'date' => '2026-12-18',
             'sections' => [
