@@ -26,13 +26,19 @@ final class StationFormValuesTest extends TestCase
         self::assertSame(['bikesOnBoard' => 'Restricted at peak', 'bikeTicket' => 'Yes'], StationFormValues::of([], 'nl_ns'));
         self::assertSame(['bikesOnBoard' => 'Allowed, free', 'bikeTicket' => 'No'], StationFormValues::of([], 'lu_cfl'));
         self::assertSame([], StationFormValues::of([], 'fr_sncf'), 'a rule that differs by train fills in nothing');
-        foreach (['cz_cd', 'hu_mav', 'no_vy'] as $id) {
+        foreach (['cz_cd', 'hu_mav', 'no_vy', 'hr_hzpp', 'lv_vivi', 'sk_zssk'] as $id) {
             self::assertSame(['bikesOnBoard' => 'Allowed with supplement', 'bikeTicket' => 'Yes'], StationFormValues::of([], $id), $id);
         }
-        foreach (['pl_ic', 'se_sj', 'dk_dsb'] as $id) {
+        foreach (['pl_ic', 'se_sj', 'dk_dsb', 'gr_ht', 'ee_elron', 'fi_vr', 'us_amtrak', 'us_mbta'] as $id) {
             self::assertArrayHasKey($id, TrainBikeRules::RULES);
             self::assertSame([], StationFormValues::of([], $id), $id);
         }
+    }
+
+    public function testARuleWithoutAWordOnTicketsFillsInTheRushHourOnly(): void
+    {
+        self::assertSame(['bikesOnBoard' => 'Restricted at peak'], StationFormValues::of([], 'us_lirr'));
+        self::assertSame(['bikesOnBoard' => 'Restricted at peak'], StationFormValues::of([], 'us_mnr'));
     }
 
     public function testAnOsmAnswerWinsOverTheRuleAsInTheDrawer(): void

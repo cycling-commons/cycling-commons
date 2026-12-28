@@ -15,7 +15,7 @@ namespace App\Coverage;
  * company page that states it; the words are `map.train_rule.<id>` in the
  * translations. Metro, tram and funicular stops get none. Rules checked against
  * the companies' own pages on 2026-12-15 (CZ, PL, HU,
- * SE, DK and NO on 2026-12-25).
+ * SE, DK and NO on 2026-12-25; HR, GR, EE, LV, FI, SK and US on 2026-12-28).
  *
  * @api
  */
@@ -44,6 +44,16 @@ final class TrainBikeRules
         'se_sj' => ['by' => 'SJ', 'url' => 'https://www.sj.se/om-sj/regler-och-villkor/bagageregler'],
         'dk_dsb' => ['by' => 'DSB', 'url' => 'https://www.dsb.dk/en/all-about-the-journey/on-the-train/bike'],
         'no_vy' => ['by' => 'Vy', 'url' => 'https://www.vy.no/en/travelling-with-vy/on-board-the-train/bikes-on-trains'],
+        'hr_hzpp' => ['by' => 'HŽPP', 'url' => 'https://www.hzpp.hr/en/before-the-trip/bikes'],
+        'gr_ht' => ['by' => 'Hellenic Train', 'url' => 'https://www.hellenictrain.gr/en/plan-your-trip/bicycle-transport/'],
+        'ee_elron' => ['by' => 'Elron', 'url' => 'https://elron.ee/en/piletiinfo/piletid'],
+        'lv_vivi' => ['by' => 'Vivi', 'url' => 'https://www.vivi.lv/en/information-for-passengers/cycling-and-cyclists/'],
+        'fi_vr' => ['by' => 'VR', 'url' => 'https://www.vr.fi/en/facilities-and-services/bikes-on-trains'],
+        'sk_zssk' => ['by' => 'ZSSK', 'url' => 'https://predaj.zssk.sk/sietove-listky-bicykel-batozina'],
+        'us_amtrak' => ['by' => 'Amtrak', 'url' => 'https://www.amtrak.com/bring-your-bicycle-onboard'],
+        'us_mbta' => ['by' => 'MBTA', 'url' => 'https://www.mbta.com/bikes/bringing-your-bike-the-train'],
+        'us_lirr' => ['by' => 'Long Island Rail Road', 'url' => 'https://www.mta.info/guides/bikes/bike-regulations-lirr'],
+        'us_mnr' => ['by' => 'Metro-North', 'url' => 'https://www.mta.info/guides/bikes/bike-regulations-mnr'],
     ];
 
     /**
@@ -72,6 +82,16 @@ final class TrainBikeRules
         'se_sj' => [null, null],
         'dk_dsb' => [null, null],
         'no_vy' => ['Allowed with supplement', 'Yes'],
+        'hr_hzpp' => ['Allowed with supplement', 'Yes'],
+        'gr_ht' => [null, null],
+        'ee_elron' => [null, null],
+        'lv_vivi' => ['Allowed with supplement', 'Yes'],
+        'fi_vr' => [null, null],
+        'sk_zssk' => ['Allowed with supplement', 'Yes'],
+        'us_amtrak' => [null, null],
+        'us_mbta' => [null, null],
+        'us_lirr' => ['Restricted at peak', null],
+        'us_mnr' => ['Restricted at peak', null],
     ];
 
     /** Country code => the rule of its main rail company. Liechtenstein's line is ÖBB's, Monaco's is SNCF's. */
@@ -80,11 +100,16 @@ final class TrainBikeRules
         'GB' => 'gb_nr', 'IE' => 'ie_ir', 'CH' => 'ch_sbb', 'AT' => 'at_oebb', 'LI' => 'at_oebb',
         'IT' => 'it_trenitalia', 'ES' => 'es_renfe', 'PT' => 'pt_cp', 'SI' => 'si_sz',
         'CZ' => 'cz_cd', 'PL' => 'pl_ic', 'HU' => 'hu_mav', 'SE' => 'se_sj', 'DK' => 'dk_dsb', 'NO' => 'no_vy',
+        'HR' => 'hr_hzpp', 'GR' => 'gr_ht', 'EE' => 'ee_elron', 'LV' => 'lv_vivi', 'FI' => 'fi_vr', 'SK' => 'sk_zssk',
     ];
 
     /** Country code => lower-case `operator` fragment => the rule of a company with its own. */
     private const array OPERATOR = [
         'NL' => ['arriva' => 'nl_arriva', 'keolis' => 'nl_keolis', 'blauwnet' => 'nl_keolis'],
+        'US' => [
+            'amtrak' => 'us_amtrak', 'massachusetts bay' => 'us_mbta', 'mbta' => 'us_mbta',
+            'long island rail road' => 'us_lirr', 'metro-north' => 'us_mnr',
+        ],
     ];
 
     /** `station=` values of stops no main-line train calls at. */

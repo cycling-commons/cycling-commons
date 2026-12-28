@@ -34,11 +34,28 @@ final class TrainBikeRulesTest extends TestCase
 
     public function testCentralAndNorthernStationsTakeTheirCountrysRule(): void
     {
-        $rules = ['CZ' => 'cz_cd', 'PL' => 'pl_ic', 'HU' => 'hu_mav', 'SE' => 'se_sj', 'DK' => 'dk_dsb', 'NO' => 'no_vy'];
+        $rules = [
+            'CZ' => 'cz_cd', 'PL' => 'pl_ic', 'HU' => 'hu_mav', 'SE' => 'se_sj', 'DK' => 'dk_dsb', 'NO' => 'no_vy',
+            'HR' => 'hr_hzpp', 'GR' => 'gr_ht', 'EE' => 'ee_elron', 'LV' => 'lv_vivi', 'FI' => 'fi_vr', 'SK' => 'sk_zssk',
+        ];
         foreach ($rules as $cc => $id) {
             self::assertSame($id, TrainBikeRules::forPoint('F', $cc, ['railway' => 'halt', 'train' => 'yes'])['id'] ?? null, $cc);
             self::assertSame($id, TrainBikeRules::forCountry($cc)['id'] ?? null, $cc);
         }
+    }
+
+    public function testAnAmericanStationTakesItsOwnCompanysRuleOnly(): void
+    {
+        $train = ['railway' => 'station', 'train' => 'yes'];
+        $operators = [
+            'Amtrak' => 'us_amtrak', 'Massachusetts Bay Transportation Authority' => 'us_mbta', 'MBTA' => 'us_mbta',
+            'Long Island Rail Road' => 'us_lirr', 'Metro-North Railroad' => 'us_mnr',
+        ];
+        foreach ($operators as $operator => $id) {
+            self::assertSame($id, TrainBikeRules::forPoint('F', 'US', $train + ['operator' => $operator])['id'] ?? null, $operator);
+        }
+        self::assertNull(TrainBikeRules::forPoint('F', 'US', $train + ['operator' => 'Sound Transit']));
+        self::assertNull(TrainBikeRules::forCountry('US'), 'no company speaks for the whole country');
     }
 
     public function testMetroTramFerryAndUnknownStopsAndCountriesGetNoRule(): void
