@@ -1,0 +1,31 @@
+web/migrations/Version20261228010000.php
+  s_eb9508e18da235::t_9f6f66b32c74d9 1-39
+docs/specs/map-and-search.md
+  s_eb9508e18da235::t_5eb0fc409000fb 951-955,971
+web/assets/styles/page/pages/region.css
+  s_eb9508e18da235::t_b813788a70d0ca 60-61
+web/src/Catalog/RegionDerivations.php
+  s_eb9508e18da235::t_b2b466ac200a89 44,177-178,191-197,214-219,224
+web/src/Catalog/RegionSilhouette.php
+  s_eb9508e18da235::t_4af7674c7e211e 32-34,46,48,101,165,167,173-175,183-186,192,196-200,202-207,209,211-217,219-234,238,240-252,258
+web/templates/pages/region.html.twig
+  s_eb9508e18da235::t_45a7785f461b9c 81
+web/tests/Catalog/RegionSilhouetteFrameTest.php
+  s_eb9508e18da235::t_1a6c9bce6453b1 1-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "08f20445a20a7374cdcc5754278fd23fde4565f4",
+  "prompts": {},
+  "sessions": {
+    "s_eb9508e18da235": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f4d875d-3990-4b93-ac8a-992894b8252f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
