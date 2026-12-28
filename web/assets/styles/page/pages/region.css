@@ -57,6 +57,8 @@
   stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rshape .rg-in{fill:var(--clay);fill-opacity:.9;stroke:var(--paper);stroke-width:.8;
   stroke-linejoin:round;vector-effect:non-scaling-stroke}
+/* A region too small to see (Ceuta in Spain) gets a ring around it. */
+.rshape .rg-mark{fill:var(--clay);fill-opacity:.35;stroke:var(--clay);stroke-width:1.5;vector-effect:non-scaling-stroke}
 /* The country's other regions: the land's fill, each border at three
    quarters of the outline's edge, lit under the pointer, a link to their
    own page. The outline then keeps its edge only (.co-edge), so water no

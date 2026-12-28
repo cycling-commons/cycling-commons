@@ -41,6 +41,7 @@ final class RegionDerivations
      * drawing box. Each part is simplified at RegionSilhouette's own path
      * step (0.1 unit), finer than any screen pixel at the largest size, and a
      * part is kept from 1.5 units across, so an island a rider can see stays.
+     * The largest part always stays, so no region is left without a shape.
      * The Netherlands keeps about 1,000 points and its Wadden islands,
      * Germany about 1,800. Its own column, so the map's region registry and
      * the globe keep the lighter outline they download.
@@ -173,7 +174,8 @@ final class RegionDerivations
      * silhouetteSql() before its numbers: `f.unit` is the degrees one drawing
      * unit spans in the region's frame (its country's level-2 row, else the
      * region itself, as RegionSilhouette frames it), `f.k` the frame's
-     * longitude shrink. `f` is materialized from bounding boxes, so each
+     * longitude shrink. A frame wider than 180 degrees has land on both sides
+     * of the date line and is measured across it. `f` is materialized from bounding boxes, so each
      * frame is read once and not again for every row the update joins.
      * Coordinates keep four decimals (about 10 m), finer than the
      * simplification of the smallest country.
@@ -186,10 +188,13 @@ final class RegionDerivations
                 SELECT r2.id, fr.fb, GREATEST({min_k}, cos(radians((ST_YMax(fr.fb) + ST_YMin(fr.fb)) / 2))) AS k
                 FROM region r2
                 CROSS JOIN LATERAL (
-                    SELECT COALESCE(
-                        (SELECT Box2D(c.geom) FROM region c WHERE c.country_code = r2.country_code AND c.admin_level = 2 LIMIT 1),
-                        Box2D(r2.geom)
-                    ) AS fb
+                    SELECT CASE WHEN ST_XMax(s.g) - ST_XMin(s.g) > 180 THEN Box2D(ST_ShiftLongitude(s.g)) ELSE Box2D(s.g) END AS fb
+                    FROM (
+                        SELECT COALESCE(
+                            (SELECT c.geom FROM region c WHERE c.country_code = r2.country_code AND c.admin_level = 2 LIMIT 1),
+                            r2.geom
+                        ) AS g
+                    ) s
                 ) fr
                 WHERE r2.geom IS NOT NULL
             ) q
@@ -206,14 +211,17 @@ final class RegionDerivations
                     ) pt
                 ) AS ring
                 FROM (
-                    SELECT ST_SimplifyPreserveTopology(d.geom, f.unit * {step}) AS g,
-                           GREATEST((ST_XMax(d.geom) - ST_XMin(d.geom)) * f.k, ST_YMax(d.geom) - ST_YMin(d.geom)) / f.unit AS drawn
-                    FROM ST_Dump({land}) d
+                    SELECT p.g, p.drawn, max(p.drawn) OVER () AS widest
+                    FROM (
+                        SELECT ST_SimplifyPreserveTopology(d.geom, f.unit * {step}) AS g,
+                               GREATEST((ST_XMax(d.geom) - ST_XMin(d.geom)) * f.k, ST_YMax(d.geom) - ST_YMin(d.geom)) / f.unit AS drawn
+                        FROM ST_Dump({land}) d
+                    ) p
                 ) z
                 CROSS JOIN LATERAL ST_DumpRings(z.g) rg
                 WHERE z.g IS NOT NULL
                   AND GeometryType(z.g) = 'POLYGON'
-                  AND z.drawn >= {min_part}
+                  AND z.drawn >= LEAST({min_part}, z.widest)
                   -- The outer ring always; a hole (a lake) from the same size as a part.
                   AND (rg.path[1] = 0
                        OR GREATEST((ST_XMax(rg.geom) - ST_XMin(rg.geom)) * f.k, ST_YMax(rg.geom) - ST_YMin(rg.geom)) / f.unit >= {min_part})

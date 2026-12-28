@@ -78,6 +78,7 @@
             <a href="{{ path('region_detail', {slug: o.slug}) }}" tabindex="-1"><title>{{ cc_region_label(o.slug) }}</title><path class="rg-sib" d="{{ o.d }}" fill-rule="evenodd"/></a>
           {% endfor %}
           {% if silhouette.region %}<path class="rg-in" d="{{ silhouette.region }}" fill-rule="evenodd"/>{% endif %}
+          {% if silhouette.mark %}<circle class="rg-mark" cx="{{ silhouette.mark.x }}" cy="{{ silhouette.mark.y }}" r="3"/>{% endif %}
         </svg>
       </figure>
     {% endif %}

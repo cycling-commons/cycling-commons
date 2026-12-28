@@ -948,7 +948,11 @@ languages.
   country's span over the 148 by 108 unit drawing box. Every part of the
   country and of each of its regions is simplified at 0.1 unit, the step the
   SVG path rounds to and finer than a pixel at the largest size (300 px wide),
-  and a part is kept from 1.5 units across. The Netherlands keeps 1,024
+  and a part is kept from 1.5 units across. A region's largest part always
+  stays, and a region drawn under 3 units gets a ring (`mark`, Ceuta in Spain),
+  so every region page marks its region. A country with land on both sides of
+  the date line (the United States, New Zealand) is measured and drawn across
+  it. `RegionSilhouetteFrameTest` pins these. The Netherlands keeps 1,024
   points and 9 rings, its Wadden islands among them, and Flevoland 73;
   Germany keeps 1,771 and France 2,088. Coordinates keep four decimals. It is
   kept current by `RegionDerivations::shapes()` and filled by
@@ -964,7 +968,7 @@ languages.
   a shape's edge cuts the edge back to the shore; a lake inside it is a hole,
   kept from the same 1.5 units across as a part, and drawn by the even-odd
   fill. The pipeline draws every silhouette again after a harvest changed
-  any lakes, through `region_silhouettes_refresh()` (`Version20261025010000`),
+  any lakes, through `region_silhouettes_refresh()` (last in `Version20261228010000`),
   whose body is `RegionDerivations::silhouetteSql()`; a change to that SQL
   ships a migration that defines the function again
   (`RegionSilhouetteLakesTest` fails until it does). Region geometry,
