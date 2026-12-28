@@ -1,0 +1,30 @@
+docs/specs/coverage-provider.md
+  h_fb5318cde6cf17 1243-1246,1252
+web/src/Coverage/TrainBikeRules.php
+  h_fb5318cde6cf17 18,47-56,85-94,103,109-112
+web/tests/Catalog/StationFormValuesTest.php
+  h_fb5318cde6cf17 29,32,38-43
+web/tests/Coverage/TrainBikeRulesTest.php
+  h_fb5318cde6cf17 37-40,47-60
+web/translations/messages.de.yaml
+  h_fb5318cde6cf17 1746-1755
+web/translations/messages.en.yaml
+  h_fb5318cde6cf17 2367-2376
+web/translations/messages.es.yaml
+  h_fb5318cde6cf17 2374-2383
+web/translations/messages.fr.yaml
+  h_fb5318cde6cf17 1741-1750
+web/translations/messages.nl.yaml
+  h_fb5318cde6cf17 1743-1752
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6bb25cc08996f31c5c08d96fa9b9ee2fb72be916",
+  "prompts": {},
+  "humans": {
+    "h_fb5318cde6cf17": {
+      "author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
