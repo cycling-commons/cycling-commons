@@ -1,0 +1,23 @@
+web/.env
+  s_eb9508e18da235::t_e9635463952484 309
+web/src/Content/ReleaseNotes.php
+  s_eb9508e18da235::t_caf59b428b0af1 64-77
+web/translations/messages.en.yaml
+  s_eb9508e18da235::t_e2223ae45c96e9 5665-5666
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25e0050a26ee570c17cdf241bb2f523bac01d21b",
+  "prompts": {},
+  "sessions": {
+    "s_eb9508e18da235": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f4d875d-3990-4b93-ac8a-992894b8252f",
+        "model": "unknown"
+      },
+      "human_author": "X. Koevoet <development@bikecoders.life>"
+    }
+  }
+}
